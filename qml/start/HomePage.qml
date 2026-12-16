@@ -4,11 +4,13 @@ import QtQuick.Layouts 1.15
 import "../theme"
 import "../components/controls" as Components
 
-// Ecranul de start. Vânzarea propriu-zisă vine după ce se stabilește ce bilete se vând.
+// Ecranul de start.
 Page {
     id: root
 
+    signal sellRequested()
     signal terminalRequested()
+    signal serverRequested()
 
     background: Rectangle { color: Theme.background }
 
@@ -35,14 +37,21 @@ Page {
 
         HomeButton {
             text: qsTr("Sell tickets")
-            hint: qsTr("Coming soon")
-            enabled: false
+            hint: gara.loggedIn ? qsTr("%1 · casa %2").arg(gara.cashierName).arg(gara.casa)
+                                : qsTr("Cashier login")
+            onClicked: root.sellRequested()
         }
 
         HomeButton {
             text: qsTr("Terminal check")
             hint: qsTr("Fiscal service, card terminal, printer")
             onClicked: root.terminalRequested()
+        }
+
+        HomeButton {
+            text: qsTr("Server settings")
+            hint: qsTr("Device %1").arg(gara.deviceName)
+            onClicked: root.serverRequested()
         }
 
         Label {

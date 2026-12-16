@@ -7,6 +7,7 @@ CONFIG += release
 INCLUDEPATH += \
     src \
     src/core \
+    src/network \
     src/payment \
     src/platform \
     src/printing
@@ -15,6 +16,7 @@ HEADERS += \
     src/core/applog.h \
     src/core/appversion.h \
     src/core/translationmanager.h \
+    src/network/garaclient.h \
     src/payment/pendingfiscalstore.h \
     src/payment/smartoneclient.h \
     src/platform/haptics.h \
@@ -26,6 +28,7 @@ SOURCES += \
     src/main.cpp \
     src/core/applog.cpp \
     src/core/translationmanager.cpp \
+    src/network/garaclient.cpp \
     src/payment/pendingfiscalstore.cpp \
     src/payment/smartoneclient.cpp \
     src/platform/haptics.cpp \

@@ -82,7 +82,7 @@ void AppLog::event(const QString &category, const QString &text)
     QMutexLocker lock(&m_mutex);
     QString line = QStringLiteral("%1 [ERROR] %2").arg(now(), category);
     if (m_oficiant > 0)
-        line += QStringLiteral(" chelner %1").arg(m_oficiant);
+        line += QStringLiteral(" casier %1").arg(m_oficiant);
     line += QStringLiteral(" | ") + text;
     writeEvent(category + QLatin1Char('|') + text, line);
 }
@@ -94,7 +94,7 @@ void AppLog::report(const QString &action, const QString &operation, int nrComan
     if (writeLocal) {
         QString line = QStringLiteral("%1 [ERROR] %2").arg(now(), action);
         if (m_oficiant > 0)
-            line += QStringLiteral(" chelner %1").arg(m_oficiant);
+            line += QStringLiteral(" casier %1").arg(m_oficiant);
         if (nrComand > 0)
             line += QStringLiteral(" comanda %1").arg(nrComand);
         line += QStringLiteral(" | ") + operation + QStringLiteral(": ") + message;

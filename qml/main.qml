@@ -5,6 +5,7 @@ import Qt.labs.settings 1.0
 import "theme"
 import "start" as Start
 import "settings" as SettingsPages
+import "sale" as Sale
 
 ApplicationWindow {
     id: appWindow
@@ -41,7 +42,49 @@ ApplicationWindow {
         id: homePage
 
         Start.HomePage {
+            onSellRequested: stack.push(gara.loggedIn ? destinationsPage : loginPage)
             onTerminalRequested: stack.push(terminalPage)
+            onServerRequested: stack.push(serverPage)
+        }
+    }
+
+    Component {
+        id: loginPage
+
+        Sale.LoginPage {
+            onBackRequested: stack.pop()
+            onSettingsRequested: stack.push(serverPage)
+            onLoggedIn: stack.replace(destinationsPage)
+        }
+    }
+
+    Component {
+        id: destinationsPage
+
+        Sale.DestinationsPage {
+            onBackRequested: stack.pop()
+            onLogoutRequested: {
+                gara.logout()
+                stack.pop(null)
+            }
+            onDestinationChosen: stack.push(tripsPage, { day: day, destId: destId, destName: destName })
+        }
+    }
+
+    Component {
+        id: tripsPage
+
+        Sale.TripsPage {
+            onBackRequested: stack.pop()
+            onTripChosen: stack.push(seatsPage, { day: day, destId: destId, destName: destName, trip: trip })
+        }
+    }
+
+    Component {
+        id: seatsPage
+
+        Sale.SeatsPage {
+            onBackRequested: stack.pop()
         }
     }
 
@@ -50,6 +93,24 @@ ApplicationWindow {
 
         SettingsPages.TerminalPage {
             onBackRequested: stack.pop()
+        }
+    }
+
+    Component {
+        id: serverPage
+
+        SettingsPages.ServerPage {
+            onBackRequested: stack.pop()
+        }
+    }
+
+    // Tokenul a expirat (sau e de la alt server): înapoi la start și logare din nou.
+    Connections {
+        target: gara
+
+        function onSessionExpired(message) {
+            stack.pop(null)
+            stack.push(loginPage, { notice: message })
         }
     }
 

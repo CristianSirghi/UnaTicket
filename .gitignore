@@ -17,3 +17,9 @@ qrc_*.cpp
 # Local IDE config
 .vscode/
 .claude/settings.local.json
+
+# PHP: configurarile mediilor contin parola bazei, raman doar pe server
+/php/
+/php/gara_*.php
+/php/*.log
+/php/*.sqlite

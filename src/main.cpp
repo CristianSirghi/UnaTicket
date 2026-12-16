@@ -6,6 +6,7 @@
 
 #include "applog.h"
 #include "appversion.h"
+#include "garaclient.h"
 #include "haptics.h"
 #include "safearea.h"
 #include "smartoneclient.h"
@@ -39,6 +40,7 @@ int main(int argc, char *argv[])
     SafeArea safeArea;
     SystemTheme systemTheme;
     Haptics haptics;
+    GaraClient garaClient(&appLog);
 
     QObject::connect(&smartOnePrinter, &SmartOnePrinter::printFinished, &appLog,
                      [&appLog](bool ok, const QString &reason, const QString &tag, const QString &) {
@@ -61,6 +63,7 @@ int main(int argc, char *argv[])
         ctx->setContextProperty(QStringLiteral("systemTheme"), &systemTheme);
         ctx->setContextProperty(QStringLiteral("haptics"), &haptics);
         ctx->setContextProperty(QStringLiteral("appLog"), &appLog);
+        ctx->setContextProperty(QStringLiteral("gara"), &garaClient);
 
         const QUrl url(QStringLiteral("qrc:/main.qml"));
         QObject::connect(

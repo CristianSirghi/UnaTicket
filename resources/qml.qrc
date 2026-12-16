@@ -5,9 +5,18 @@
         <file alias="theme/Theme.qml">../qml/theme/Theme.qml</file>
         <file alias="components/controls/BackButton.qml">../qml/components/controls/BackButton.qml</file>
         <file alias="components/controls/PageHeader.qml">../qml/components/controls/PageHeader.qml</file>
+        <file alias="components/controls/FormField.qml">../qml/components/controls/FormField.qml</file>
+        <file alias="components/controls/LoadState.qml">../qml/components/controls/LoadState.qml</file>
+        <file alias="components/controls/PrimaryButton.qml">../qml/components/controls/PrimaryButton.qml</file>
         <file alias="components/controls/TouchArea.qml">../qml/components/controls/TouchArea.qml</file>
         <file alias="start/HomePage.qml">../qml/start/HomePage.qml</file>
         <file alias="settings/TerminalPage.qml">../qml/settings/TerminalPage.qml</file>
+        <file alias="settings/ServerPage.qml">../qml/settings/ServerPage.qml</file>
+        <file alias="sale/Gara.js">../qml/sale/Gara.js</file>
+        <file alias="sale/LoginPage.qml">../qml/sale/LoginPage.qml</file>
+        <file alias="sale/DestinationsPage.qml">../qml/sale/DestinationsPage.qml</file>
+        <file alias="sale/TripsPage.qml">../qml/sale/TripsPage.qml</file>
+        <file alias="sale/SeatsPage.qml">../qml/sale/SeatsPage.qml</file>
         <file alias="i18n/ticket_ro.qm">../translations/ticket_ro.qm</file>
         <file alias="i18n/ticket_ru.qm">../translations/ticket_ru.qm</file>
     </qresource>
