@@ -1,0 +1,19 @@
+# Build output
+/build/
+/build-*/
+/android/build/
+/android/.gradle/
+Makefile*
+.qmake.stash
+moc_*.cpp
+qrc_*.cpp
+
+# Qt Creator user config
+*.pro.user
+*.pro.user.*
+*.autosave
+.qtcreator/
+
+# Local IDE config
+.vscode/
+.claude/settings.local.json

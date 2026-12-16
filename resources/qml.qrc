@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="main.qml">../qml/main.qml</file>
+        <file alias="theme/qmldir">../qml/theme/qmldir</file>
+        <file alias="theme/Theme.qml">../qml/theme/Theme.qml</file>
+        <file alias="components/controls/BackButton.qml">../qml/components/controls/BackButton.qml</file>
+        <file alias="components/controls/PageHeader.qml">../qml/components/controls/PageHeader.qml</file>
+        <file alias="components/controls/TouchArea.qml">../qml/components/controls/TouchArea.qml</file>
+        <file alias="start/HomePage.qml">../qml/start/HomePage.qml</file>
+        <file alias="settings/TerminalPage.qml">../qml/settings/TerminalPage.qml</file>
+        <file alias="i18n/ticket_ro.qm">../translations/ticket_ro.qm</file>
+        <file alias="i18n/ticket_ru.qm">../translations/ticket_ru.qm</file>
+    </qresource>
+</RCC>
