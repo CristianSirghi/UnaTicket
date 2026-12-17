@@ -22,6 +22,7 @@ Page {
     property string errorText: ""
 
     signal backRequested()
+    signal continueRequested(var seats)
 
     function load() {
         root.busy = true
@@ -169,11 +170,11 @@ Page {
             Layout.fillWidth: true
         }
 
-        // Vânzarea (calcul, încasare, bilet) e pasul următor.
         Components.PrimaryButton {
-            text: qsTr("Continue (sale comes next)")
-            enabled: false
+            text: qsTr("Continue")
+            enabled: root.selected.length > 0 && !root.busy
             Layout.fillWidth: true
+            onClicked: root.continueRequested(root.selected.slice())
         }
     }
 }

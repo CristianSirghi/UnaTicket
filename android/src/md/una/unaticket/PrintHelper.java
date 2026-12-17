@@ -45,6 +45,54 @@ public class PrintHelper {
         }
     }
 
+    // Fisiere din /system/fonts/. Serviciul (com.pos.posservice, verificat pe SmartOne 17.12.2026):
+    // setFontsType(nume) cauta /system/fonts/<nume> si intoarce 1 = pus, -1 = lipseste;
+    // setFontsTypePath(cale) intoarce MEREU -1, chiar cand pune fontul, deci nu spune nimic.
+    // Fontul ramane pus pentru aplicatia noastra pana la urmatorul apel.
+    private static final String[] MONO_FONTS = {
+        "DroidSansMono.ttf",
+        "CutiveMono.ttf",
+    };
+
+    private static void useMonospace(PrinterManager pm) {
+        for (String name : MONO_FONTS) {
+            try {
+                int rc = pm.setFontsType(name);
+                Log.i(TAG, "setFontsType " + name + " -> " + rc);
+                if (rc == 1)
+                    return;
+            } catch (Throwable t) {
+                Log.e(TAG, "setFontsType " + name + " failed: " + t);
+            }
+        }
+        Log.w(TAG, "niciun font monospace gasit");
+    }
+
+    // Hartie de 58 mm: 384 de puncte pe rand. Marimea fontului e in puncte, iar in Droid Sans Mono
+    // fiecare caracter are 0,6 din marime: la FONT_NORMAL (24) incap 26-27 de caractere
+    // (verificat pe hartie 17.12.2026), deci biletul CECU de 30 se rupea pe doua randuri.
+    private static final int PAPER_DOTS = 384;
+    private static final int MIN_MONO_SIZE = 16;   // FONT_SMALL: mai mic nu se mai citeste
+
+    // Cea mai mare marime (pana la FONT_NORMAL) la care cel mai lung rand M incape intreg.
+    private static int monoFontSize(String[] lines) {
+        int longest = 0;
+        for (String line : lines) {
+            if (line.startsWith("M|")) {
+                int n = line.replaceAll("\\s+$", "").length() - 2;
+                if (n > longest)
+                    longest = n;
+            }
+        }
+        if (longest == 0)
+            return PrinterManager.FONT_NORMAL;
+        // 2% rezerva pentru marginile imprimantei
+        int size = (int) (PAPER_DOTS * 0.98 / (longest * 0.6));
+        size = Math.max(MIN_MONO_SIZE, Math.min(PrinterManager.FONT_NORMAL, size));
+        Log.i(TAG, "rand maxim " + longest + " caractere -> font " + size);
+        return size;
+    }
+
     // 0 = ok, -1 fara imprimanta, -2 fara hartie, -3 exceptie, >0 cod SDK. Rezultatul vine prin
     // listener, nu din beginPrint().
     public static synchronized int printDocument(String document) {
@@ -61,6 +109,14 @@ public class PrintHelper {
             pm.cleanCache();
 
             String[] lines = document.split("\n", -1);
+
+            // Biletul din baza (CECU) e aranjat pe coloane: are nevoie de font cu latime fixa.
+            // Fontul se pune pentru tot documentul; incercam fonturile monospace ale sistemului.
+            int monoSize = PrinterManager.FONT_NORMAL;
+            if (document.startsWith("M|") || document.contains("\nM|")) {
+                useMonospace(pm);
+                monoSize = monoFontSize(lines);
+            }
             for (int i = 0; i < lines.length; i++) {
                 String line = lines[i];
                 char style = 'L';
@@ -82,6 +138,10 @@ public class PrintHelper {
                     case 'B':
                         pm.addLine(text, true, false, false,
                                    PrinterManager.FONT_NORMAL, PrinterManager.LEFT);
+                        break;
+                    case 'M':
+                        pm.addLine(text, false, false, false,
+                                   monoSize, PrinterManager.LEFT);
                         break;
                     case 'S':
                         pm.addLine(text, false, false, false,

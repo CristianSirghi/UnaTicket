@@ -62,6 +62,7 @@ ApplicationWindow {
         id: destinationsPage
 
         Sale.DestinationsPage {
+            objectName: "destinations"
             onBackRequested: stack.pop()
             onLogoutRequested: {
                 gara.logout()
@@ -75,6 +76,7 @@ ApplicationWindow {
         id: tripsPage
 
         Sale.TripsPage {
+            objectName: "trips"
             onBackRequested: stack.pop()
             onTripChosen: stack.push(seatsPage, { day: day, destId: destId, destName: destName, trip: trip })
         }
@@ -84,7 +86,50 @@ ApplicationWindow {
         id: seatsPage
 
         Sale.SeatsPage {
+            objectName: "seats"
             onBackRequested: stack.pop()
+            onContinueRequested: stack.push(salePage, {
+                day: day, destId: destId, destName: destName, trip: trip, seats: seats
+            })
+        }
+    }
+
+    // Pagina din stivă cu acest objectName (null dacă nu e).
+    function pageNamed(name) {
+        return stack.find(function (item) { return item.objectName === name })
+    }
+
+    Component {
+        id: salePage
+
+        Sale.SalePage {
+            onBackRequested: stack.pop()
+            onSaleDone: stack.replace(resultPage, { result: result })
+            onReprintRequested: stack.push(resultPage, { reprint: true, result: { bilete: [ticket] } })
+            onReloadRequested: {
+                var page = appWindow.pageNamed(what === "curse" ? "trips" : "seats")
+                if (page) {
+                    stack.pop(page)
+                    page.load()
+                } else {
+                    stack.pop()
+                }
+            }
+        }
+    }
+
+    Component {
+        id: resultPage
+
+        Sale.ResultPage {
+            onNewSaleRequested: {
+                // retipărirea se întoarce la vânzare; după o vânzare, la alegerea destinației
+                var page = reprint ? null : appWindow.pageNamed("destinations")
+                if (page)
+                    stack.pop(page)
+                else
+                    stack.pop()
+            }
         }
     }
 

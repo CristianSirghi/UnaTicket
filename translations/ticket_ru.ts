@@ -50,27 +50,27 @@
 <context>
     <name>GaraClient</name>
     <message>
-        <location filename="../src/network/garaclient.cpp" line="105"/>
+        <location filename="../src/network/garaclient.cpp" line="116"/>
         <source>The server address is not set. Open Settings.</source>
         <translation>Адрес сервера не задан. Откройте настройки.</translation>
     </message>
     <message>
-        <location filename="../src/network/garaclient.cpp" line="158"/>
+        <location filename="../src/network/garaclient.cpp" line="169"/>
         <source>The server did not answer in time. Try again.</source>
         <translation>Сервер не ответил вовремя. Попробуйте ещё раз.</translation>
     </message>
     <message>
-        <location filename="../src/network/garaclient.cpp" line="160"/>
+        <location filename="../src/network/garaclient.cpp" line="171"/>
         <source>No connection to the server. Check the Internet.</source>
         <translation>Нет связи с сервером. Проверьте интернет.</translation>
     </message>
     <message>
-        <location filename="../src/network/garaclient.cpp" line="162"/>
+        <location filename="../src/network/garaclient.cpp" line="173"/>
         <source>Unexpected answer from the server (HTTP %1).</source>
         <translation>Неожиданный ответ сервера (HTTP %1).</translation>
     </message>
     <message>
-        <location filename="../src/network/garaclient.cpp" line="171"/>
+        <location filename="../src/network/garaclient.cpp" line="185"/>
         <source>Server error.</source>
         <translation>Ошибка сервера.</translation>
     </message>
@@ -170,41 +170,277 @@
     </message>
 </context>
 <context>
+    <name>ResultPage</name>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="52"/>
+        <source>Ticket %1 has no text to print.</source>
+        <translation>У билета %1 нет текста для печати.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="56"/>
+        <source>Printing ticket %1 of %2…</source>
+        <translation>Печать билета %1 из %2…</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="66"/>
+        <source>Printed.</source>
+        <translation>Напечатано.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="67"/>
+        <source>%1 ticket(s) did not print. Check the paper and reprint.</source>
+        <translation>Не напечатано билетов: %1. Проверьте бумагу и повторите печать.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="82"/>
+        <source>No printer on this device: the ticket is only shown below.</source>
+        <translation>На устройстве нет принтера: билет только показан ниже.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="116"/>
+        <source>Reprint</source>
+        <translation>Повторная печать</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="116"/>
+        <source>Sale complete</source>
+        <translation>Продажа завершена</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="150"/>
+        <source>Change</source>
+        <translation>Сдача</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="166"/>
+        <source>Paid %1, received %2</source>
+        <translation>К оплате %1, получено %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="192"/>
+        <source>The server did not record the printing: %1</source>
+        <translation>Сервер не записал печать: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="200"/>
+        <source>Reprint failed tickets</source>
+        <translation>Перепечатать ненапечатанные</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="206"/>
+        <source>Back to sale</source>
+        <translation>Назад к продаже</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/ResultPage.qml" line="206"/>
+        <source>New sale</source>
+        <translation>Новая продажа</translation>
+    </message>
+</context>
+<context>
+    <name>SalePage</name>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="71"/>
+        <source>Seat %1: enter the discount document number.</source>
+        <translation>Место %1: введите номер удостоверения.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="73"/>
+        <source>Seat %1: the document number must have %2 to %3 characters.</source>
+        <translation>Место %1: номер удостоверения должен содержать от %2 до %3 символов.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="76"/>
+        <source>Seat %1: enter the passenger&apos;s name.</source>
+        <translation>Место %1: введите имя пассажира.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="78"/>
+        <source>Seat %1: enter C (upholstered) or N (not upholstered) in the passport field.</source>
+        <translation>Место %1: введите C (мягкое) или N (жёсткое) в поле паспорта.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="80"/>
+        <source>Seat %1: enter the passport number.</source>
+        <translation>Место %1: введите номер паспорта.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="136"/>
+        <source>The amount received is less than the amount to pay.</source>
+        <translation>Полученная сумма меньше суммы к оплате.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="187"/>
+        <source>Tickets</source>
+        <translation>Билеты</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="240"/>
+        <source>The server is still processing the sale. Check again in a few seconds.</source>
+        <translation>Сервер ещё обрабатывает продажу. Проверьте через несколько секунд.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="245"/>
+        <source>The sale was not recorded. You can try again.</source>
+        <translation>Продажа не записана. Можно попробовать снова.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="307"/>
+        <source>Ticket %1 was sold but not printed. Reprint it before selling again.</source>
+        <translation>Билет %1 продан, но не напечатан. Перепечатайте его перед новой продажей.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="315"/>
+        <source>Reprint ticket</source>
+        <translation>Перепечатать билет</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="353"/>
+        <source>Seat %1</source>
+        <translation>Место %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="375"/>
+        <source>No discount</source>
+        <translation>Без льготы</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="384"/>
+        <source>Discount document number</source>
+        <translation>Номер удостоверения</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="392"/>
+        <source>Passenger name</source>
+        <translation>Имя пассажира</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="400"/>
+        <source>C (upholstered) or N (not upholstered)</source>
+        <translation>C (мягкое) или N (жёсткое)</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="401"/>
+        <source>Passport number</source>
+        <translation>Номер паспорта</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="428"/>
+        <source>To pay</source>
+        <translation>К оплате</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="466"/>
+        <source>Fare</source>
+        <translation>Тариф</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="467"/>
+        <source>Advance sale fee</source>
+        <translation>Сбор за предварительную продажу</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="468"/>
+        <source>Luggage</source>
+        <translation>Багаж</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="469"/>
+        <source>Discount</source>
+        <translation>Скидка</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="470"/>
+        <source>Seat reservation</source>
+        <translation>Бронь места</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="471"/>
+        <source>Booking</source>
+        <translation>Бронирование</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="496"/>
+        <source>Calculate again</source>
+        <translation>Рассчитать снова</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="506"/>
+        <source>Cash received</source>
+        <translation>Получено наличными</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="534"/>
+        <source>Exact</source>
+        <translation>Без сдачи</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="545"/>
+        <source>Change</source>
+        <translation>Сдача</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="552"/>
+        <source>not enough</source>
+        <translation>недостаточно</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="570"/>
+        <source>It is not known whether the sale was recorded. Do not sell again: check it first.</source>
+        <translation>Неизвестно, записана ли продажа. Не продавайте снова: сначала проверьте.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="579"/>
+        <source>Check the sale</source>
+        <translation>Проверить продажу</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="586"/>
+        <source>Take %1 and print</source>
+        <translation>Принять %1 и печатать</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePage.qml" line="587"/>
+        <source>Take cash and print</source>
+        <translation>Принять и печатать</translation>
+    </message>
+</context>
+<context>
     <name>SeatsPage</name>
     <message>
-        <location filename="../qml/sale/SeatsPage.qml" line="50"/>
+        <location filename="../qml/sale/SeatsPage.qml" line="51"/>
         <source>Seats</source>
         <translation>Места</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SeatsPage.qml" line="87"/>
+        <location filename="../qml/sale/SeatsPage.qml" line="88"/>
         <source>%1 → %2 · %3</source>
         <translation>%1 → %2 · %3</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SeatsPage.qml" line="139"/>
+        <location filename="../qml/sale/SeatsPage.qml" line="140"/>
         <source>standing</source>
         <translation>стоя</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SeatsPage.qml" line="158"/>
+        <location filename="../qml/sale/SeatsPage.qml" line="159"/>
         <source>No free seats on this part of the route.</source>
         <translation>На этом участке нет свободных мест.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SeatsPage.qml" line="165"/>
+        <location filename="../qml/sale/SeatsPage.qml" line="166"/>
         <source>Tap the seats to sell</source>
         <translation>Выберите места для продажи</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SeatsPage.qml" line="166"/>
+        <location filename="../qml/sale/SeatsPage.qml" line="167"/>
         <source>Seats: %1</source>
         <translation>Места: %1</translation>
     </message>
     <message>
         <location filename="../qml/sale/SeatsPage.qml" line="174"/>
-        <source>Continue (sale comes next)</source>
-        <translation>Далее (продажа — следующий шаг)</translation>
+        <source>Continue</source>
+        <translation>Продолжить</translation>
     </message>
 </context>
 <context>

@@ -59,3 +59,37 @@ function money(v) {
         return ""
     return Number(v).toFixed(2) + " lei"
 }
+
+// TAB-urile din textul biletului (CECU) sunt la fiecare 8 coloane.
+function expandTabs(line) {
+    var out = ""
+    for (var i = 0; i < line.length; ++i) {
+        if (line[i] === "\t") {
+            var n = 8 - (out.length % 8)
+            for (var k = 0; k < n; ++k)
+                out += " "
+        } else if (line[i] !== "\r") {
+            out += line[i]
+        }
+    }
+    return out
+}
+
+// Textul biletului pentru ecran: TAB-urile desfăcute.
+function ticketPreview(text) {
+    var lines = String(text || "").split("\n")
+    for (var i = 0; i < lines.length; ++i)
+        lines[i] = expandTabs(lines[i])
+    return lines.join("\n")
+}
+
+// Documentul pentru imprimanta SmartOne: fiecare rând cu font de lățime fixă (stilul M).
+function ticketDocument(text) {
+    var lines = String(text || "").split("\n")
+    // rândurile goale de la final doar risipesc hârtie
+    while (lines.length > 0 && lines[lines.length - 1].trim() === "")
+        lines.pop()
+    for (var i = 0; i < lines.length; ++i)
+        lines[i] = "M|" + expandTabs(lines[i])
+    return lines.join("\n")
+}

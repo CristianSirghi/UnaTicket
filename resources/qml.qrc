@@ -17,6 +17,8 @@
         <file alias="sale/DestinationsPage.qml">../qml/sale/DestinationsPage.qml</file>
         <file alias="sale/TripsPage.qml">../qml/sale/TripsPage.qml</file>
         <file alias="sale/SeatsPage.qml">../qml/sale/SeatsPage.qml</file>
+        <file alias="sale/SalePage.qml">../qml/sale/SalePage.qml</file>
+        <file alias="sale/ResultPage.qml">../qml/sale/ResultPage.qml</file>
         <file alias="i18n/ticket_ro.qm">../translations/ticket_ro.qm</file>
         <file alias="i18n/ticket_ru.qm">../translations/ticket_ru.qm</file>
     </qresource>

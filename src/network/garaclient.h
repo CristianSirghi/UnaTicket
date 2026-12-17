@@ -43,12 +43,17 @@ public:
 
     // GET pe o comandă (destinatii, curse, locuri, inlesniri, sesiune, diag).
     Q_INVOKABLE int get(const QString &command, const QVariantMap &params = QVariantMap());
+    // POST (vanzare_calcul, vanzare, vanzare_tiparit, ...).
+    Q_INVOKABLE int post(const QString &command, const QVariantMap &params = QVariantMap());
+    // Id nou pentru o operație care scrie în bază (vânzare): serverul nu o face de două ori.
+    Q_INVOKABLE QString newOpId() const;
 
 signals:
     void serverUrlChanged();
     void deviceNameChanged();
     void sessionChanged();
-    // ok=false: message e textul de arătat casierului.
+    // ok=false: message e textul de arătat casierului; data are și câmpurile în plus
+    // ale erorii (ex. netiparit, reincarca), când serverul le-a trimis.
     void replied(int requestId, bool ok, const QVariant &data, const QString &message);
     // Tokenul a expirat sau nu mai e valid: aplicația trebuie să ceară din nou logarea.
     void sessionExpired(const QString &message);

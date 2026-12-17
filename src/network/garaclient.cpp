@@ -10,6 +10,7 @@
 #include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
+#include <QUuid>
 
 namespace {
 // Pe clouddev lista curselor ia ~4 s și locurile ~8 s; lăsăm loc și pentru rețea slabă.
@@ -96,6 +97,16 @@ int GaraClient::get(const QString &command, const QVariantMap &params)
     return send(command, params, false);
 }
 
+int GaraClient::post(const QString &command, const QVariantMap &params)
+{
+    return send(command, params, true);
+}
+
+QString GaraClient::newOpId() const
+{
+    return QUuid::createUuid().toString(QUuid::WithoutBraces);
+}
+
 int GaraClient::send(const QString &command, const QVariantMap &params, bool post)
 {
     const int requestId = m_nextId++;
@@ -163,7 +174,10 @@ void GaraClient::handleReply(QNetworkReply *reply, const QString &command, int r
         if (m_log)
             m_log->event(QStringLiteral("GARA"), QStringLiteral("%1 esuat: http %2, %3")
                                                      .arg(command).arg(http).arg(reply->errorString()));
-        emit replied(requestId, false, QVariant(), message);
+        // Nu se știe ce a făcut serverul: la vânzare aplicația întreabă după op_id.
+        QVariantMap info;
+        info.insert(QStringLiteral("fara_raspuns"), true);
+        emit replied(requestId, false, info, message);
         return;
     }
 
@@ -181,7 +195,7 @@ void GaraClient::handleReply(QNetworkReply *reply, const QString &command, int r
             emit sessionChanged();
             emit sessionExpired(message);
         }
-        emit replied(requestId, false, QVariant(), message);
+        emit replied(requestId, false, obj.toVariantMap(), message);
         return;
     }
 
