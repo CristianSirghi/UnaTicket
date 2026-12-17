@@ -9,9 +9,18 @@
         <file alias="components/controls/LoadState.qml">../qml/components/controls/LoadState.qml</file>
         <file alias="components/controls/PrimaryButton.qml">../qml/components/controls/PrimaryButton.qml</file>
         <file alias="components/controls/TouchArea.qml">../qml/components/controls/TouchArea.qml</file>
+        <file alias="components/controls/OptionSheet.qml">../qml/components/controls/OptionSheet.qml</file>
         <file alias="components/icons/IconSettings.qml">../qml/components/icons/IconSettings.qml</file>
         <file alias="start/WelcomePage.qml">../qml/start/WelcomePage.qml</file>
-        <file alias="settings/ServerPage.qml">../qml/settings/ServerPage.qml</file>
+        <file alias="settings/MainSetting.qml">../qml/settings/MainSetting.qml</file>
+        <file alias="settings/components/SettingsGroup.qml">../qml/settings/components/SettingsGroup.qml</file>
+        <file alias="settings/components/SettingsRow.qml">../qml/settings/components/SettingsRow.qml</file>
+        <file alias="settings/components/SettingsDivider.qml">../qml/settings/components/SettingsDivider.qml</file>
+        <file alias="settings/pages/LanguageSheet.qml">../qml/settings/pages/LanguageSheet.qml</file>
+        <file alias="settings/pages/ThemeSheet.qml">../qml/settings/pages/ThemeSheet.qml</file>
+        <file alias="settings/pages/TextSizeSheet.qml">../qml/settings/pages/TextSizeSheet.qml</file>
+        <file alias="settings/pages/TestTicket.qml">../qml/settings/pages/TestTicket.qml</file>
+        <file alias="settings/pages/ServerPage.qml">../qml/settings/pages/ServerPage.qml</file>
         <file alias="sale/Gara.js">../qml/sale/Gara.js</file>
         <file alias="sale/LoginPage.qml">../qml/sale/LoginPage.qml</file>
         <file alias="sale/DestinationsPage.qml">../qml/sale/DestinationsPage.qml</file>
@@ -28,6 +37,13 @@
         <file alias="icons/lock.png">icons/lock.png</file>
         <file alias="icons/eye.png">icons/eye.png</file>
         <file alias="icons/eye_off.png">icons/eye_off.png</file>
+        <file alias="icons/set_language.png">icons/set_language.png</file>
+        <file alias="icons/set_theme.png">icons/set_theme.png</file>
+        <file alias="icons/set_textsize.png">icons/set_textsize.png</file>
+        <file alias="icons/set_server.png">icons/set_server.png</file>
+        <file alias="icons/set_printer.png">icons/set_printer.png</file>
+        <file alias="icons/chevron.png">icons/chevron.png</file>
+        <file alias="icons/check.png">icons/check.png</file>
         <file alias="i18n/ticket_ro.qm">../translations/ticket_ro.qm</file>
         <file alias="i18n/ticket_ru.qm">../translations/ticket_ru.qm</file>
     </qresource>

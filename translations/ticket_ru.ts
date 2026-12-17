@@ -76,6 +76,14 @@
     </message>
 </context>
 <context>
+    <name>LanguageSheet</name>
+    <message>
+        <location filename="../qml/settings/pages/LanguageSheet.qml" line="19"/>
+        <source>Language</source>
+        <translation>Язык</translation>
+    </message>
+</context>
+<context>
     <name>LoadState</name>
     <message>
         <location filename="../qml/components/controls/LoadState.qml" line="43"/>
@@ -119,6 +127,44 @@
         <location filename="../qml/sale/LoginPage.qml" line="210"/>
         <source>Device %1</source>
         <translation>Устройство %1</translation>
+    </message>
+</context>
+<context>
+    <name>MainSetting</name>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="48"/>
+        <source>Settings</source>
+        <translation>Настройки</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="60"/>
+        <source>Language</source>
+        <translation>Язык</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="69"/>
+        <source>Theme</source>
+        <translation>Тема</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="78"/>
+        <source>Text size</source>
+        <translation>Размер текста</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="89"/>
+        <source>Server and device</source>
+        <translation>Сервер и устройство</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="100"/>
+        <source>Test ticket</source>
+        <translation>Пробный билет</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="109"/>
+        <source>Version %1</source>
+        <translation>Версия %1</translation>
     </message>
 </context>
 <context>
@@ -398,32 +444,32 @@
 <context>
     <name>ServerPage</name>
     <message>
-        <location filename="../qml/settings/ServerPage.qml" line="34"/>
+        <location filename="../qml/settings/pages/ServerPage.qml" line="34"/>
         <source>Server settings</source>
         <translation>Настройки сервера</translation>
     </message>
     <message>
-        <location filename="../qml/settings/ServerPage.qml" line="50"/>
+        <location filename="../qml/settings/pages/ServerPage.qml" line="50"/>
         <source>Connected. Environment %1, database time %2.</source>
         <translation>Подключено. Среда %1, время базы %2.</translation>
     </message>
     <message>
-        <location filename="../qml/settings/ServerPage.qml" line="70"/>
+        <location filename="../qml/settings/pages/ServerPage.qml" line="75"/>
         <source>Server address</source>
         <translation>Адрес сервера</translation>
     </message>
     <message>
-        <location filename="../qml/settings/ServerPage.qml" line="84"/>
+        <location filename="../qml/settings/pages/ServerPage.qml" line="89"/>
         <source>Device name</source>
         <translation>Имя устройства</translation>
     </message>
     <message>
-        <location filename="../qml/settings/ServerPage.qml" line="97"/>
+        <location filename="../qml/settings/pages/ServerPage.qml" line="102"/>
         <source>The device must be registered by the administrator on its own cash desk. Changing these settings logs the cashier out.</source>
         <translation>Устройство должно быть зарегистрировано администратором на своей кассе. Изменение этих настроек завершает сеанс кассира.</translation>
     </message>
     <message>
-        <location filename="../qml/settings/ServerPage.qml" line="105"/>
+        <location filename="../qml/settings/pages/ServerPage.qml" line="110"/>
         <source>Save and check</source>
         <translation>Сохранить и проверить</translation>
     </message>
@@ -509,6 +555,72 @@
         <location filename="../src/printing/smartoneprinter.cpp" line="128"/>
         <source>Couldn&apos;t print (code %1).</source>
         <translation>Не удалось напечатать (код %1).</translation>
+    </message>
+</context>
+<context>
+    <name>TestTicket</name>
+    <message>
+        <location filename="../qml/settings/pages/TestTicket.qml" line="14"/>
+        <source>Printing…</source>
+        <translation>Печать…</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/TestTicket.qml" line="15"/>
+        <source>Printed</source>
+        <translation>Напечатано</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/TestTicket.qml" line="45"/>
+        <source>The ticket was not printed.</source>
+        <translation>Билет не напечатан.</translation>
+    </message>
+</context>
+<context>
+    <name>TextSizeSheet</name>
+    <message>
+        <location filename="../qml/settings/pages/TextSizeSheet.qml" line="17"/>
+        <source>Text size</source>
+        <translation>Размер текста</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/TextSizeSheet.qml" line="19"/>
+        <source>Small</source>
+        <translation>Мелкий</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/TextSizeSheet.qml" line="20"/>
+        <source>Normal</source>
+        <translation>Обычный</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/TextSizeSheet.qml" line="21"/>
+        <source>Large</source>
+        <translation>Крупный</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/TextSizeSheet.qml" line="22"/>
+        <source>Extra large</source>
+        <translation>Очень крупный</translation>
+    </message>
+</context>
+<context>
+    <name>ThemeSheet</name>
+    <message>
+        <location filename="../qml/settings/pages/ThemeSheet.qml" line="10"/>
+        <location filename="../qml/settings/pages/ThemeSheet.qml" line="15"/>
+        <source>Dark</source>
+        <translation>Тёмная</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/ThemeSheet.qml" line="10"/>
+        <location filename="../qml/settings/pages/ThemeSheet.qml" line="14"/>
+        <source>Light</source>
+        <translation>Светлая</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/ThemeSheet.qml" line="12"/>
+        <source>Theme</source>
+        <translation>Тема</translation>
     </message>
 </context>
 <context>

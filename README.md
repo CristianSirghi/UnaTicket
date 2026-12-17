@@ -18,7 +18,9 @@ SmartOne de aici e luat din UnaWaiter.
 | `src/core/` | `AppLog` (jurnal pe disc), `TranslationManager`, `appversion.h` (versiunea, o singură linie) |
 | `src/platform/` | `SafeArea`, `SystemTheme`, `Haptics` |
 | `qml/start/WelcomePage.qml` | ecranul de start (tiparul UnaWaiter): logo, roata dințată → setările serverului, „Autentificare” |
-| `qml/settings/ServerPage.qml` | adresa serverului și numele aparatului |
+| `qml/settings/MainSetting.qml` | ecranul de setări (roata de pe start): doar lista de rânduri |
+| `qml/settings/pages/` | câte un fișier pe setare: `LanguageSheet`, `ThemeSheet`, `TextSizeSheet` (liste care urcă de jos, pe `OptionSheet`), `ServerPage` (adresa serverului, numele aparatului), `TestTicket` (bilet de probă) |
+| `qml/settings/components/` | `SettingsGroup`, `SettingsRow`, `SettingsDivider`: cardurile și rândurile ecranului de setări |
 | `resources/icons/` | logo-ul și roata din UnaWaiter; PNG-urile proprii (autobuz, utilizator, lacăt, ochi) sunt randate din `src/*.svg` |
 | `android/` | pachet `md.una.unaticket`, `UnaTicketActivity` (WifiLock), Gradle 6.5 / AGP 4.1.3 |
 

@@ -1,8 +1,8 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../theme"
-import "../components/controls" as Components
+import "../../theme"
+import "../../components/controls" as Components
 
 // Adresa serverului PHP și numele aparatului din T0COMPUTERS.
 // Schimbarea oricăreia închide sesiunea casierului.
@@ -54,8 +54,13 @@ Page {
     }
 
     Flickable {
+        id: flick
+
         anchors.fill: parent
-        contentHeight: form.implicitHeight + 48
+        // lățimea din flick, înălțimea din height (nu implicitHeight): altfel etichetele
+        // WordWrap se recalculează pe loc și dau binding loop pe contentHeight
+        contentWidth: width
+        contentHeight: form.height + 32 + safeArea.bottom
         clip: true
 
         ColumnLayout {
@@ -63,7 +68,7 @@ Page {
 
             x: 24
             y: 16
-            width: parent.width - 48
+            width: flick.width - 48
             spacing: 12
 
             Label {

@@ -4,7 +4,8 @@ import QtQuick.Controls 2.15
 import Qt.labs.settings 1.0
 import "theme"
 import "start" as Start
-import "settings" as SettingsPages
+import "settings" as AppSettings
+import "settings/pages" as SettingsPages
 import "sale" as Sale
 
 ApplicationWindow {
@@ -49,6 +50,21 @@ ApplicationWindow {
 
         Start.WelcomePage {
             onSignInRequested: stack.push(gara.loggedIn ? destinationsPage : loginPage)
+            onSettingsRequested: stack.push(settingsPage)
+        }
+    }
+
+    Component {
+        id: settingsPage
+
+        AppSettings.MainSetting {
+            language: appWindow.language
+            onBackRequested: stack.pop()
+            onServerRequested: stack.push(serverPage)
+            onLanguageRequested: {
+                appWindow.language = code
+                translationManager.setLanguage(code)
+            }
         }
     }
 
