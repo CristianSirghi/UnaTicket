@@ -53,16 +53,16 @@ Page {
         Item { Layout.preferredHeight: 32 }
 
         Label {
-            text: "UNA.md | Transport"
+            text: "UNA.md | Ruta Mobile"
             font.pixelSize: 12 * Theme.fontScale
             color: Theme.textSecondary
             Layout.alignment: Qt.AlignHCenter
         }
 
         Image {
-            // desenul: resources/icons/src/bus.svg, randat în bus.png (960×1044)
-            property real iconHeight: 128 * Theme.fontScale
-            property real iconWidth: iconHeight * (960 / 1044)
+            // desenul: resources/icons/src/bus.svg (autobuz din profil cu pin), randat în bus.png (960×731)
+            property real iconWidth: 170 * Theme.fontScale
+            property real iconHeight: iconWidth * (731 / 960)
 
             source: "qrc:/icons/bus.png"
             fillMode: Image.PreserveAspectFit
@@ -93,17 +93,18 @@ Page {
             Layout.alignment: Qt.AlignHCenter
         }
 
+        // butonul plin, albastru, ca în macheta paginii de start
         Rectangle {
             Layout.fillWidth: true
-            Layout.preferredHeight: 52
-            radius: 26
-            color: Theme.surface
+            Layout.preferredHeight: 56
+            radius: 28
+            color: Theme.primary
 
             Label {
                 anchors.centerIn: parent
                 text: gara.loggedIn ? qsTr("Continue") : qsTr("Sign in")
-                color: Theme.primary
-                font.pixelSize: 16 * Theme.fontScale
+                color: "white"
+                font.pixelSize: 17 * Theme.fontScale
                 font.bold: true
             }
 
