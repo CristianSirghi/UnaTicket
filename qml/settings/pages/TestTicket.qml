@@ -18,7 +18,7 @@ Item {
                                       : (root.printState === "" || root.busy) ? Theme.textSecondary
                                       : Theme.danger
 
-    function document() {
+    function ticketText() {
         return [
             "T|BILET DE PROBA",
             "C|UnaTicket " + appVersion,
@@ -29,11 +29,11 @@ Item {
         ].join("\n")
     }
 
-    function print() {
+    function printTicket() {
         if (root.busy)
             return
         root.printState = "busy"
-        smartOnePrinter.printDocument(root.document(), "test")
+        smartOnePrinter.printDocument(root.ticketText(), "test")
     }
 
     Connections {

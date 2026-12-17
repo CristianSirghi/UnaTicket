@@ -1,0 +1,175 @@
+import QtQuick 2.15
+import QtQuick.Controls 2.15
+import QtQuick.Layouts 1.15
+import "../../theme"
+import "../../components/controls" as Components
+import "../components" as SaleUi
+import "../Gara.js" as Gara
+import ".." as SaleData
+
+// Primul pas al vânzării: destinația (și ziua, din pastila de sus).
+// Căutarea e calea principală, ca în CASA; deasupra listei, plăcile cu destinațiile vândute
+// des pe acest aparat. Destinațiile fără plecări rămase stau la sfârșit, cu gri. Piesele stau în ../components/, memoria frecventelor în ../FrequentDestinations.
+Page {
+    id: root
+
+    property var day: Gara.today()
+    property var destinations: []
+    property int requestId: 0
+    property bool busy: false
+    property string errorText: ""
+
+    signal destinationChosen(var day, int destId, string destName)
+    signal backRequested()
+    signal logoutRequested()
+
+    readonly property bool searching: searchField.displayText !== "" || searchField.activeFocus
+
+    readonly property bool isToday: Gara.daysFromToday(root.day) === 0
+
+    // Cele fără plecări rămase (azi totul a plecat) merg la sfârșit, în ordinea alfabetică.
+    readonly property var filtered: {
+        var q = Gara.fold(searchField.displayText)
+        var open = []
+        var gone = []
+        for (var i = 0; i < root.destinations.length; ++i) {
+            var d = root.destinations[i]
+            if (q !== "" && Gara.fold(d.denumire).indexOf(q) < 0)
+                continue
+            if (d.urmatoarea)
+                open.push(d)
+            else
+                gone.push(d)
+        }
+        return open.concat(gone)
+    }
+
+    function load() {
+        root.busy = true
+        root.errorText = ""
+        root.destinations = []
+        root.requestId = gara.get("destinatii", { zi: Gara.dayParam(root.day) })
+    }
+
+    function choose(d) {
+        frequent.record(d.id)
+        root.destinationChosen(root.day, d.id, Gara.placeName(d.denumire))
+    }
+
+    background: Rectangle { color: Theme.background }
+
+    Connections {
+        target: gara
+
+        function onReplied(requestId, ok, data, message) {
+            if (requestId !== root.requestId)
+                return
+            root.busy = false
+            if (ok)
+                root.destinations = data.destinatii
+            else
+                root.errorText = message
+        }
+    }
+
+    Component.onCompleted: load()
+
+    SaleData.FrequentDestinations {
+        id: frequent
+    }
+
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.leftMargin: 16
+        anchors.rightMargin: 16
+        anchors.topMargin: safeArea.top + 12
+        spacing: 0
+
+        SaleUi.CashierHeader {
+            Layout.fillWidth: true
+            dayText: Gara.dayShort(root.day)
+            otherDay: Gara.daysFromToday(root.day) !== 0
+            onDayRequested: daySheet.open()
+            onLogoutRequested: logoutDialog.open()
+        }
+
+        Components.SearchField {
+            id: searchField
+
+            placeholderText: qsTr("Search destination")
+            Layout.fillWidth: true
+            Layout.topMargin: 16
+        }
+
+        SaleUi.FrequentTiles {
+            destinations: root.searching ? [] : frequent.top(root.destinations, 4)
+            today: root.isToday
+            Layout.fillWidth: true
+            Layout.topMargin: 12
+            onChosen: root.choose(destination)
+        }
+
+        // toată lista, pe un singur card alb
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.topMargin: 12
+            Layout.bottomMargin: 12 + safeArea.bottom
+            radius: 14
+            color: Theme.surface
+            border.color: Theme.border
+
+            ListView {
+                id: list
+
+                anchors.fill: parent
+                anchors.margins: 1
+                topMargin: 4
+                bottomMargin: 4
+                clip: true
+                model: root.filtered
+
+                delegate: SaleUi.DestinationRow {
+                    width: list.width
+                    destination: modelData
+                    today: root.isToday
+                    last: index === list.count - 1
+                    onClicked: root.choose(modelData)
+                }
+            }
+
+            Components.LoadState {
+                anchors.fill: parent
+                busy: root.busy
+                error: root.errorText
+                empty: root.filtered.length === 0
+                emptyText: root.destinations.length === 0
+                           ? qsTr("No trips for sale on this day.")
+                           : qsTr("Nothing found.")
+                onRetry: root.load()
+            }
+        }
+    }
+
+    Components.ConfirmDialog {
+        id: logoutDialog
+
+        title: qsTr("Log out?")
+        text: qsTr("To sell again you will need to enter your password.")
+        acceptText: qsTr("Log out")
+        danger: true
+        onAccepted: root.logoutRequested()
+    }
+
+    SaleUi.DaySheet {
+        id: daySheet
+
+        selected: root.day
+        onChosen: {
+            if (Gara.daysFromToday(day) === Gara.daysFromToday(root.day))
+                return
+            root.day = day
+            root.load()
+        }
+    }
+}

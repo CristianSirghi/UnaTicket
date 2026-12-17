@@ -6,7 +6,7 @@ import "theme"
 import "start" as Start
 import "settings" as AppSettings
 import "settings/pages" as SettingsPages
-import "sale" as Sale
+import "sale/pages" as Sale
 
 ApplicationWindow {
     id: appWindow
@@ -71,7 +71,7 @@ ApplicationWindow {
     Component {
         id: loginPage
 
-        Sale.LoginPage {
+        Start.LoginPage {
             onBackRequested: stack.pop()
             onLoggedIn: stack.replace(destinationsPage)
         }

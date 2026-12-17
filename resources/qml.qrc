@@ -10,6 +10,8 @@
         <file alias="components/controls/PrimaryButton.qml">../qml/components/controls/PrimaryButton.qml</file>
         <file alias="components/controls/TouchArea.qml">../qml/components/controls/TouchArea.qml</file>
         <file alias="components/controls/OptionSheet.qml">../qml/components/controls/OptionSheet.qml</file>
+        <file alias="components/controls/SearchField.qml">../qml/components/controls/SearchField.qml</file>
+        <file alias="components/controls/ConfirmDialog.qml">../qml/components/controls/ConfirmDialog.qml</file>
         <file alias="components/icons/IconSettings.qml">../qml/components/icons/IconSettings.qml</file>
         <file alias="start/WelcomePage.qml">../qml/start/WelcomePage.qml</file>
         <file alias="settings/MainSetting.qml">../qml/settings/MainSetting.qml</file>
@@ -22,12 +24,20 @@
         <file alias="settings/pages/TestTicket.qml">../qml/settings/pages/TestTicket.qml</file>
         <file alias="settings/pages/ServerPage.qml">../qml/settings/pages/ServerPage.qml</file>
         <file alias="sale/Gara.js">../qml/sale/Gara.js</file>
-        <file alias="sale/LoginPage.qml">../qml/sale/LoginPage.qml</file>
-        <file alias="sale/DestinationsPage.qml">../qml/sale/DestinationsPage.qml</file>
-        <file alias="sale/TripsPage.qml">../qml/sale/TripsPage.qml</file>
-        <file alias="sale/SeatsPage.qml">../qml/sale/SeatsPage.qml</file>
-        <file alias="sale/SalePage.qml">../qml/sale/SalePage.qml</file>
-        <file alias="sale/ResultPage.qml">../qml/sale/ResultPage.qml</file>
+        <file alias="start/LoginPage.qml">../qml/start/LoginPage.qml</file>
+        <file alias="sale/pages/DestinationsPage.qml">../qml/sale/pages/DestinationsPage.qml</file>
+        <file alias="sale/FrequentDestinations.qml">../qml/sale/FrequentDestinations.qml</file>
+        <file alias="sale/components/CashierHeader.qml">../qml/sale/components/CashierHeader.qml</file>
+        <file alias="sale/components/DaySheet.qml">../qml/sale/components/DaySheet.qml</file>
+        <file alias="sale/components/FrequentTiles.qml">../qml/sale/components/FrequentTiles.qml</file>
+        <file alias="sale/components/DestinationRow.qml">../qml/sale/components/DestinationRow.qml</file>
+        <file alias="sale/components/TripTile.qml">../qml/sale/components/TripTile.qml</file>
+        <file alias="sale/components/SeatButton.qml">../qml/sale/components/SeatButton.qml</file>
+        <file alias="sale/components/SeatMap.qml">../qml/sale/components/SeatMap.qml</file>
+        <file alias="sale/pages/TripsPage.qml">../qml/sale/pages/TripsPage.qml</file>
+        <file alias="sale/pages/SeatsPage.qml">../qml/sale/pages/SeatsPage.qml</file>
+        <file alias="sale/pages/SalePage.qml">../qml/sale/pages/SalePage.qml</file>
+        <file alias="sale/pages/ResultPage.qml">../qml/sale/pages/ResultPage.qml</file>
         <file alias="icons/una_logo.png">icons/una_logo.png</file>
         <file alias="icons/settings.png">icons/settings.png</file>
         <file alias="icons/settings_white.png">icons/settings_white.png</file>
@@ -44,6 +54,10 @@
         <file alias="icons/set_printer.png">icons/set_printer.png</file>
         <file alias="icons/chevron.png">icons/chevron.png</file>
         <file alias="icons/check.png">icons/check.png</file>
+        <file alias="icons/search.png">icons/search.png</file>
+        <file alias="icons/calendar.png">icons/calendar.png</file>
+        <file alias="icons/logout.png">icons/logout.png</file>
+        <file alias="icons/clear.png">icons/clear.png</file>
         <file alias="i18n/ticket_ro.qm">../translations/ticket_ro.qm</file>
         <file alias="i18n/ticket_ru.qm">../translations/ticket_ru.qm</file>
     </qresource>

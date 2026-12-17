@@ -1,9 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../theme"
-import "../components/controls" as Components
-import "Gara.js" as Gara
+import "../../theme"
+import "../../components/controls" as Components
+import "../Gara.js" as Gara
 
 // Biletele alese: reducerea pe fiecare loc, suma exactă (calculată de server, fără să
 // rămână ceva în bază) și încasarea cu numerar. Vânzarea se scrie abia la „Încasează”.

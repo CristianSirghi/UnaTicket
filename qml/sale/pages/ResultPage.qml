@@ -1,9 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../theme"
-import "../components/controls" as Components
-import "Gara.js" as Gara
+import "../../theme"
+import "../../components/controls" as Components
+import "../Gara.js" as Gara
 
 // După vânzare (sau la retipărirea unui bilet rămas netipărit): biletele se tipăresc
 // pe rând, iar serverul află ce a ieșit pe hârtie (PRINTS) și ce nu (T0BILET_ERR).

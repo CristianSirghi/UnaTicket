@@ -101,7 +101,7 @@ Page {
                     value: testTicket.stateText
                     valueColor: testTicket.stateColor
                     showChevron: false
-                    onClicked: testTicket.print()
+                    onClicked: testTicket.printTicket()
                 }
             }
 

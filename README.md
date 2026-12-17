@@ -18,9 +18,16 @@ SmartOne de aici e luat din UnaWaiter.
 | `src/core/` | `AppLog` (jurnal pe disc), `TranslationManager`, `appversion.h` (versiunea, o singură linie) |
 | `src/platform/` | `SafeArea`, `SystemTheme`, `Haptics` |
 | `qml/start/WelcomePage.qml` | ecranul de start (tiparul UnaWaiter): logo, roata dințată → setările serverului, „Autentificare” |
+| `qml/start/LoginPage.qml` | logarea casierului: utilizator și parolă, cu ochiul care arată parola |
 | `qml/settings/MainSetting.qml` | ecranul de setări (roata de pe start): doar lista de rânduri |
 | `qml/settings/pages/` | câte un fișier pe setare: `LanguageSheet`, `ThemeSheet`, `TextSizeSheet` (liste care urcă de jos, pe `OptionSheet`), `ServerPage` (adresa serverului, numele aparatului), `TestTicket` (bilet de probă) |
 | `qml/settings/components/` | `SettingsGroup`, `SettingsRow`, `SettingsDivider`: cardurile și rândurile ecranului de setări |
+| `qml/sale/pages/DestinationsPage.qml` | primul pas al vânzării: căutarea destinației, plăcile cu destinațiile frecvente pe aparat (`FrequentDestinations`, ținute local), lista cu ora următoarei plecări; piesele în `qml/sale/components/` |
+| `qml/sale/pages/TripsPage.qml` | cursele spre stația aleasă: orar pe 2 coloane (`components/TripTile`) cu ora, prețul, ruta și locurile; cursele plecate azi strânse sus |
+| `qml/sale/pages/SeatsPage.qml` | locurile: schema 2+2 (`components/SeatMap`, `SeatButton`) cu libere, ocupate și nevândabile, locurile în picioare separat, „Primul liber” |
+| `qml/sale/pages/SalePage.qml`, `ResultPage.qml` | calculul, încasarea numerar și tiparul; rezultatul vânzării (încă în forma veche) |
+| `qml/sale/components/` | piesele paginilor de vânzare: capul cu casierul, calendarul, plăcile, rândurile, schema locurilor |
+| `qml/sale/Gara.js`, `FrequentDestinations.qml` | ajutoare comune ale vânzării (zile, nume, bani) și memoria destinațiilor frecvente pe aparat |
 | `resources/icons/` | logo-ul și roata din UnaWaiter; PNG-urile proprii (autobuz, utilizator, lacăt, ochi) sunt randate din `src/*.svg` |
 | `android/` | pachet `md.una.unaticket`, `UnaTicketActivity` (WifiLock), Gradle 6.5 / AGP 4.1.3 |
 

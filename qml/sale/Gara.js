@@ -36,6 +36,16 @@ function dayLabel(d) {
     return Qt.formatDate(d, "ddd") + ", " + s
 }
 
+// Scurt, pentru capul paginii: "Azi", "Mâine", "Vi, 19.12".
+function dayShort(d) {
+    var n = daysFromToday(d)
+    if (n === 0)
+        return qsTr("Today")
+    if (n === 1)
+        return qsTr("Tomorrow")
+    return Qt.formatDate(d, "ddd, dd.MM")
+}
+
 // Pentru căutare: fără diacritice, fără majuscule.
 function fold(s) {
     s = String(s === undefined || s === null ? "" : s).toLowerCase().trim()
@@ -47,6 +57,23 @@ function fold(s) {
         out += k >= 0 ? to[k] : s[i]
     }
     return out
+}
+
+// Numele din baza sunt cu majuscule ("ANENII NOI +"): le arătăm „Anenii Noi +”.
+// Codurile scurte și textul mic din paranteze rămân: "BARLAD (ROM)", "ORHEI (retur)".
+function placeName(s) {
+    s = String(s === undefined || s === null ? "" : s).trim()
+    return s.replace(/\([^)]*\)|[^\s(]+/g, function (w) {
+        if (w.charAt(0) === "(") {
+            // "(ROM)" și "(retur)" rămân; "(ORHEI)" -> "(Orhei)"
+            if (w.length <= 5 || w === w.toLowerCase())
+                return w
+            return "(" + placeName(w.slice(1, -1)) + ")"
+        }
+        return w.toLowerCase().replace(/(^|[^a-zăâîșşțţ0-9])([a-zăâîșşțţ])/g, function (m, sep, c) {
+            return sep + c.toUpperCase()
+        })
+    })
 }
 
 // "CHISINAU->TIRASPOL" se rupe pe rând la "-": săgeată cu spații, ca să se rupă între orașe.
