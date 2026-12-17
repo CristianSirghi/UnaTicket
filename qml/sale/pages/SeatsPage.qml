@@ -105,45 +105,13 @@ Page {
         spacing: 0
 
         // capul: înapoi, ora și stația, ruta și prețul
-        RowLayout {
-            spacing: 12
+        SaleUi.TripHeader {
+            trip: root.trip
+            destName: root.destName
+            day: root.day
+            showPrice: true
             Layout.fillWidth: true
-
-            Components.BackButton {
-                color: Theme.textPrimary
-                onClicked: root.backRequested()
-            }
-
-            ColumnLayout {
-                spacing: 0
-                Layout.fillWidth: true
-
-                Label {
-                    text: (root.trip.ora_plecare || "") + " · " + root.destName
-                    font.pixelSize: 19 * Theme.fontScale
-                    font.bold: true
-                    color: Theme.textPrimary
-                    elide: Text.ElideRight
-                    Layout.fillWidth: true
-                }
-
-                Label {
-                    text: Gara.placeName(Gara.routeName(root.trip.denumire)) + " · " + Gara.money(root.trip.pret)
-                    font.pixelSize: 13 * Theme.fontScale
-                    color: Theme.textSecondary
-                    elide: Text.ElideRight
-                    Layout.fillWidth: true
-                }
-
-                Label {
-                    visible: Gara.daysFromToday(root.day) !== 0
-                    text: Gara.dayLabel(root.day)
-                    font.pixelSize: 13 * Theme.fontScale
-                    font.bold: true
-                    color: Theme.primary
-                    Layout.fillWidth: true
-                }
-            }
+            onBackRequested: root.backRequested()
         }
 
         // câte sunt libere și „Primul liber”

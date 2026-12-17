@@ -24,9 +24,11 @@
         <file alias="settings/pages/TestTicket.qml">../qml/settings/pages/TestTicket.qml</file>
         <file alias="settings/pages/ServerPage.qml">../qml/settings/pages/ServerPage.qml</file>
         <file alias="sale/Gara.js">../qml/sale/Gara.js</file>
+        <file alias="sale/Passengers.js">../qml/sale/Passengers.js</file>
         <file alias="start/LoginPage.qml">../qml/start/LoginPage.qml</file>
         <file alias="sale/pages/DestinationsPage.qml">../qml/sale/pages/DestinationsPage.qml</file>
         <file alias="sale/FrequentDestinations.qml">../qml/sale/FrequentDestinations.qml</file>
+        <file alias="sale/SaleOrder.qml">../qml/sale/SaleOrder.qml</file>
         <file alias="sale/components/CashierHeader.qml">../qml/sale/components/CashierHeader.qml</file>
         <file alias="sale/components/DaySheet.qml">../qml/sale/components/DaySheet.qml</file>
         <file alias="sale/components/FrequentTiles.qml">../qml/sale/components/FrequentTiles.qml</file>
@@ -34,6 +36,14 @@
         <file alias="sale/components/TripTile.qml">../qml/sale/components/TripTile.qml</file>
         <file alias="sale/components/SeatButton.qml">../qml/sale/components/SeatButton.qml</file>
         <file alias="sale/components/SeatMap.qml">../qml/sale/components/SeatMap.qml</file>
+        <file alias="sale/components/TicketRow.qml">../qml/sale/components/TicketRow.qml</file>
+        <file alias="sale/components/PassengerSheet.qml">../qml/sale/components/PassengerSheet.qml</file>
+        <file alias="sale/components/CashReceived.qml">../qml/sale/components/CashReceived.qml</file>
+        <file alias="sale/components/PayButton.qml">../qml/sale/components/PayButton.qml</file>
+        <file alias="sale/components/TripHeader.qml">../qml/sale/components/TripHeader.qml</file>
+        <file alias="sale/components/TicketList.qml">../qml/sale/components/TicketList.qml</file>
+        <file alias="sale/components/TotalBlock.qml">../qml/sale/components/TotalBlock.qml</file>
+        <file alias="sale/components/UnprintedCard.qml">../qml/sale/components/UnprintedCard.qml</file>
         <file alias="sale/pages/TripsPage.qml">../qml/sale/pages/TripsPage.qml</file>
         <file alias="sale/pages/SeatsPage.qml">../qml/sale/pages/SeatsPage.qml</file>
         <file alias="sale/pages/SalePage.qml">../qml/sale/pages/SalePage.qml</file>
@@ -58,6 +68,8 @@
         <file alias="icons/calendar.png">icons/calendar.png</file>
         <file alias="icons/logout.png">icons/logout.png</file>
         <file alias="icons/clear.png">icons/clear.png</file>
+        <file alias="icons/cash_white.png">icons/cash_white.png</file>
+        <file alias="icons/card_white.png">icons/card_white.png</file>
         <file alias="i18n/ticket_ro.qm">../translations/ticket_ro.qm</file>
         <file alias="i18n/ticket_ru.qm">../translations/ticket_ru.qm</file>
     </qresource>

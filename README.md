@@ -25,9 +25,11 @@ SmartOne de aici e luat din UnaWaiter.
 | `qml/sale/pages/DestinationsPage.qml` | primul pas al vânzării: căutarea destinației, plăcile cu destinațiile frecvente pe aparat (`FrequentDestinations`, ținute local), lista cu ora următoarei plecări; piesele în `qml/sale/components/` |
 | `qml/sale/pages/TripsPage.qml` | cursele spre stația aleasă: orar pe 2 coloane (`components/TripTile`) cu ora, prețul, ruta și locurile; cursele plecate azi strânse sus |
 | `qml/sale/pages/SeatsPage.qml` | locurile: schema 2+2 (`components/SeatMap`, `SeatButton`) cu libere, ocupate și nevândabile, locurile în picioare separat, „Primul liber” |
-| `qml/sale/pages/SalePage.qml`, `ResultPage.qml` | calculul, încasarea numerar și tiparul; rezultatul vânzării (încă în forma veche) |
-| `qml/sale/components/` | piesele paginilor de vânzare: capul cu casierul, calendarul, plăcile, rândurile, schema locurilor |
+| `qml/sale/pages/SalePage.qml` | biletele (un rând pe loc; peste 3 locuri cele fără date strânse într-un rând), reducerea și datele pasagerului într-un panou de jos, suma calculată de server, numerarul primit („Exact” din start) și restul; butoanele Numerar și Card (cardul încă inactiv). Pagina doar leagă piesele: cererile în `SaleOrder.qml`, regulile în `Passengers.js` |
+| `qml/sale/pages/ResultPage.qml` | rezultatul vânzării și tiparul (încă în forma veche) |
+| `qml/sale/components/` | piesele paginilor de vânzare: capul cu casierul, calendarul, plăcile, rândurile, schema locurilor, capul cursei (locuri și vânzare), lista biletelor, panoul pasagerului, suma, numerarul primit, butonul de plată, biletul netipărit |
 | `qml/sale/Gara.js`, `FrequentDestinations.qml` | ajutoare comune ale vânzării (zile, nume, bani) și memoria destinațiilor frecvente pe aparat |
+| `qml/sale/SaleOrder.qml`, `Passengers.js` | vânzarea față de server (reduceri, calcul, încasare, verificare, bilet netipărit); regulile locurilor (date lipsă, rânduri, sume) |
 | `resources/icons/` | logo-ul și roata din UnaWaiter; PNG-urile proprii (autobuz, utilizator, lacăt, ochi) sunt randate din `src/*.svg` |
 | `android/` | pachet `md.una.unaticket`, `UnaTicketActivity` (WifiLock), Gradle 6.5 / AGP 4.1.3 |
 

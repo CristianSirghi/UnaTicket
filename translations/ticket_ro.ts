@@ -2,6 +2,39 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ro_RO">
 <context>
+    <name>CashReceived</name>
+    <message>
+        <location filename="../qml/sale/components/CashReceived.qml" line="32"/>
+        <source>Exact</source>
+        <translation>Exact</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashReceived.qml" line="42"/>
+        <source>Other</source>
+        <translation>Altă</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashReceived.qml" line="60"/>
+        <source>Cash received</source>
+        <translation>Numerar primit</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashReceived.qml" line="113"/>
+        <source>Amount received</source>
+        <translation>Suma primită</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashReceived.qml" line="123"/>
+        <source>Change</source>
+        <translation>Rest</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashReceived.qml" line="131"/>
+        <source>not enough</source>
+        <translation>insuficient</translation>
+    </message>
+</context>
+<context>
     <name>CashierHeader</name>
     <message>
         <location filename="../qml/sale/components/CashierHeader.qml" line="49"/>
@@ -273,6 +306,122 @@
     </message>
 </context>
 <context>
+    <name>PassengerSheet</name>
+    <message>
+        <location filename="../qml/sale/components/PassengerSheet.qml" line="132"/>
+        <source>Seat %1</source>
+        <translation>Locul %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/PassengerSheet.qml" line="141"/>
+        <source>Discount</source>
+        <translation>Reducere</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/PassengerSheet.qml" line="156"/>
+        <source>No discount</source>
+        <translation>Fără reducere</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/PassengerSheet.qml" line="196"/>
+        <source>Discount document number</source>
+        <translation>Numărul legitimației</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/PassengerSheet.qml" line="210"/>
+        <source>Passenger name</source>
+        <translation>Numele pasagerului</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/PassengerSheet.qml" line="224"/>
+        <source>C (upholstered) or N (not upholstered)</source>
+        <translation>C (capitonat) sau N (necapitonat)</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/PassengerSheet.qml" line="225"/>
+        <source>Passport number</source>
+        <translation>Numărul pașaportului</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/PassengerSheet.qml" line="248"/>
+        <source>Done</source>
+        <translation>Gata</translation>
+    </message>
+</context>
+<context>
+    <name>Passengers</name>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="31"/>
+        <source>Enter the discount document number.</source>
+        <translation>Introduceți numărul legitimației.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="33"/>
+        <source>Enter the passenger&apos;s name.</source>
+        <translation>Introduceți numele pasagerului.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="35"/>
+        <source>Enter C (upholstered) or N (not upholstered) in the passport field.</source>
+        <translation>Introduceți C (capitonat) sau N (necapitonat) în câmpul pașaport.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="37"/>
+        <source>Enter the passport number.</source>
+        <translation>Introduceți numărul pașaportului.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="46"/>
+        <source>Seat %1: %2</source>
+        <translation>Locul %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="79"/>
+        <source>data missing</source>
+        <translation>lipsesc datele</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="83"/>
+        <source>Enter name and passport</source>
+        <translation>Introduceți numele și pașaportul</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="86"/>
+        <source>no discount</source>
+        <translation>fără reducere</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="103"/>
+        <source>fare</source>
+        <translation>tarif</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="104"/>
+        <source>advance sale fee</source>
+        <translation>comision vânzare în avans</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="105"/>
+        <source>luggage</source>
+        <translation>bagaj</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="106"/>
+        <source>discount</source>
+        <translation>reducere</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="107"/>
+        <source>seat reservation</source>
+        <translation>rezervare loc</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/Passengers.js" line="108"/>
+        <source>booking</source>
+        <translation>bronare</translation>
+    </message>
+</context>
+<context>
     <name>ResultPage</name>
     <message>
         <location filename="../qml/sale/pages/ResultPage.qml" line="52"/>
@@ -341,171 +490,44 @@
     </message>
 </context>
 <context>
-    <name>SalePage</name>
+    <name>SaleOrder</name>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="71"/>
-        <source>Seat %1: enter the discount document number.</source>
-        <translation>Locul %1: introduceți numărul legitimației.</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="73"/>
-        <source>Seat %1: the document number must have %2 to %3 characters.</source>
-        <translation>Locul %1: numărul legitimației trebuie să aibă între %2 și %3 caractere.</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="76"/>
-        <source>Seat %1: enter the passenger&apos;s name.</source>
-        <translation>Locul %1: introduceți numele pasagerului.</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="78"/>
-        <source>Seat %1: enter C (upholstered) or N (not upholstered) in the passport field.</source>
-        <translation>Locul %1: introduceți C (capitonat) sau N (necapitonat) în câmpul pașaport.</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="80"/>
-        <source>Seat %1: enter the passport number.</source>
-        <translation>Locul %1: introduceți numărul pașaportului.</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="136"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="62"/>
         <source>The amount received is less than the amount to pay.</source>
         <translation>Suma primită e mai mică decât suma de plată.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="187"/>
-        <source>Tickets</source>
-        <translation>Bilete</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="240"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="135"/>
         <source>The server is still processing the sale. Check again in a few seconds.</source>
         <translation>Serverul încă procesează vânzarea. Verificați din nou peste câteva secunde.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="245"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="140"/>
         <source>The sale was not recorded. You can try again.</source>
         <translation>Vânzarea nu s-a înregistrat. Puteți încerca din nou.</translation>
     </message>
+</context>
+<context>
+    <name>SalePage</name>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="313"/>
-        <source>Ticket %1 was sold but not printed. Reprint it before selling again.</source>
-        <translation>Biletul %1 a fost vândut, dar nu s-a tipărit. Retipăriți-l înainte de o vânzare nouă.</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="321"/>
-        <source>Reprint ticket</source>
-        <translation>Retipărește biletul</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="359"/>
-        <source>Seat %1</source>
-        <translation>Locul %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="397"/>
-        <source>No discount</source>
-        <translation>Fără reducere</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="406"/>
-        <source>Discount document number</source>
-        <translation>Numărul legitimației</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="414"/>
-        <source>Passenger name</source>
-        <translation>Numele pasagerului</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="422"/>
-        <source>C (upholstered) or N (not upholstered)</source>
-        <translation>C (capitonat) sau N (necapitonat)</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="423"/>
-        <source>Passport number</source>
-        <translation>Numărul pașaportului</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="450"/>
-        <source>To pay</source>
-        <translation>De plată</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="488"/>
-        <source>Fare</source>
-        <translation>Tarif</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="489"/>
-        <source>Advance sale fee</source>
-        <translation>Comision vânzare în avans</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="490"/>
-        <source>Luggage</source>
-        <translation>Bagaj</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="491"/>
-        <source>Discount</source>
-        <translation>Reducere</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="492"/>
-        <source>Seat reservation</source>
-        <translation>Rezervare loc</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="493"/>
-        <source>Booking</source>
-        <translation>Bronare</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="518"/>
-        <source>Calculate again</source>
-        <translation>Calculează din nou</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="528"/>
-        <source>Cash received</source>
-        <translation>Numerar primit</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="556"/>
-        <source>Exact</source>
-        <translation>Exact</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="567"/>
-        <source>Change</source>
-        <translation>Rest</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="574"/>
-        <source>not enough</source>
-        <translation>insuficient</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="592"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="187"/>
         <source>It is not known whether the sale was recorded. Do not sell again: check it first.</source>
         <translation>Nu se știe dacă vânzarea s-a înregistrat. Nu vindeți din nou: verificați întâi.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="601"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="206"/>
+        <source>Card</source>
+        <translation>Card</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/SalePage.qml" line="215"/>
+        <source>Cash</source>
+        <translation>Numerar</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/SalePage.qml" line="228"/>
         <source>Check the sale</source>
         <translation>Verifică vânzarea</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="608"/>
-        <source>Take %1 and print</source>
-        <translation>Încasează %1 și tipărește</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="609"/>
-        <source>Take cash and print</source>
-        <translation>Încasează și tipărește</translation>
     </message>
 </context>
 <context>
@@ -519,47 +541,47 @@
 <context>
     <name>SeatsPage</name>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="157"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="125"/>
         <source>&lt;b&gt;%1&lt;/b&gt; free of %2</source>
         <translation>&lt;b&gt;%1&lt;/b&gt; libere din %2</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="176"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="144"/>
         <source>First free</source>
         <translation>Primul liber</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="221"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="189"/>
         <source>front</source>
         <translation>față</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="242"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="210"/>
         <source>No free seats on this part of the route.</source>
         <translation>Nu sunt locuri libere pe această porțiune.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="256"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="224"/>
         <source>free</source>
         <translation>liber</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="257"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="225"/>
         <source>selected</source>
         <translation>ales</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="258"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="226"/>
         <source>taken</source>
         <translation>ocupat</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="284"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="252"/>
         <source>Choose seats</source>
         <translation>Alege locurile</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="286"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="254"/>
         <source>Continue · %n seat(s): %1</source>
         <translation>
             <numerusform>Continuă · locul %1</numerusform>
@@ -568,7 +590,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="287"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="255"/>
         <source>Continue · %n seats</source>
         <translation>
             <numerusform>Continuă · %n loc</numerusform>
@@ -760,6 +782,41 @@
     </message>
 </context>
 <context>
+    <name>TicketList</name>
+    <message numerus="yes">
+        <location filename="../qml/sale/components/TicketList.qml" line="46"/>
+        <source>%n seat(s)</source>
+        <translation>
+            <numerusform>%n loc</numerusform>
+            <numerusform>%n locuri</numerusform>
+            <numerusform>%n de locuri</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/TicketList.qml" line="47"/>
+        <source>Seat %1</source>
+        <translation>Locul %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/TicketList.qml" line="48"/>
+        <source>%1 · no discount</source>
+        <translation>%1 · fără reducere</translation>
+    </message>
+</context>
+<context>
+    <name>TotalBlock</name>
+    <message>
+        <location filename="../qml/sale/components/TotalBlock.qml" line="29"/>
+        <source>To pay</source>
+        <translation>De plată</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/TotalBlock.qml" line="72"/>
+        <source>Calculate again</source>
+        <translation>Calculează din nou</translation>
+    </message>
+</context>
+<context>
     <name>TripTile</name>
     <message>
         <location filename="../qml/sale/components/TripTile.qml" line="26"/>
@@ -821,6 +878,19 @@
         <location filename="../qml/sale/pages/TripsPage.qml" line="199"/>
         <source>All trips to this destination have left today.</source>
         <translation>Azi toate cursele spre această stație au plecat.</translation>
+    </message>
+</context>
+<context>
+    <name>UnprintedCard</name>
+    <message>
+        <location filename="../qml/sale/components/UnprintedCard.qml" line="28"/>
+        <source>Ticket %1 was sold but not printed. Reprint it before selling again.</source>
+        <translation>Biletul %1 a fost vândut, dar nu s-a tipărit. Retipăriți-l înainte de o vânzare nouă.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/UnprintedCard.qml" line="35"/>
+        <source>Reprint ticket</source>
+        <translation>Retipărește biletul</translation>
     </message>
 </context>
 <context>
