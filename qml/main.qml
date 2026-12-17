@@ -29,22 +29,26 @@ ApplicationWindow {
         value: systemTheme.dark
     }
 
-    Component.onCompleted: translationManager.setLanguage(appWindow.language)
+    Component.onCompleted: {
+        translationManager.setLanguage(appWindow.language)
+        // Casierul rămas logat (tokenul e salvat) începe direct cu vânzarea;
+        // dacă tokenul a expirat, prima cerere îl trimite la logare (onSessionExpired).
+        if (gara.loggedIn)
+            stack.push(destinationsPage, {}, StackView.Immediate)
+    }
 
     StackView {
         id: stack
 
         anchors.fill: parent
-        initialItem: homePage
+        initialItem: welcomePage
     }
 
     Component {
-        id: homePage
+        id: welcomePage
 
-        Start.HomePage {
-            onSellRequested: stack.push(gara.loggedIn ? destinationsPage : loginPage)
-            onTerminalRequested: stack.push(terminalPage)
-            onServerRequested: stack.push(serverPage)
+        Start.WelcomePage {
+            onSignInRequested: stack.push(gara.loggedIn ? destinationsPage : loginPage)
         }
     }
 
@@ -53,7 +57,6 @@ ApplicationWindow {
 
         Sale.LoginPage {
             onBackRequested: stack.pop()
-            onSettingsRequested: stack.push(serverPage)
             onLoggedIn: stack.replace(destinationsPage)
         }
     }
@@ -130,14 +133,6 @@ ApplicationWindow {
                 else
                     stack.pop()
             }
-        }
-    }
-
-    Component {
-        id: terminalPage
-
-        SettingsPages.TerminalPage {
-            onBackRequested: stack.pop()
         }
     }
 

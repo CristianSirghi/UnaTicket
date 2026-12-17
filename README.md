@@ -17,8 +17,9 @@ SmartOne de aici e luat din UnaWaiter.
 | `src/printing/` | `SmartOnePrinter`: imprimanta nefiscală prin SDK-ul `PosSdkXzy` (JNI → `PrintHelper.java`) |
 | `src/core/` | `AppLog` (jurnal pe disc), `TranslationManager`, `appversion.h` (versiunea, o singură linie) |
 | `src/platform/` | `SafeArea`, `SystemTheme`, `Haptics` |
-| `qml/start/HomePage.qml` | ecranul de start; „Vinde bilete” e dezactivat până se stabilește ce se vinde |
-| `qml/settings/TerminalPage.qml` | verifică serviciul fiscal, POS-ul și imprimanta; tipărește un bilet de test (nefiscal) |
+| `qml/start/WelcomePage.qml` | ecranul de start (tiparul UnaWaiter): logo, roata dințată → setările serverului, „Autentificare” |
+| `qml/settings/ServerPage.qml` | adresa serverului și numele aparatului |
+| `resources/icons/` | logo-ul și roata din UnaWaiter; PNG-urile proprii (autobuz, utilizator, lacăt, ochi) sunt randate din `src/*.svg` |
 | `android/` | pachet `md.una.unaticket`, `UnaTicketActivity` (WifiLock), Gradle 6.5 / AGP 4.1.3 |
 
 `PendingFiscalStore` e încă cel de la comenzile UnaWaiter (`nrComand`, `oficiant`); se

@@ -5,7 +5,7 @@ import "../theme"
 import "../components/controls" as Components
 
 // Logarea casierului: utilizatorul și parola din garaCPer (T0USERS, ISUSERVALID).
-// Casa vine din aparat (setări), nu se alege aici.
+// Casa vine din aparat (setări, roata de pe ecranul de start), nu se alege aici.
 Page {
     id: root
 
@@ -18,7 +18,6 @@ Page {
 
     signal loggedIn()
     signal backRequested()
-    signal settingsRequested()
 
     function submit() {
         if (root.busy)
@@ -33,11 +32,6 @@ Page {
     }
 
     background: Rectangle { color: Theme.background }
-
-    header: Components.PageHeader {
-        title: qsTr("Cashier login")
-        onBackRequested: root.backRequested()
-    }
 
     Connections {
         target: gara
@@ -58,51 +52,140 @@ Page {
     }
 
     Flickable {
+        id: flick
+
         anchors.fill: parent
-        contentHeight: form.implicitHeight + 48
+        contentWidth: width
+        contentHeight: form.height + 24 + safeArea.bottom
         clip: true
 
         ColumnLayout {
             id: form
 
             x: 24
-            y: 24
-            width: parent.width - 48
-            spacing: 14
+            y: safeArea.top + 8
+            width: flick.width - 48
+            spacing: 0
 
-            Label {
-                visible: root.notice !== ""
-                text: root.notice
-                color: Theme.warning
-                wrapMode: Text.WordWrap
-                Layout.fillWidth: true
+            Components.BackButton {
+                color: Theme.textPrimary
+                enabled: !root.busy
+                Layout.preferredHeight: 48
+                Layout.alignment: Qt.AlignLeft
+                onClicked: root.backRequested()
+            }
+
+            Rectangle {
+                Layout.preferredWidth: 68
+                Layout.preferredHeight: 68
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 4
+                radius: 34
+                color: Theme.primary
+
+                Image {
+                    anchors.centerIn: parent
+                    source: "qrc:/icons/user_white.png"
+                    width: 34
+                    height: 34
+                    sourceSize.width: 68
+                    sourceSize.height: 68
+                    smooth: true
+                }
             }
 
             Label {
-                text: qsTr("User")
+                text: qsTr("Cashier login")
+                font.pixelSize: 22 * Theme.fontScale
+                font.bold: true
+                color: Theme.textPrimary
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 14
+            }
+
+            Label {
+                text: qsTr("Enter your user and password")
+                font.pixelSize: 14 * Theme.fontScale
                 color: Theme.textSecondary
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+            }
+
+            // sesiunea a expirat: o casetă galbenă, nu un rând pierdut printre câmpuri
+            Rectangle {
+                visible: root.notice !== ""
+                Layout.fillWidth: true
+                Layout.topMargin: 16
+                Layout.preferredHeight: noticeLabel.implicitHeight + 20
+                radius: 10
+                color: Qt.rgba(Theme.warning.r, Theme.warning.g, Theme.warning.b, 0.12)
+
+                Label {
+                    id: noticeLabel
+
+                    anchors.fill: parent
+                    anchors.margins: 10
+                    text: root.notice
+                    color: Theme.warning
+                    wrapMode: Text.WordWrap
+                    verticalAlignment: Text.AlignVCenter
+                }
             }
 
             Components.FormField {
                 id: userField
 
                 Layout.fillWidth: true
+                Layout.topMargin: 24
+                iconSource: "qrc:/icons/user.png"
+                placeholderText: qsTr("User")
+                enabled: !root.busy
                 inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
                 onAccepted: passwordField.forceActiveFocus()
-            }
-
-            Label {
-                text: qsTr("Password")
-                color: Theme.textSecondary
             }
 
             Components.FormField {
                 id: passwordField
 
+                property bool revealed: false
+
                 Layout.fillWidth: true
-                echoMode: TextInput.Password
+                Layout.topMargin: 12
+                iconSource: "qrc:/icons/lock.png"
+                trailingSpace: 34
+                placeholderText: qsTr("Password")
+                enabled: !root.busy
+                echoMode: revealed ? TextInput.Normal : TextInput.Password
                 inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhSensitiveData
                 onAccepted: root.submit()
+
+                // ochiul: arată / ascunde parola, fără să ia focusul câmpului
+                Item {
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    width: 52
+
+                    Image {
+                        anchors.centerIn: parent
+                        source: passwordField.revealed ? "qrc:/icons/eye_off.png" : "qrc:/icons/eye.png"
+                        width: 24
+                        height: 24
+                        sourceSize.width: 48
+                        sourceSize.height: 48
+                        smooth: true
+                        opacity: eyeArea.pressed ? 0.45 : 1
+                    }
+
+                    MouseArea {
+                        id: eyeArea
+
+                        anchors.fill: parent
+                        onClicked: passwordField.revealed = !passwordField.revealed
+                    }
+                }
             }
 
             Label {
@@ -110,31 +193,25 @@ Page {
                 text: root.errorText
                 color: Theme.danger
                 wrapMode: Text.WordWrap
+                horizontalAlignment: Text.AlignHCenter
                 Layout.fillWidth: true
+                Layout.topMargin: 12
             }
 
             Components.PrimaryButton {
                 text: qsTr("Log in")
                 busy: root.busy
                 Layout.fillWidth: true
-                Layout.topMargin: 8
+                Layout.topMargin: 20
                 onClicked: root.submit()
             }
 
             Label {
                 text: qsTr("Device %1").arg(gara.deviceName)
                 color: Theme.textSecondary
-                font.pixelSize: 13 * Theme.fontScale
+                font.pixelSize: 12 * Theme.fontScale
                 Layout.alignment: Qt.AlignHCenter
-                Layout.topMargin: 12
-            }
-
-            Components.PrimaryButton {
-                text: qsTr("Server settings")
-                secondary: true
-                enabled: !root.busy
-                Layout.fillWidth: true
-                onClicked: root.settingsRequested()
+                Layout.topMargin: 16
             }
         }
     }

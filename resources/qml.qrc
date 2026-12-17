@@ -9,8 +9,8 @@
         <file alias="components/controls/LoadState.qml">../qml/components/controls/LoadState.qml</file>
         <file alias="components/controls/PrimaryButton.qml">../qml/components/controls/PrimaryButton.qml</file>
         <file alias="components/controls/TouchArea.qml">../qml/components/controls/TouchArea.qml</file>
-        <file alias="start/HomePage.qml">../qml/start/HomePage.qml</file>
-        <file alias="settings/TerminalPage.qml">../qml/settings/TerminalPage.qml</file>
+        <file alias="components/icons/IconSettings.qml">../qml/components/icons/IconSettings.qml</file>
+        <file alias="start/WelcomePage.qml">../qml/start/WelcomePage.qml</file>
         <file alias="settings/ServerPage.qml">../qml/settings/ServerPage.qml</file>
         <file alias="sale/Gara.js">../qml/sale/Gara.js</file>
         <file alias="sale/LoginPage.qml">../qml/sale/LoginPage.qml</file>
@@ -19,6 +19,15 @@
         <file alias="sale/SeatsPage.qml">../qml/sale/SeatsPage.qml</file>
         <file alias="sale/SalePage.qml">../qml/sale/SalePage.qml</file>
         <file alias="sale/ResultPage.qml">../qml/sale/ResultPage.qml</file>
+        <file alias="icons/una_logo.png">icons/una_logo.png</file>
+        <file alias="icons/settings.png">icons/settings.png</file>
+        <file alias="icons/settings_white.png">icons/settings_white.png</file>
+        <file alias="icons/bus.png">icons/bus.png</file>
+        <file alias="icons/user.png">icons/user.png</file>
+        <file alias="icons/user_white.png">icons/user_white.png</file>
+        <file alias="icons/lock.png">icons/lock.png</file>
+        <file alias="icons/eye.png">icons/eye.png</file>
+        <file alias="icons/eye_off.png">icons/eye_off.png</file>
         <file alias="i18n/ticket_ro.qm">../translations/ticket_ro.qm</file>
         <file alias="i18n/ticket_ru.qm">../translations/ticket_ru.qm</file>
     </qresource>

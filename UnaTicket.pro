@@ -20,6 +20,7 @@ HEADERS += \
     src/payment/pendingfiscalstore.h \
     src/payment/smartoneclient.h \
     src/platform/haptics.h \
+    src/platform/keyboarddismiss.h \
     src/platform/safearea.h \
     src/platform/systemtheme.h \
     src/printing/smartoneprinter.h
@@ -32,6 +33,7 @@ SOURCES += \
     src/payment/pendingfiscalstore.cpp \
     src/payment/smartoneclient.cpp \
     src/platform/haptics.cpp \
+    src/platform/keyboarddismiss.cpp \
     src/platform/safearea.cpp \
     src/platform/safearea_stub.cpp \
     src/platform/systemtheme.cpp \

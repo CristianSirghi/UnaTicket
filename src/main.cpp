@@ -8,6 +8,7 @@
 #include "appversion.h"
 #include "garaclient.h"
 #include "haptics.h"
+#include "keyboarddismiss.h"
 #include "safearea.h"
 #include "smartoneclient.h"
 #include "smartoneprinter.h"
@@ -81,6 +82,8 @@ int main(int argc, char *argv[])
         for (QObject *root : engine.rootObjects()) {
             if (auto *window = qobject_cast<QWindow *>(root)) {
                 safeArea.attachTo(window);
+                if (auto *quick = qobject_cast<QQuickWindow *>(window))
+                    new KeyboardDismiss(quick);     // copilul ferestrei, pleacă odată cu ea
 #ifdef Q_OS_ANDROID
                 // Splash-ul Android e sticky (manifest): pleacă abia după primul cadru QML,
                 // altfel între ele se vede o clipă fundalul alb și suprafața neagră.
