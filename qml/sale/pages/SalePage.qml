@@ -11,7 +11,7 @@ import "../Passengers.js" as Passengers
 // Al patrulea pas: biletele alese, suma și încasarea. Fiecare loc e un rând; atingerea lui
 // deschide reducerea și datele pasagerului (pe producție doar 0,1% din bilete au reducere).
 // Cererile către server sunt în SaleOrder, regulile pentru locuri în Passengers.js; pagina doar
-// le leagă. Vânzarea se scrie abia la „Numerar”.
+// le leagă. „Numerar” duce la pagina de încasare (CashPage), care vinde prin același SaleOrder.
 Page {
     id: root
 
@@ -32,7 +32,11 @@ Page {
 
     signal backRequested()
     signal saleDone(var result)
+    // Încasarea în numerar: pagina de încasare primește comanda și parametrii vânzării.
+    signal cashRequested(var order, var params)
     signal reprintRequested(var ticket)
+    // Cardul bonului fiscal: casierul alege cota TVA sau verifică serviciul.
+    signal fiscalSettingsRequested()
     // Locul sau cursa nu mai sunt valabile: pagina de dinainte se reîncarcă.
     signal reloadRequested(string what)
 
@@ -61,12 +65,13 @@ Page {
         root.calculate()
     }
 
-    function sellCash() {
+    function payCash() {
         if (root.missing !== "") {
             order.saleError = root.missing
             return
         }
-        order.sellCash(root.saleParams(), cash.received)
+        order.saleError = ""
+        root.cashRequested(order, root.saleParams())
     }
 
     Component.onCompleted: {
@@ -131,6 +136,12 @@ Page {
                 width: flick.width - 32
                 spacing: 10
 
+                SaleUi.FiscalCard {
+                    visible: !fiscal.ready
+                    Layout.fillWidth: true
+                    onSettingsRequested: root.fiscalSettingsRequested()
+                }
+
                 SaleUi.UnprintedCard {
                     visible: order.unprintedCode !== ""
                     code: order.unprintedCode
@@ -160,17 +171,6 @@ Page {
                     Layout.fillWidth: true
                     Layout.topMargin: 4
                     onRetryRequested: root.calculate()
-                }
-
-                SaleUi.CashReceived {
-                    id: cash
-
-                    visible: order.calcReady
-                    total: order.total
-                    ready: order.calcReady
-                    enabled: root.editable
-                    Layout.fillWidth: true
-                    Layout.topMargin: 6
                 }
 
                 Label {
@@ -215,11 +215,11 @@ Page {
                 text: qsTr("Cash")
                 iconSource: "qrc:/icons/cash_white.png"
                 busy: order.phase === "selling"
-                enabled: order.calcReady && !order.calcBusy && order.unprintedCode === ""
-                         && cash.received >= 0 && cash.change >= 0
+                // bonul fiscal se emite după COMMIT: fără terminal fiscal pregătit nu se vinde
+                enabled: order.calcReady && !order.calcBusy && order.unprintedCode === "" && fiscal.ready
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                onClicked: root.sellCash()
+                onClicked: root.payCash()
             }
         }
 

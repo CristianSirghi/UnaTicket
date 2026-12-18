@@ -1,10 +1,14 @@
 import QtQuick 2.15
 
 // Starea unei vânzări față de server: reducerile cursei, calculul sumei (fără să rămână ceva în
-// bază), vânzarea cu numerar, verificarea unei vânzări rămase fără răspuns și biletul netipărit.
-// Pagina îi dă parametrii (saleParams) și arată ce e aici; nu știe nimic despre cereri.
+// bază), vânzarea cu o plată (deocamdată doar numerar), verificarea unei vânzări rămase fără
+// răspuns și biletul netipărit. Pagina de vânzare îi dă parametrii (saleParams), iar pagina de
+// încasare plata; amândouă doar arată ce e aici și nu știu nimic despre cereri.
 QtObject {
     id: root
+
+    // tipul plății din aplicație → pay_type de pe server
+    readonly property var payTypes: ({ cash: 1 })
 
     property var discounts: []
 
@@ -57,20 +61,29 @@ QtObject {
         root.calcReq = gara.post("vanzare_calcul", params)
     }
 
-    function sellCash(params, received) {
-        if (received < root.total - 0.04) {
+    // Vânzarea cu o plată: { type: "cash", received }. Cardul va veni ca alt tip, cu datele
+    // tranzacției de pe terminal; până atunci serverul îl refuză oricum (pay_type != 1).
+    // params: ai paginii (saleParams); nu se schimbă, se trimite o copie.
+    function sell(params, payment) {
+        var payType = root.payTypes[payment.type]
+        if (payType === undefined) {
+            root.saleError = qsTr("This payment method is not available yet.")
+            return
+        }
+        if (payment.received < root.total - 0.04) {
             root.saleError = qsTr("The amount received is less than the amount to pay.")
             return
         }
         if (root.opId === "")
             root.opId = gara.newOpId()
-        params.op_id = root.opId
-        params.pay_type = 1
-        params.suma = root.total.toFixed(1)
-        params.primit = received.toFixed(1)
+        var body = Object.assign({}, params)
+        body.op_id = root.opId
+        body.pay_type = payType
+        body.suma = root.total.toFixed(1)
+        body.primit = payment.received.toFixed(1)
         root.saleError = ""
         root.phase = "selling"
-        root.saleReq = gara.post("vanzare", params)
+        root.saleReq = gara.post("vanzare", body)
     }
 
     function checkSale() {

@@ -61,6 +61,7 @@ ApplicationWindow {
             language: appWindow.language
             onBackRequested: stack.pop()
             onServerRequested: stack.push(serverPage)
+            onFiscalRequested: stack.push(fiscalPage)
             onLanguageRequested: {
                 appWindow.language = code
                 translationManager.setLanguage(code)
@@ -122,9 +123,18 @@ ApplicationWindow {
         id: salePage
 
         Sale.SalePage {
+            objectName: "sale"
             onBackRequested: stack.pop()
-            onSaleDone: stack.replace(resultPage, { result: result })
+            onCashRequested: stack.push(cashPage, {
+                order: order, params: params, trip: trip, destName: destName, ticketCount: seats.length
+            })
+            onSaleDone: {
+                // vânzarea se încheie pe pagina de încasare: rezultatul ia locul ei și al vânzării
+                stack.pop(appWindow.pageNamed("sale"), StackView.Immediate)
+                stack.replace(resultPage, { result: result, destName: destName })
+            }
             onReprintRequested: stack.push(resultPage, { reprint: true, result: { bilete: [ticket] } })
+            onFiscalSettingsRequested: stack.push(fiscalPage)
             onReloadRequested: {
                 var page = appWindow.pageNamed(what === "curse" ? "trips" : "seats")
                 if (page) {
@@ -134,6 +144,14 @@ ApplicationWindow {
                     stack.pop()
                 }
             }
+        }
+    }
+
+    Component {
+        id: cashPage
+
+        Sale.CashPage {
+            onBackRequested: stack.pop()
         }
     }
 
@@ -156,6 +174,14 @@ ApplicationWindow {
         id: serverPage
 
         SettingsPages.ServerPage {
+            onBackRequested: stack.pop()
+        }
+    }
+
+    Component {
+        id: fiscalPage
+
+        SettingsPages.FiscalPage {
             onBackRequested: stack.pop()
         }
     }

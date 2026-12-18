@@ -3,16 +3,29 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 import "../../theme"
 import "../../components/controls" as Components
+import "../components" as SaleUi
 import "../Gara.js" as Gara
 
-// După vânzare (sau la retipărirea unui bilet rămas netipărit): biletele se tipăresc
-// pe rând, iar serverul află ce a ieșit pe hârtie (PRINTS) și ce nu (T0BILET_ERR).
+// După vânzare: întâi bonul fiscal (FiscalController, `fiscal`), apoi biletele, pe rând;
+// serverul află ce bilete au ieșit pe hârtie (PRINTS) și ce nu (T0BILET_ERR).
+// La retipărirea unui bilet rămas netipărit nu se emite bon: vânzarea îl are deja (ghid 6.6).
 Page {
     id: root
 
-    // {suma, primit, rest, bilete: [{cod, loc, suma, text}]}
+    // {id, suma, primit, rest, bilete: [{cod, loc, suma, text}]}
     property var result: ({})
     property bool reprint: false
+    // apare pe rândurile bonului fiscal
+    property string destName: ""
+
+    // ok, failed, skipped (aparatul nu e terminal fiscal); gol cât se emite
+    property string fiscalResult: ""
+    property string fiscalError: ""
+    // biletele se tipăresc abia după primul răspuns pentru bon
+    property bool waitingFiscal: false
+    // id-ul vânzării poate veni din PHP ca text
+    readonly property int saleId: Number(root.result.id) || 0
+    readonly property bool fiscalBusy: fiscal.busy && fiscal.pendingSaleId === root.saleId
 
     property var tickets: root.result.bilete || []
     property int printIndex: -1
@@ -75,11 +88,43 @@ Page {
         return out
     }
 
-    Component.onCompleted: {
+    function printTickets() {
         if (root.hasPrinter)
             root.startPrinting(root.tickets)
         else
             root.printStatus = qsTr("No printer on this device: the ticket is only shown below.")
+    }
+
+    function retryFiscal() {
+        root.fiscalResult = ""
+        root.fiscalError = ""
+        fiscal.retry()
+    }
+
+    Component.onCompleted: {
+        if (root.reprint) {
+            root.printTickets()
+            return
+        }
+        root.waitingFiscal = true
+        fiscal.issue(root.result, root.destName, gara.cashierName)
+    }
+
+    Connections {
+        target: fiscal
+
+        function onFinished(saleId, ok, message) {
+            if (root.reprint || saleId !== root.saleId)
+                return
+            root.fiscalResult = !fiscal.required ? "skipped" : ok ? "ok" : "failed"
+            root.fiscalError = message
+            // Biletele ies și când bonul n-a mers: vânzarea există, iar bonul rămâne de
+            // emis (pagina de vânzare nu lasă o vânzare nouă până atunci).
+            if (root.waitingFiscal) {
+                root.waitingFiscal = false
+                root.printTickets()
+            }
+        }
     }
 
     Connections {
@@ -115,7 +160,7 @@ Page {
     header: Components.PageHeader {
         title: root.reprint ? qsTr("Reprint") : qsTr("Sale complete")
         onBackRequested: {
-            if (!root.printing)
+            if (!root.printing && !root.fiscalBusy && !root.waitingFiscal)
                 root.newSaleRequested()
         }
     }
@@ -168,6 +213,44 @@ Page {
                 Layout.alignment: Qt.AlignHCenter
             }
 
+            // Bonul fiscal: se emite, s-a tipărit, sau a rămas de emis.
+            RowLayout {
+                visible: !root.reprint
+                Layout.fillWidth: true
+                spacing: 8
+
+                BusyIndicator {
+                    visible: root.fiscalBusy
+                    running: root.fiscalBusy
+                    implicitWidth: 28
+                    implicitHeight: 28
+                }
+
+                Label {
+                    text: root.fiscalBusy
+                          ? (fiscal.state === "printing" ? qsTr("Printing the fiscal receipt…")
+                                                         : qsTr("Issuing the fiscal receipt…"))
+                          : root.fiscalResult === "ok" ? qsTr("Fiscal receipt printed.")
+                          : root.fiscalResult === "failed" ? qsTr("The fiscal receipt was not issued: %1").arg(root.fiscalError)
+                          : root.fiscalResult === "skipped" ? qsTr("No fiscal receipt: this device is not a fiscal terminal.")
+                          : ""
+                    visible: text !== ""
+                    color: root.fiscalResult === "failed" ? Theme.danger
+                         : root.fiscalResult === "skipped" ? Theme.warning
+                         : Theme.textSecondary
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                }
+            }
+
+            Components.PrimaryButton {
+                visible: root.fiscalResult === "failed" && !root.fiscalBusy && !root.printing
+                         && fiscal.hasPending && fiscal.pendingSaleId === root.saleId
+                text: qsTr("Issue the fiscal receipt again")
+                Layout.fillWidth: true
+                onClicked: root.retryFiscal()
+            }
+
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
@@ -204,8 +287,8 @@ Page {
 
             Components.PrimaryButton {
                 text: root.reprint ? qsTr("Back to sale") : qsTr("New sale")
-                enabled: !root.printing
-                secondary: root.failed.length > 0
+                enabled: !root.printing && !root.fiscalBusy && !root.waitingFiscal
+                secondary: root.failed.length > 0 || root.fiscalResult === "failed"
                 Layout.fillWidth: true
                 onClicked: root.newSaleRequested()
             }
@@ -214,26 +297,10 @@ Page {
             Repeater {
                 model: root.tickets
 
-                delegate: Rectangle {
+                delegate: SaleUi.TicketPreview {
+                    ticketText: modelData.text
+                    availableWidth: col.width
                     Layout.fillWidth: true
-                    implicitHeight: preview.implicitHeight + 24
-                    radius: 10
-                    color: "white"
-                    border.color: Theme.border
-
-                    Label {
-                        id: preview
-
-                        anchors.fill: parent
-                        anchors.margins: 12
-                        text: Gara.ticketPreview(modelData.text)
-                        // biletul e aranjat pe coloane: font cu lățime fixă
-                        // (pe Android nu există Courier New, ar cădea pe unul proporțional)
-                        font.family: Qt.platform.os === "android" ? "Droid Sans Mono" : "Courier New"
-                        font.pixelSize: 12
-                        color: "black"
-                        wrapMode: Text.NoWrap
-                    }
                 }
             }
         }

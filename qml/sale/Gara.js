@@ -102,11 +102,14 @@ function expandTabs(line) {
     return out
 }
 
-// Textul biletului pentru ecran: TAB-urile desfăcute.
+// Textul biletului pentru ecran: TAB-urile desfăcute, fără spațiile de la capăt
+// de rând și fără rândurile goale de la final (pe ecran doar lățesc/lungesc blocul).
 function ticketPreview(text) {
     var lines = String(text || "").split("\n")
     for (var i = 0; i < lines.length; ++i)
-        lines[i] = expandTabs(lines[i])
+        lines[i] = expandTabs(lines[i]).replace(/\s+$/, "")
+    while (lines.length > 0 && lines[lines.length - 1] === "")
+        lines.pop()
     return lines.join("\n")
 }
 

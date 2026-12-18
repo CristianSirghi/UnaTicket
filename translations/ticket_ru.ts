@@ -2,36 +2,90 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru_RU">
 <context>
-    <name>CashReceived</name>
+    <name>CashDisplay</name>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="32"/>
-        <source>Exact</source>
+        <location filename="../qml/sale/components/CashDisplay.qml" line="23"/>
+        <source>To pay %1</source>
+        <translation>К оплате %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashDisplay.qml" line="50"/>
+        <source>Enter the amount received</source>
+        <translation>Введите полученную сумму</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashDisplay.qml" line="51"/>
+        <source>Change %1</source>
+        <translation>Сдача %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashDisplay.qml" line="52"/>
+        <source>Short by %1</source>
+        <translation>Не хватает %1</translation>
+    </message>
+</context>
+<context>
+    <name>CashPage</name>
+    <message>
+        <location filename="../qml/sale/pages/CashPage.qml" line="86"/>
+        <source>Cash</source>
+        <translation>Наличные</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/sale/pages/CashPage.qml" line="95"/>
+        <source>%n ticket(s)</source>
+        <translation>
+            <numerusform>%n билет</numerusform>
+            <numerusform>%n билета</numerusform>
+            <numerusform>%n билетов</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/CashPage.qml" line="145"/>
+        <source>It is not known whether the sale was recorded. Do not sell again: check it first.</source>
+        <translation>Неизвестно, записана ли продажа. Не продавайте снова: сначала проверьте.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/CashPage.qml" line="160"/>
+        <source>Exact amount</source>
         <translation>Без сдачи</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="42"/>
+        <location filename="../qml/sale/pages/CashPage.qml" line="170"/>
+        <source>Confirm</source>
+        <translation>Подтвердить</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/CashPage.qml" line="182"/>
+        <source>Check the sale</source>
+        <translation>Проверить продажу</translation>
+    </message>
+</context>
+<context>
+    <name>CashReceived</name>
+    <message>
+        <source>Exact</source>
+        <translation type="vanished">Без сдачи</translation>
+    </message>
+    <message>
         <source>Other</source>
-        <translation>Другая</translation>
+        <translation type="vanished">Другая</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="60"/>
         <source>Cash received</source>
-        <translation>Получено наличными</translation>
+        <translation type="vanished">Получено наличными</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="113"/>
         <source>Amount received</source>
-        <translation>Полученная сумма</translation>
+        <translation type="vanished">Полученная сумма</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="123"/>
         <source>Change</source>
-        <translation>Сдача</translation>
+        <translation type="vanished">Сдача</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="131"/>
         <source>not enough</source>
-        <translation>недостаточно</translation>
+        <translation type="vanished">недостаточно</translation>
     </message>
 </context>
 <context>
@@ -142,6 +196,105 @@
         <location filename="../qml/sale/pages/DestinationsPage.qml" line="159"/>
         <source>Log out</source>
         <translation>Выйти</translation>
+    </message>
+</context>
+<context>
+    <name>FiscalCard</name>
+    <message>
+        <location filename="../qml/sale/components/FiscalCard.qml" line="70"/>
+        <source>Issue the fiscal receipt</source>
+        <translation>Выдать фискальный чек</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/FiscalCard.qml" line="78"/>
+        <source>Check again</source>
+        <translation>Проверить снова</translation>
+    </message>
+</context>
+<context>
+    <name>FiscalController</name>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="56"/>
+        <source>The fiscal receipt of the previous sale was not issued. Issue it before selling again.</source>
+        <translation>Фискальный чек предыдущей продажи не выдан. Выдайте его перед новой продажей.</translation>
+    </message>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="58"/>
+        <source>Choose the VAT rate in Settings → Fiscal terminal before selling.</source>
+        <translation>Перед продажей выберите ставку НДС в Настройки → Фискальный терминал.</translation>
+    </message>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="60"/>
+        <source>The fiscal service does not respond on this terminal. Without it no receipt can be issued.</source>
+        <translation>Фискальный сервис на этом терминале не отвечает. Без него чек выдать нельзя.</translation>
+    </message>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="121"/>
+        <source>The receipt of an earlier sale is still pending. Issue it, then call the administrator about this sale.</source>
+        <translation>Чек одной из прошлых продаж ещё не выдан. Выдайте его, затем сообщите администратору об этой продаже.</translation>
+    </message>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="140"/>
+        <source>The sale has no tickets to put on the receipt.</source>
+        <translation>В продаже нет билетов для чека.</translation>
+    </message>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="175"/>
+        <source>No VAT rate is set. Choose it in Settings → Fiscal terminal, then issue the receipt.</source>
+        <translation>Ставка НДС не выбрана. Выберите её в Настройки → Фискальный терминал, затем выдайте чек.</translation>
+    </message>
+</context>
+<context>
+    <name>FiscalPage</name>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="26"/>
+        <source>Fiscal terminal</source>
+        <translation>Фискальный терминал</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="50"/>
+        <source>VAT rate on the receipt</source>
+        <translation>Ставка НДС в чеке</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="61"/>
+        <source>The terminal prints the rate it has programmed for this letter. Ask the accountant which letter applies to tickets.</source>
+        <translation>Терминал печатает ставку, запрограммированную в нём для этой буквы. Уточните у бухгалтера, какая буква применяется к билетам.</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="69"/>
+        <source>Department</source>
+        <translation>Отдел</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="83"/>
+        <source>Next document number</source>
+        <translation>Номер следующего документа</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="98"/>
+        <source>The terminal accepts only numbers from its own sequence. If a receipt fails with &quot;Invalid docNumber&quot;, set the number the terminal expects.</source>
+        <translation>Терминал принимает только номера из своей серии. Если чек выдаёт ошибку «Invalid docNumber», укажите номер, который ожидает терминал.</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="107"/>
+        <source>This device is not a SmartOne terminal: tickets are sold without a fiscal receipt.</source>
+        <translation>Это устройство не терминал SmartOne: билеты продаются без фискального чека.</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="109"/>
+        <source>The fiscal service responds.</source>
+        <translation>Фискальный сервис отвечает.</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="110"/>
+        <source>The fiscal service does not respond.</source>
+        <translation>Фискальный сервис не отвечает.</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="120"/>
+        <source>Save and check</source>
+        <translation>Сохранить и проверить</translation>
     </message>
 </context>
 <context>
@@ -270,37 +423,52 @@
 <context>
     <name>MainSetting</name>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="48"/>
+        <location filename="../qml/settings/MainSetting.qml" line="50"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="60"/>
+        <location filename="../qml/settings/MainSetting.qml" line="62"/>
         <source>Language</source>
         <translation>Язык</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="69"/>
+        <location filename="../qml/settings/MainSetting.qml" line="71"/>
         <source>Theme</source>
         <translation>Тема</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="78"/>
+        <location filename="../qml/settings/MainSetting.qml" line="80"/>
         <source>Text size</source>
         <translation>Размер текста</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="89"/>
+        <location filename="../qml/settings/MainSetting.qml" line="91"/>
         <source>Server and device</source>
         <translation>Сервер и устройство</translation>
     </message>
     <message>
         <location filename="../qml/settings/MainSetting.qml" line="100"/>
+        <source>Fiscal terminal</source>
+        <translation>Фискальный терминал</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="101"/>
+        <source>VAT %1</source>
+        <translation>НДС %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="101"/>
+        <source>Not set</source>
+        <translation>Не задано</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="112"/>
         <source>Test ticket</source>
         <translation>Пробный билет</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="109"/>
+        <location filename="../qml/settings/MainSetting.qml" line="121"/>
         <source>Version %1</source>
         <translation>Версия %1</translation>
     </message>
@@ -424,67 +592,97 @@
 <context>
     <name>ResultPage</name>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="52"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="65"/>
         <source>Ticket %1 has no text to print.</source>
         <translation>У билета %1 нет текста для печати.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="56"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="69"/>
         <source>Printing ticket %1 of %2…</source>
         <translation>Печать билета %1 из %2…</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="66"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="79"/>
         <source>Printed.</source>
         <translation>Напечатано.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="67"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="80"/>
         <source>%1 ticket(s) did not print. Check the paper and reprint.</source>
         <translation>Не напечатано билетов: %1. Проверьте бумагу и повторите печать.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="82"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="95"/>
         <source>No printer on this device: the ticket is only shown below.</source>
         <translation>На устройстве нет принтера: билет только показан ниже.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="116"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="161"/>
         <source>Reprint</source>
         <translation>Повторная печать</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="116"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="161"/>
         <source>Sale complete</source>
         <translation>Продажа завершена</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="150"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="195"/>
         <source>Change</source>
         <translation>Сдача</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="166"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="211"/>
         <source>Paid %1, received %2</source>
         <translation>К оплате %1, получено %2</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="192"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="231"/>
+        <source>Printing the fiscal receipt…</source>
+        <translation>Печатается фискальный чек…</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="232"/>
+        <source>Issuing the fiscal receipt…</source>
+        <translation>Выдаётся фискальный чек…</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="233"/>
+        <source>Fiscal receipt printed.</source>
+        <translation>Фискальный чек напечатан.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="234"/>
+        <source>The fiscal receipt was not issued: %1</source>
+        <translation>Фискальный чек не выдан: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="235"/>
+        <source>No fiscal receipt: this device is not a fiscal terminal.</source>
+        <translation>Без фискального чека: устройство не фискальный терминал.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="249"/>
+        <source>Issue the fiscal receipt again</source>
+        <translation>Выдать фискальный чек снова</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="275"/>
         <source>The server did not record the printing: %1</source>
         <translation>Сервер не записал печать: %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="200"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="283"/>
         <source>Reprint failed tickets</source>
         <translation>Перепечатать ненапечатанные</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="206"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="289"/>
         <source>Back to sale</source>
         <translation>Назад к продаже</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="206"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="289"/>
         <source>New sale</source>
         <translation>Новая продажа</translation>
     </message>
@@ -492,17 +690,22 @@
 <context>
     <name>SaleOrder</name>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="62"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="70"/>
+        <source>This payment method is not available yet.</source>
+        <translation>Этот способ оплаты пока недоступен.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SaleOrder.qml" line="74"/>
         <source>The amount received is less than the amount to pay.</source>
         <translation>Полученная сумма меньше суммы к оплате.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="135"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="148"/>
         <source>The server is still processing the sale. Check again in a few seconds.</source>
         <translation>Сервер ещё обрабатывает продажу. Проверьте через несколько секунд.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="140"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="153"/>
         <source>The sale was not recorded. You can try again.</source>
         <translation>Продажа не записана. Можно попробовать снова.</translation>
     </message>
@@ -635,43 +838,82 @@
 <context>
     <name>SmartOneClient</name>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="142"/>
+        <source>The fiscal service is not available on this terminal. The receipt can only be issued on a SmartOne terminal with fiscal memory.</source>
+        <translation type="vanished">Фискальная служба недоступна на этом терминале. Чек можно выдать только на терминале SmartOne с фискальной памятью.</translation>
+    </message>
+    <message>
+        <source>The payment was confirmed, but the fiscal service did not respond when issuing the receipt. Do NOT repeat the payment - the receipt must be reissued.</source>
+        <translation type="vanished">Оплата подтверждена, но фискальный сервис не ответил при выдаче чека. НЕ повторяйте оплату — чек нужно перевыпустить.</translation>
+    </message>
+    <message>
+        <source>The fiscal service did not respond while issuing the receipt. Do NOT sell again - issue this receipt again.</source>
+        <translation type="vanished">Фискальный сервис не ответил при выдаче чека. НЕ продавайте снова: выдайте этот чек ещё раз.</translation>
+    </message>
+    <message>
+        <source>Invalid response from the fiscal service.</source>
+        <translation type="vanished">Неверный ответ фискального сервиса.</translation>
+    </message>
+    <message>
+        <source>The fiscal service did not return a document number.</source>
+        <translation type="vanished">Фискальный сервис не вернул номер документа.</translation>
+    </message>
+    <message>
+        <source>There is no document to reprint.</source>
+        <translation type="vanished">Нет документа для повторной печати.</translation>
+    </message>
+    <message>
+        <source>Network error while printing the receipt.</source>
+        <translation type="vanished">Ошибка сети при печати чека.</translation>
+    </message>
+    <message>
+        <source>Invalid response while printing the receipt.</source>
+        <translation type="vanished">Неверный ответ при печати чека.</translation>
+    </message>
+    <message>
+        <source>Printing the receipt failed - check the paper roll.</source>
+        <translation type="vanished">Печать чека не удалась — проверьте рулон бумаги.</translation>
+    </message>
+</context>
+<context>
+    <name>SmartOneFiscal</name>
+    <message>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="65"/>
         <source>The fiscal service is not available on this terminal. The receipt can only be issued on a SmartOne terminal with fiscal memory.</source>
         <translation>Фискальная служба недоступна на этом терминале. Чек можно выдать только на терминале SmartOne с фискальной памятью.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="532"/>
-        <source>The payment was confirmed, but the fiscal service did not respond when issuing the receipt. Do NOT repeat the payment - the receipt must be reissued.</source>
-        <translation>Оплата подтверждена, но фискальный сервис не ответил при выдаче чека. НЕ повторяйте оплату — чек нужно перевыпустить.</translation>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="191"/>
+        <source>The fiscal service did not respond while issuing the receipt. Do NOT sell again - issue this receipt again.</source>
+        <translation>Фискальный сервис не ответил при выдаче чека. НЕ продавайте снова: выдайте этот чек ещё раз.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="536"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="195"/>
         <source>Invalid response from the fiscal service.</source>
         <translation>Неверный ответ фискального сервиса.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="550"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="209"/>
         <source>The fiscal service did not return a document number.</source>
         <translation>Фискальный сервис не вернул номер документа.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="575"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="234"/>
         <source>There is no document to reprint.</source>
         <translation>Нет документа для повторной печати.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="611"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="270"/>
         <source>Network error while printing the receipt.</source>
         <translation>Ошибка сети при печати чека.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="624"/>
+        <location filename="../src/payment/smartone/smartoneresponse.cpp" line="22"/>
         <source>Invalid response while printing the receipt.</source>
         <translation>Неверный ответ при печати чека.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="665"/>
-        <location filename="../src/payment/smartoneclient.cpp" line="675"/>
+        <location filename="../src/payment/smartone/smartoneresponse.cpp" line="62"/>
+        <location filename="../src/payment/smartone/smartoneresponse.cpp" line="69"/>
         <source>Printing the receipt failed - check the paper roll.</source>
         <translation>Печать чека не удалась — проверьте рулон бумаги.</translation>
     </message>
@@ -906,17 +1148,17 @@
         <translation>%1 · касса %2</translation>
     </message>
     <message>
-        <location filename="../qml/start/WelcomePage.qml" line="104"/>
+        <location filename="../qml/start/WelcomePage.qml" line="105"/>
         <source>Continue</source>
         <translation>Продолжить</translation>
     </message>
     <message>
-        <location filename="../qml/start/WelcomePage.qml" line="104"/>
+        <location filename="../qml/start/WelcomePage.qml" line="105"/>
         <source>Sign in</source>
         <translation>Вход</translation>
     </message>
     <message>
-        <location filename="../qml/start/WelcomePage.qml" line="117"/>
+        <location filename="../qml/start/WelcomePage.qml" line="118"/>
         <source>Version %1</source>
         <translation>Версия %1</translation>
     </message>

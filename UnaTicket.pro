@@ -8,7 +8,8 @@ INCLUDEPATH += \
     src \
     src/core \
     src/network \
-    src/payment \
+    src/payment/fiscal \
+    src/payment/smartone \
     src/platform \
     src/printing
 
@@ -17,8 +18,14 @@ HEADERS += \
     src/core/appversion.h \
     src/core/translationmanager.h \
     src/network/garaclient.h \
-    src/payment/pendingfiscalstore.h \
-    src/payment/smartoneclient.h \
+    src/payment/fiscal/fiscalcontroller.h \
+    src/payment/fiscal/fiscalreceipt.h \
+    src/payment/fiscal/fiscalsettings.h \
+    src/payment/fiscal/fiscaltext.h \
+    src/payment/fiscal/pendingfiscalstore.h \
+    src/payment/smartone/smartonefiscal.h \
+    src/payment/smartone/smartonepos.h \
+    src/payment/smartone/smartoneresponse.h \
     src/platform/haptics.h \
     src/platform/keyboarddismiss.h \
     src/platform/safearea.h \
@@ -30,8 +37,14 @@ SOURCES += \
     src/core/applog.cpp \
     src/core/translationmanager.cpp \
     src/network/garaclient.cpp \
-    src/payment/pendingfiscalstore.cpp \
-    src/payment/smartoneclient.cpp \
+    src/payment/fiscal/fiscalcontroller.cpp \
+    src/payment/fiscal/fiscalreceipt.cpp \
+    src/payment/fiscal/fiscalsettings.cpp \
+    src/payment/fiscal/fiscaltext.cpp \
+    src/payment/fiscal/pendingfiscalstore.cpp \
+    src/payment/smartone/smartonefiscal.cpp \
+    src/payment/smartone/smartonepos.cpp \
+    src/payment/smartone/smartoneresponse.cpp \
     src/platform/haptics.cpp \
     src/platform/keyboarddismiss.cpp \
     src/platform/safearea.cpp \

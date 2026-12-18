@@ -6,11 +6,12 @@
 
 #include "applog.h"
 #include "appversion.h"
+#include "fiscalcontroller.h"
 #include "garaclient.h"
 #include "haptics.h"
 #include "keyboarddismiss.h"
 #include "safearea.h"
-#include "smartoneclient.h"
+#include "smartonefiscal.h"
 #include "smartoneprinter.h"
 #include "systemtheme.h"
 #include "translationmanager.h"
@@ -36,8 +37,9 @@ int main(int argc, char *argv[])
 
     // Ordinea contează: serviciile se declară înaintea motorului QML, ca să fie distruse după el.
     TranslationManager translationManager;
-    SmartOneClient smartOneClient;
+    SmartOneFiscal smartOneFiscal;
     SmartOnePrinter smartOnePrinter;
+    FiscalController fiscalController(&smartOneFiscal, &smartOnePrinter);
     SafeArea safeArea;
     SystemTheme systemTheme;
     Haptics haptics;
@@ -58,8 +60,8 @@ int main(int argc, char *argv[])
         QQmlContext *ctx = engine.rootContext();
         ctx->setContextProperty(QStringLiteral("appVersion"), appVersionText());
         ctx->setContextProperty(QStringLiteral("translationManager"), &translationManager);
-        ctx->setContextProperty(QStringLiteral("smartOneClient"), &smartOneClient);
         ctx->setContextProperty(QStringLiteral("smartOnePrinter"), &smartOnePrinter);
+        ctx->setContextProperty(QStringLiteral("fiscal"), &fiscalController);
         ctx->setContextProperty(QStringLiteral("safeArea"), &safeArea);
         ctx->setContextProperty(QStringLiteral("systemTheme"), &systemTheme);
         ctx->setContextProperty(QStringLiteral("haptics"), &haptics);

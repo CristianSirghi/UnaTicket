@@ -2,36 +2,90 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ro_RO">
 <context>
+    <name>CashDisplay</name>
+    <message>
+        <location filename="../qml/sale/components/CashDisplay.qml" line="23"/>
+        <source>To pay %1</source>
+        <translation>De plată %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashDisplay.qml" line="50"/>
+        <source>Enter the amount received</source>
+        <translation>Introduceți suma primită</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashDisplay.qml" line="51"/>
+        <source>Change %1</source>
+        <translation>Rest %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/CashDisplay.qml" line="52"/>
+        <source>Short by %1</source>
+        <translation>Lipsesc %1</translation>
+    </message>
+</context>
+<context>
+    <name>CashPage</name>
+    <message>
+        <location filename="../qml/sale/pages/CashPage.qml" line="86"/>
+        <source>Cash</source>
+        <translation>Numerar</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/sale/pages/CashPage.qml" line="95"/>
+        <source>%n ticket(s)</source>
+        <translation>
+            <numerusform>%n bilet</numerusform>
+            <numerusform>%n bilete</numerusform>
+            <numerusform>%n de bilete</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/CashPage.qml" line="145"/>
+        <source>It is not known whether the sale was recorded. Do not sell again: check it first.</source>
+        <translation>Nu se știe dacă vânzarea s-a înregistrat. Nu vindeți din nou: verificați întâi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/CashPage.qml" line="160"/>
+        <source>Exact amount</source>
+        <translation>Plată exactă</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/CashPage.qml" line="170"/>
+        <source>Confirm</source>
+        <translation>Confirmă</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/CashPage.qml" line="182"/>
+        <source>Check the sale</source>
+        <translation>Verifică vânzarea</translation>
+    </message>
+</context>
+<context>
     <name>CashReceived</name>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="32"/>
         <source>Exact</source>
-        <translation>Exact</translation>
+        <translation type="vanished">Exact</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="42"/>
         <source>Other</source>
-        <translation>Altă</translation>
+        <translation type="vanished">Altă</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="60"/>
         <source>Cash received</source>
-        <translation>Numerar primit</translation>
+        <translation type="vanished">Numerar primit</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="113"/>
         <source>Amount received</source>
-        <translation>Suma primită</translation>
+        <translation type="vanished">Suma primită</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="123"/>
         <source>Change</source>
-        <translation>Rest</translation>
+        <translation type="vanished">Rest</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/CashReceived.qml" line="131"/>
         <source>not enough</source>
-        <translation>insuficient</translation>
+        <translation type="vanished">insuficient</translation>
     </message>
 </context>
 <context>
@@ -142,6 +196,105 @@
         <location filename="../qml/sale/pages/DestinationsPage.qml" line="159"/>
         <source>Log out</source>
         <translation>Ieși</translation>
+    </message>
+</context>
+<context>
+    <name>FiscalCard</name>
+    <message>
+        <location filename="../qml/sale/components/FiscalCard.qml" line="70"/>
+        <source>Issue the fiscal receipt</source>
+        <translation>Emite bonul fiscal</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/FiscalCard.qml" line="78"/>
+        <source>Check again</source>
+        <translation>Verifică din nou</translation>
+    </message>
+</context>
+<context>
+    <name>FiscalController</name>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="56"/>
+        <source>The fiscal receipt of the previous sale was not issued. Issue it before selling again.</source>
+        <translation>Bonul fiscal al vânzării anterioare nu s-a emis. Emiteți-l înainte de o vânzare nouă.</translation>
+    </message>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="58"/>
+        <source>Choose the VAT rate in Settings → Fiscal terminal before selling.</source>
+        <translation>Alegeți cota TVA în Setări → Terminal fiscal înainte de a vinde.</translation>
+    </message>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="60"/>
+        <source>The fiscal service does not respond on this terminal. Without it no receipt can be issued.</source>
+        <translation>Serviciul fiscal nu răspunde pe acest terminal. Fără el nu se poate emite bonul.</translation>
+    </message>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="121"/>
+        <source>The receipt of an earlier sale is still pending. Issue it, then call the administrator about this sale.</source>
+        <translation>Bonul unei vânzări anterioare nu e încă emis. Emiteți-l, apoi anunțați administratorul despre această vânzare.</translation>
+    </message>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="140"/>
+        <source>The sale has no tickets to put on the receipt.</source>
+        <translation>Vânzarea nu are bilete de pus pe bon.</translation>
+    </message>
+    <message>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="175"/>
+        <source>No VAT rate is set. Choose it in Settings → Fiscal terminal, then issue the receipt.</source>
+        <translation>Cota TVA nu e aleasă. Alegeți-o în Setări → Terminal fiscal, apoi emiteți bonul.</translation>
+    </message>
+</context>
+<context>
+    <name>FiscalPage</name>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="26"/>
+        <source>Fiscal terminal</source>
+        <translation>Terminal fiscal</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="50"/>
+        <source>VAT rate on the receipt</source>
+        <translation>Cota TVA pe bon</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="61"/>
+        <source>The terminal prints the rate it has programmed for this letter. Ask the accountant which letter applies to tickets.</source>
+        <translation>Terminalul tipărește cota programată în el pentru această literă. Întrebați contabilul ce literă se aplică biletelor.</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="69"/>
+        <source>Department</source>
+        <translation>Departament</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="83"/>
+        <source>Next document number</source>
+        <translation>Numărul următorului document</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="98"/>
+        <source>The terminal accepts only numbers from its own sequence. If a receipt fails with &quot;Invalid docNumber&quot;, set the number the terminal expects.</source>
+        <translation>Terminalul acceptă doar numere din seria lui. Dacă bonul dă eroarea „Invalid docNumber”, puneți aici numărul pe care îl așteaptă terminalul.</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="107"/>
+        <source>This device is not a SmartOne terminal: tickets are sold without a fiscal receipt.</source>
+        <translation>Aparatul nu e terminal SmartOne: biletele se vând fără bon fiscal.</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="109"/>
+        <source>The fiscal service responds.</source>
+        <translation>Serviciul fiscal răspunde.</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="110"/>
+        <source>The fiscal service does not respond.</source>
+        <translation>Serviciul fiscal nu răspunde.</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/FiscalPage.qml" line="120"/>
+        <source>Save and check</source>
+        <translation>Salvează și verifică</translation>
     </message>
 </context>
 <context>
@@ -270,37 +423,52 @@
 <context>
     <name>MainSetting</name>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="48"/>
+        <location filename="../qml/settings/MainSetting.qml" line="50"/>
         <source>Settings</source>
         <translation>Setări</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="60"/>
+        <location filename="../qml/settings/MainSetting.qml" line="62"/>
         <source>Language</source>
         <translation>Limba</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="69"/>
+        <location filename="../qml/settings/MainSetting.qml" line="71"/>
         <source>Theme</source>
         <translation>Tema</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="78"/>
+        <location filename="../qml/settings/MainSetting.qml" line="80"/>
         <source>Text size</source>
         <translation>Mărimea textului</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="89"/>
+        <location filename="../qml/settings/MainSetting.qml" line="91"/>
         <source>Server and device</source>
         <translation>Server și aparat</translation>
     </message>
     <message>
         <location filename="../qml/settings/MainSetting.qml" line="100"/>
+        <source>Fiscal terminal</source>
+        <translation>Terminal fiscal</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="101"/>
+        <source>VAT %1</source>
+        <translation>TVA %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="101"/>
+        <source>Not set</source>
+        <translation>Nesetat</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="112"/>
         <source>Test ticket</source>
         <translation>Bilet de probă</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="109"/>
+        <location filename="../qml/settings/MainSetting.qml" line="121"/>
         <source>Version %1</source>
         <translation>Versiunea %1</translation>
     </message>
@@ -424,67 +592,97 @@
 <context>
     <name>ResultPage</name>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="52"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="65"/>
         <source>Ticket %1 has no text to print.</source>
         <translation>Biletul %1 nu are text de tipărit.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="56"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="69"/>
         <source>Printing ticket %1 of %2…</source>
         <translation>Se tipărește biletul %1 din %2…</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="66"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="79"/>
         <source>Printed.</source>
         <translation>Tipărit.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="67"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="80"/>
         <source>%1 ticket(s) did not print. Check the paper and reprint.</source>
         <translation>%1 bilet(e) nu s-au tipărit. Verificați hârtia și retipăriți.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="82"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="95"/>
         <source>No printer on this device: the ticket is only shown below.</source>
         <translation>Aparatul nu are imprimantă: biletul e doar afișat mai jos.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="116"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="161"/>
         <source>Reprint</source>
         <translation>Retipărire</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="116"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="161"/>
         <source>Sale complete</source>
         <translation>Vânzare încheiată</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="150"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="195"/>
         <source>Change</source>
         <translation>Rest</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="166"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="211"/>
         <source>Paid %1, received %2</source>
         <translation>Plătit %1, primit %2</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="192"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="231"/>
+        <source>Printing the fiscal receipt…</source>
+        <translation>Se tipărește bonul fiscal…</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="232"/>
+        <source>Issuing the fiscal receipt…</source>
+        <translation>Se emite bonul fiscal…</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="233"/>
+        <source>Fiscal receipt printed.</source>
+        <translation>Bonul fiscal s-a tipărit.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="234"/>
+        <source>The fiscal receipt was not issued: %1</source>
+        <translation>Bonul fiscal nu s-a emis: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="235"/>
+        <source>No fiscal receipt: this device is not a fiscal terminal.</source>
+        <translation>Fără bon fiscal: aparatul nu e terminal fiscal.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="249"/>
+        <source>Issue the fiscal receipt again</source>
+        <translation>Emite din nou bonul fiscal</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="275"/>
         <source>The server did not record the printing: %1</source>
         <translation>Serverul nu a înregistrat tipărirea: %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="200"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="283"/>
         <source>Reprint failed tickets</source>
         <translation>Retipărește biletele netipărite</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="206"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="289"/>
         <source>Back to sale</source>
         <translation>Înapoi la vânzare</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="206"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="289"/>
         <source>New sale</source>
         <translation>Vânzare nouă</translation>
     </message>
@@ -492,17 +690,22 @@
 <context>
     <name>SaleOrder</name>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="62"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="70"/>
+        <source>This payment method is not available yet.</source>
+        <translation>Această metodă de plată nu este încă disponibilă.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SaleOrder.qml" line="74"/>
         <source>The amount received is less than the amount to pay.</source>
         <translation>Suma primită e mai mică decât suma de plată.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="135"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="148"/>
         <source>The server is still processing the sale. Check again in a few seconds.</source>
         <translation>Serverul încă procesează vânzarea. Verificați din nou peste câteva secunde.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="140"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="153"/>
         <source>The sale was not recorded. You can try again.</source>
         <translation>Vânzarea nu s-a înregistrat. Puteți încerca din nou.</translation>
     </message>
@@ -635,43 +838,82 @@
 <context>
     <name>SmartOneClient</name>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="142"/>
+        <source>The fiscal service is not available on this terminal. The receipt can only be issued on a SmartOne terminal with fiscal memory.</source>
+        <translation type="vanished">Serviciul fiscal nu este disponibil pe acest terminal. Bonul poate fi emis doar pe un terminal SmartOne cu memorie fiscala.</translation>
+    </message>
+    <message>
+        <source>The payment was confirmed, but the fiscal service did not respond when issuing the receipt. Do NOT repeat the payment - the receipt must be reissued.</source>
+        <translation type="vanished">Plata a fost confirmată, dar serviciul fiscal nu a răspuns la emiterea bonului. NU repetați plata - bonul trebuie reemis.</translation>
+    </message>
+    <message>
+        <source>The fiscal service did not respond while issuing the receipt. Do NOT sell again - issue this receipt again.</source>
+        <translation type="vanished">Serviciul fiscal nu a răspuns la emiterea bonului. NU vindeți din nou: emiteți din nou acest bon.</translation>
+    </message>
+    <message>
+        <source>Invalid response from the fiscal service.</source>
+        <translation type="vanished">Răspuns invalid de la serviciul fiscal.</translation>
+    </message>
+    <message>
+        <source>The fiscal service did not return a document number.</source>
+        <translation type="vanished">Serviciul fiscal nu a întors numărul documentului.</translation>
+    </message>
+    <message>
+        <source>There is no document to reprint.</source>
+        <translation type="vanished">Nu există document de retipărit.</translation>
+    </message>
+    <message>
+        <source>Network error while printing the receipt.</source>
+        <translation type="vanished">Eroare de rețea la tipărirea bonului.</translation>
+    </message>
+    <message>
+        <source>Invalid response while printing the receipt.</source>
+        <translation type="vanished">Răspuns invalid la tipărirea bonului.</translation>
+    </message>
+    <message>
+        <source>Printing the receipt failed - check the paper roll.</source>
+        <translation type="vanished">Tipărirea bonului a eșuat - verificați rola de hârtie.</translation>
+    </message>
+</context>
+<context>
+    <name>SmartOneFiscal</name>
+    <message>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="65"/>
         <source>The fiscal service is not available on this terminal. The receipt can only be issued on a SmartOne terminal with fiscal memory.</source>
         <translation>Serviciul fiscal nu este disponibil pe acest terminal. Bonul poate fi emis doar pe un terminal SmartOne cu memorie fiscala.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="532"/>
-        <source>The payment was confirmed, but the fiscal service did not respond when issuing the receipt. Do NOT repeat the payment - the receipt must be reissued.</source>
-        <translation>Plata a fost confirmată, dar serviciul fiscal nu a răspuns la emiterea bonului. NU repetați plata - bonul trebuie reemis.</translation>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="191"/>
+        <source>The fiscal service did not respond while issuing the receipt. Do NOT sell again - issue this receipt again.</source>
+        <translation>Serviciul fiscal nu a răspuns la emiterea bonului. NU vindeți din nou: emiteți din nou acest bon.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="536"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="195"/>
         <source>Invalid response from the fiscal service.</source>
         <translation>Răspuns invalid de la serviciul fiscal.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="550"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="209"/>
         <source>The fiscal service did not return a document number.</source>
         <translation>Serviciul fiscal nu a întors numărul documentului.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="575"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="234"/>
         <source>There is no document to reprint.</source>
         <translation>Nu există document de retipărit.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="611"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="270"/>
         <source>Network error while printing the receipt.</source>
         <translation>Eroare de rețea la tipărirea bonului.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="624"/>
+        <location filename="../src/payment/smartone/smartoneresponse.cpp" line="22"/>
         <source>Invalid response while printing the receipt.</source>
         <translation>Răspuns invalid la tipărirea bonului.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartoneclient.cpp" line="665"/>
-        <location filename="../src/payment/smartoneclient.cpp" line="675"/>
+        <location filename="../src/payment/smartone/smartoneresponse.cpp" line="62"/>
+        <location filename="../src/payment/smartone/smartoneresponse.cpp" line="69"/>
         <source>Printing the receipt failed - check the paper roll.</source>
         <translation>Tipărirea bonului a eșuat - verificați rola de hârtie.</translation>
     </message>
@@ -906,17 +1148,17 @@
         <translation>%1 · casa %2</translation>
     </message>
     <message>
-        <location filename="../qml/start/WelcomePage.qml" line="104"/>
+        <location filename="../qml/start/WelcomePage.qml" line="105"/>
         <source>Continue</source>
         <translation>Continuă</translation>
     </message>
     <message>
-        <location filename="../qml/start/WelcomePage.qml" line="104"/>
+        <location filename="../qml/start/WelcomePage.qml" line="105"/>
         <source>Sign in</source>
         <translation>Autentificare</translation>
     </message>
     <message>
-        <location filename="../qml/start/WelcomePage.qml" line="117"/>
+        <location filename="../qml/start/WelcomePage.qml" line="118"/>
         <source>Version %1</source>
         <translation>Versiunea %1</translation>
     </message>

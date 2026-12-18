@@ -18,18 +18,15 @@ QString PendingFiscalStore::filePath()
 bool PendingFiscalStore::save(const PendingFiscal &data)
 {
     QJsonObject obj;
-    obj[QStringLiteral("nrComand")] = data.nrComand;
-    obj[QStringLiteral("payId")] = data.payId;
+    obj[QStringLiteral("saleId")] = data.saleId;
+    obj[QStringLiteral("docNumber")] = data.docNumber;
     obj[QStringLiteral("payType")] = data.payType;
     obj[QStringLiteral("total")] = data.total;
-    obj[QStringLiteral("paid")] = data.paid;
+    obj[QStringLiteral("received")] = data.received;
     obj[QStringLiteral("change")] = data.change;
     obj[QStringLiteral("documentNumber")] = data.documentNumber;
-    obj[QStringLiteral("phase")] = data.phase;
-    obj[QStringLiteral("oraclePaid")] = data.oraclePaid;
-    obj[QStringLiteral("oficiant")] = data.oficiant;
     obj[QStringLiteral("employeeName")] = data.employeeName;
-    obj[QStringLiteral("rrn")] = data.rrn;
+    obj[QStringLiteral("department")] = data.department;
     obj[QStringLiteral("timestamp")] = data.timestamp.isEmpty()
         ? QDateTime::currentDateTime().toString(Qt::ISODate)
         : data.timestamp;
@@ -74,18 +71,15 @@ bool PendingFiscalStore::load(PendingFiscal &out)
         return false;
 
     const QJsonObject obj = doc.object();
-    out.nrComand = obj.value(QStringLiteral("nrComand")).toInt(-1);
-    out.payId = obj.value(QStringLiteral("payId")).toInt(-1);
+    out.saleId = obj.value(QStringLiteral("saleId")).toInt(-1);
+    out.docNumber = obj.value(QStringLiteral("docNumber")).toInt(-1);
     out.payType = obj.value(QStringLiteral("payType")).toString();
     out.total = obj.value(QStringLiteral("total")).toDouble();
-    out.paid = obj.value(QStringLiteral("paid")).toDouble();
+    out.received = obj.value(QStringLiteral("received")).toDouble();
     out.change = obj.value(QStringLiteral("change")).toDouble();
     out.documentNumber = obj.value(QStringLiteral("documentNumber")).toString();
-    out.phase = obj.value(QStringLiteral("phase")).toString();
-    out.oraclePaid = obj.value(QStringLiteral("oraclePaid")).toBool(false);
-    out.oficiant = obj.value(QStringLiteral("oficiant")).toString();
     out.employeeName = obj.value(QStringLiteral("employeeName")).toString();
-    out.rrn = obj.value(QStringLiteral("rrn")).toString();
+    out.department = obj.value(QStringLiteral("department")).toString();
     out.timestamp = obj.value(QStringLiteral("timestamp")).toString();
     out.lines = obj.value(QStringLiteral("lines")).toArray().toVariantList();
 

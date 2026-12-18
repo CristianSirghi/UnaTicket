@@ -7,7 +7,8 @@ import "components" as SettingsUi
 import "pages" as SettingsPages
 
 // Ecranul de setări (roata de pe start): doar lista de rânduri. Fiecare setare stă în
-// fișierul ei din pages/ (lista care urcă de jos, pagina serverului, biletul de probă),
+// fișierul ei din pages/ (lista care urcă de jos, pagina serverului, terminalul fiscal,
+// biletul de probă),
 // rândurile și cardurile în components/.
 Page {
     id: root
@@ -18,6 +19,7 @@ Page {
     signal backRequested()
     signal languageRequested(string code)
     signal serverRequested()
+    signal fiscalRequested()
 
     background: Rectangle { color: Theme.background }
 
@@ -89,6 +91,16 @@ Page {
                     text: qsTr("Server and device")
                     value: gara.deviceName
                     onClicked: root.serverRequested()
+                }
+
+                SettingsUi.SettingsDivider {}
+
+                SettingsUi.SettingsRow {
+                    icon: "qrc:/icons/set_printer.png"
+                    text: qsTr("Fiscal terminal")
+                    value: fiscal.taxLetter !== "" ? qsTr("VAT %1").arg(fiscal.taxLetter) : qsTr("Not set")
+                    valueColor: fiscal.required && fiscal.taxLetter === "" ? Theme.warning : Theme.textSecondary
+                    onClicked: root.fiscalRequested()
                 }
 
                 SettingsUi.SettingsDivider { visible: testTicket.available }
