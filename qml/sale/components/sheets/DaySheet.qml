@@ -1,9 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
-import "../Gara.js" as Gara
+import "../../../theme"
+import "../../../components/controls" as Components
+import "../../Gara.js" as Gara
 
 // Ziua plecării: un calendar care urcă de jos, de azi până la Gara.maxDaysAhead.
 // Zilele trecute nu apar; atingerea unei zile o trimite prin chosen() și închide calendarul.

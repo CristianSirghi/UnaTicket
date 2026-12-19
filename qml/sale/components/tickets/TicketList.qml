@@ -1,7 +1,7 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import "../../theme"
-import "../Passengers.js" as Passengers
+import "../../../theme"
+import "../../Passengers.js" as Passengers
 
 // Biletele vânzării pe un card: un rând pe loc, sau rândul strâns al grupului (Passengers.rows).
 // Atingerea unui loc cere datele lui (seatClicked); atingerea grupului îl desface (groupClicked).

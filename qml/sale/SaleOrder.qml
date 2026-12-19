@@ -1,14 +1,14 @@
 import QtQuick 2.15
 
 // Starea unei vânzări față de server: reducerile cursei, calculul sumei (fără să rămână ceva în
-// bază), vânzarea cu o plată (deocamdată doar numerar), verificarea unei vânzări rămase fără
-// răspuns și biletul netipărit. Pagina de vânzare îi dă parametrii (saleParams), iar pagina de
-// încasare plata; amândouă doar arată ce e aici și nu știu nimic despre cereri.
+// bază), vânzarea cu o plată (numerar sau card), verificarea unei vânzări rămase fără răspuns
+// și biletul netipărit. Pagina de vânzare îi dă parametrii (saleParams), iar paginile de
+// încasare plata; toate doar arată ce e aici și nu știu nimic despre cereri.
 QtObject {
     id: root
 
     // tipul plății din aplicație → pay_type de pe server
-    readonly property var payTypes: ({ cash: 1 })
+    readonly property var payTypes: ({ cash: 1, card: 2 })
 
     property var discounts: []
 
@@ -32,7 +32,15 @@ QtObject {
     property int opReq: 0
     property int unprintedReq: 0
 
+    // Pagina de card ține reîncărcarea locurilor/curselor până anulează plata: reîncărcarea ar
+    // închide pagina în mijlocul anulării. O dă mai departe la ieșire (releaseReload).
+    property bool holdReload: false
+    property string heldReload: ""
+
     signal saleDone(var result)
+    // Serverul a spus sigur că vânzarea nu s-a înregistrat (refuz, sau „nu există” la verificare).
+    // La card banii sunt deja luați: pagina de card anulează plata pe terminal.
+    signal saleRefused(string message)
     signal reprintRequested(var ticket)
     // Locul sau cursa nu mai sunt valabile: pagina de dinainte se reîncarcă.
     signal reloadRequested(string what)
@@ -48,6 +56,18 @@ QtObject {
         root.opId = ""
     }
 
+    // O plată cu cardul nouă: pay_id-ul de pe terminal e chiar op_id-ul vânzării, deci fiecare
+    // încercare (după un card refuzat sau o plată anulată) are id nou.
+    function newOperation() {
+        root.opId = gara.newOpId()
+        return root.opId
+    }
+
+    // Vânzarea plătită pe terminal, după o repornire: se continuă cu id-ul plății.
+    function resume(opId) {
+        root.opId = opId
+    }
+
     // missing: ce lipsește încă pe locuri; baza ar refuza oricum, deci nu se trimite nimic.
     function calculate(params, missing) {
         if (missing !== "") {
@@ -61,18 +81,18 @@ QtObject {
         root.calcReq = gara.post("vanzare_calcul", params)
     }
 
-    // Vânzarea cu o plată: { type: "cash", received }. Cardul va veni ca alt tip, cu datele
-    // tranzacției de pe terminal; până atunci serverul îl refuză oricum (pay_type != 1).
-    // params: ai paginii (saleParams); nu se schimbă, se trimite o copie.
-    function sell(params, payment) {
+    // Cererea „vanzare” cu o plată: { type: "cash", received } sau { type: "card", received }
+    // (la card received = suma de luat de pe card). null, cu saleError, dacă nu se poate vinde.
+    // params: ai paginii (saleParams); nu se schimbă, cererea are o copie.
+    function saleBody(params, payment) {
         var payType = root.payTypes[payment.type]
         if (payType === undefined) {
             root.saleError = qsTr("This payment method is not available yet.")
-            return
+            return null
         }
         if (payment.received < root.total - 0.04) {
             root.saleError = qsTr("The amount received is less than the amount to pay.")
-            return
+            return null
         }
         if (root.opId === "")
             root.opId = gara.newOpId()
@@ -81,9 +101,50 @@ QtObject {
         body.pay_type = payType
         body.suma = root.total.toFixed(1)
         body.primit = payment.received.toFixed(1)
+        return body
+    }
+
+    function sell(params, payment) {
+        var body = root.saleBody(params, payment)
+        if (body)
+            root.send(body)
+    }
+
+    // Trimite o cerere gata făcută. La card: cea salvată la începutul plății, cu rrn/auth, poate
+    // după o repornire; același op_id, deci serverul n-o vinde de două ori.
+    function send(body) {
+        root.opId = body.op_id
         root.saleError = ""
         root.phase = "selling"
         root.saleReq = gara.post("vanzare", body)
+    }
+
+    function requestReload(what) {
+        if (root.holdReload)
+            root.heldReload = what
+        else
+            root.reloadRequested(what)
+    }
+
+    // false dacă nu era nimic de reîncărcat (pagina de card se închide singură).
+    function releaseReload() {
+        var what = root.heldReload
+        root.holdReload = false
+        root.heldReload = ""
+        if (what === "")
+            return false
+        root.reloadRequested(what)
+        return true
+    }
+
+    // Vânzarea există în bază. La card, plata de pe terminal e acum legată de ea.
+    function done(data) {
+        root.phase = "edit"
+        if (card.state === "approved" && card.payId === root.opId) {
+            data.label = card.label
+            card.finish()
+        }
+        root.saleDone(data)
     }
 
     function checkSale() {
@@ -114,23 +175,24 @@ QtObject {
         if (data && data.netiparit)
             root.unprintedCode = data.netiparit
         if (data && data.reincarca)
-            root.reloadRequested(data.reincarca)
+            root.requestReload(data.reincarca)
     }
 
     function handleSale(ok, data, message) {
         if (ok) {
-            root.phase = "edit"
-            root.saleDone(data)
-        } else if (data && data.fara_raspuns) {
+            root.done(data)
+        } else if (data && (data.fara_raspuns || data.stare === "inceput")) {
+            // fără răspuns, sau aceeași vânzare e încă în lucru pe server: nu e un refuz
             root.phase = "unknown"
             root.saleError = message
         } else {
             root.phase = "edit"
             root.saleError = message
+            root.saleRefused(message)
             if (data && data.netiparit)
                 root.unprintedCode = data.netiparit
             if (data && data.reincarca)
-                root.reloadRequested(data.reincarca)
+                root.requestReload(data.reincarca)
             else if (data && data.suma_noua !== undefined)
                 root.recalcNeeded()
         }
@@ -141,8 +203,7 @@ QtObject {
             root.phase = "unknown"
             root.saleError = message
         } else if (data.stare === "gata") {
-            root.phase = "edit"
-            root.saleDone(data)
+            root.done(data)
         } else if (data.stare === "inceput") {
             root.phase = "unknown"
             root.saleError = qsTr("The server is still processing the sale. Check again in a few seconds.")
@@ -151,6 +212,7 @@ QtObject {
             root.opId = ""
             root.phase = "edit"
             root.saleError = data.mesaj ? data.mesaj : qsTr("The sale was not recorded. You can try again.")
+            root.saleRefused(root.saleError)
         }
     }
 

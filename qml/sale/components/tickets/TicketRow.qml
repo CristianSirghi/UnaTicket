@@ -1,8 +1,8 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
+import "../../../theme"
+import "../../../components/controls" as Components
 
 // Un rând din lista biletelor: „Locul 7 · Minor · Popescu A. · 27.40”, sau rândul strâns al
 // unui grup („11 locuri · 3, 4, 5…”). Atingerea lui deschide datele pasagerului (sau grupul).

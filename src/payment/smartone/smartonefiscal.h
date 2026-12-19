@@ -24,6 +24,7 @@ public:
     void probeFiscalService();
 
     // Deschide tura fiscală pe numele casierului, dacă e închisă, apoi cheamă onReady.
+    // Dacă serviciul fiscal tocmai repornește, îl așteaptă până la ~2 minute.
     void ensureShiftOpen(const QString &employeeName, const std::function<void()> &onReady);
 
     // printOnConflict la 409: true = vânzare în curs, mergem la tipărire; false = recuperare,
@@ -45,6 +46,7 @@ signals:
     void fiscalServiceProbed(bool available);
 
 private:
+    void checkShift(const QString &employeeName, const std::function<void()> &onReady, int attempt);
     void openShift(const QString &employeeName, const std::function<void()> &onOpened);
     void sendPrintCheck(const QJsonObject &body, bool allowRetry);
 

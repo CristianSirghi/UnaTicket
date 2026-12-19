@@ -6,12 +6,14 @@
 
 #include "applog.h"
 #include "appversion.h"
+#include "cardpayment.h"
 #include "fiscalcontroller.h"
 #include "garaclient.h"
 #include "haptics.h"
 #include "keyboarddismiss.h"
 #include "safearea.h"
 #include "smartonefiscal.h"
+#include "smartonepos.h"
 #include "smartoneprinter.h"
 #include "systemtheme.h"
 #include "translationmanager.h"
@@ -40,6 +42,8 @@ int main(int argc, char *argv[])
     SmartOneFiscal smartOneFiscal;
     SmartOnePrinter smartOnePrinter;
     FiscalController fiscalController(&smartOneFiscal, &smartOnePrinter);
+    SmartOnePos smartOnePos;
+    CardPayment cardPayment(&smartOnePos, &smartOnePrinter);
     SafeArea safeArea;
     SystemTheme systemTheme;
     Haptics haptics;
@@ -62,6 +66,7 @@ int main(int argc, char *argv[])
         ctx->setContextProperty(QStringLiteral("translationManager"), &translationManager);
         ctx->setContextProperty(QStringLiteral("smartOnePrinter"), &smartOnePrinter);
         ctx->setContextProperty(QStringLiteral("fiscal"), &fiscalController);
+        ctx->setContextProperty(QStringLiteral("card"), &cardPayment);
         ctx->setContextProperty(QStringLiteral("safeArea"), &safeArea);
         ctx->setContextProperty(QStringLiteral("systemTheme"), &systemTheme);
         ctx->setContextProperty(QStringLiteral("haptics"), &haptics);

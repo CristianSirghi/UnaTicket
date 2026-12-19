@@ -20,6 +20,12 @@ const int kShiftCheckTimeoutMs = 8000;
 const int kOpenShiftTimeoutMs = 20000;
 const int kPrintCheckTimeoutMs = 20000;
 
+// Android oprește serviciul fiscal când rămâne fără memorie (de ex. cât Payment Core e pe ecran)
+// și îl repornește singur după ~30 s, uneori mai mult. Cât portul refuză conexiunea, încercăm
+// din nou: serviciul nu a primit încă nimic, deci nu poate ieși un bon dublu.
+const int kServiceRetryMs = 2000;
+const int kServiceRetryAttempts = 60; // ~2 minute
+
 } // namespace
 
 SmartOneFiscal::SmartOneFiscal(QObject *parent)
@@ -51,6 +57,11 @@ void SmartOneFiscal::probeFiscalService()
 
 void SmartOneFiscal::ensureShiftOpen(const QString &employeeName, const std::function<void()> &onReady)
 {
+    checkShift(employeeName, onReady, 0);
+}
+
+void SmartOneFiscal::checkShift(const QString &employeeName, const std::function<void()> &onReady, int attempt)
+{
     QNetworkReply *reply = m_network->get(QNetworkRequest(QUrl(QString(kFiscalBase) + "/check-shift")));
 
     QTimer::singleShot(kShiftCheckTimeoutMs, reply, [reply]() {
@@ -58,16 +69,26 @@ void SmartOneFiscal::ensureShiftOpen(const QString &employeeName, const std::fun
             reply->abort();
     });
 
-    connect(reply, &QNetworkReply::finished, this, [this, reply, employeeName, onReady]() {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, employeeName, onReady, attempt]() {
         if (SmartOneResponse::serviceMissing(reply)) {
             reply->deleteLater();
+            if (attempt < kServiceRetryAttempts) {
+                if (attempt == 0)
+                    qInfo("[SmartOne] serviciul fiscal nu raspunde, asteptam sa reporneasca");
+                QTimer::singleShot(kServiceRetryMs, this, [this, employeeName, onReady, attempt]() {
+                    checkShift(employeeName, onReady, attempt + 1);
+                });
+                return;
+            }
+            qWarning("[SmartOne] serviciul fiscal n-a pornit in %d s", kServiceRetryAttempts * kServiceRetryMs / 1000);
             emit fiscalServiceProbed(false);
-            emit fiscalSaleNotSent(tr("The fiscal service is not available on this terminal. "
-                                      "The receipt can only be issued on a SmartOne terminal "
-                                      "with fiscal memory."));
+            emit fiscalSaleNotSent(tr("The fiscal service is not responding. "
+                                      "Wait a minute, then issue the receipt again."));
             return;
         }
 
+        if (attempt > 0)
+            qInfo("[SmartOne] serviciul fiscal raspunde din nou (incercarea %d)", attempt + 1);
         emit fiscalServiceProbed(true);
 
         const QByteArray response = reply->readAll();

@@ -1,8 +1,8 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
+import "../../../theme"
+import "../../../components/controls" as Components
 
 // Bilet vândut de casier dar netipărit: baza nu lasă alte vânzări până nu se retipărește.
 Rectangle {

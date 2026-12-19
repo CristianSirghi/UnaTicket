@@ -13,8 +13,9 @@ SmartOne de aici e luat din UnaWaiter.
 
 | folder | ce |
 |---|---|
+| `src/payment/card/` | plata cu cardul: `CardPayment` (în QML `card`), `PendingCardStore` (plata nelămurită, pe disc) |
 | `src/payment/fiscal/` | bonul fiscal: `FiscalController` (în QML `fiscal`), `PendingFiscalStore` (bonul neterminat, pe disc), `FiscalSettings` (litera TVA, departamentul, contorul), `FiscalPayload` (rândurile și corpul bonului), `FiscalText` (textul în ASCII) |
-| `src/payment/smartone/` | bridge-urile de pe terminal, din UnaWaiter: `SmartOneFiscal` (8080), `SmartOnePos` (8888, cardul, încă nefolosit), `SmartOneResponse` (citirea răspunsurilor) |
+| `src/payment/smartone/` | bridge-urile de pe terminal, din UnaWaiter: `SmartOneFiscal` (8080), `SmartOnePos` (8888, Payment Core: plata, verificarea, anularea cu cardul), `SmartOneResponse` (citirea răspunsurilor) |
 | `src/printing/` | `SmartOnePrinter`: imprimanta nefiscală prin SDK-ul `PosSdkXzy` (JNI → `PrintHelper.java`) |
 | `src/core/` | `AppLog` (jurnal pe disc), `TranslationManager`, `appversion.h` (versiunea, o singură linie) |
 | `src/platform/` | `SafeArea`, `SystemTheme`, `Haptics` |
@@ -28,8 +29,9 @@ SmartOne de aici e luat din UnaWaiter.
 | `qml/sale/pages/SeatsPage.qml` | locurile: schema 2+2 (`components/SeatMap`, `SeatButton`) cu libere, ocupate și nevândabile, locurile în picioare separat, „Primul liber” |
 | `qml/sale/pages/SalePage.qml` | biletele (un rând pe loc; peste 3 locuri cele fără date strânse într-un rând), reducerea și datele pasagerului într-un panou de jos, suma calculată de server, numerarul primit („Exact” din start) și restul; butoanele Numerar și Card (cardul încă inactiv). Pagina doar leagă piesele: cererile în `SaleOrder.qml`, regulile în `Passengers.js` |
 | `qml/sale/pages/CashPage.qml` | încasarea în numerar: suma primită (calculator, bancnote rapide), restul, „Plată exactă” și „Confirmă” |
+| `qml/sale/pages/CardPage.qml` | plata cu cardul: pașii (terminal, server, bon), anularea pe terminal când serverul refuză vânzarea |
 | `qml/sale/pages/ResultPage.qml` | rezultatul vânzării: restul, bonul fiscal, apoi biletele pe imprimanta nefiscală |
-| `qml/sale/components/` | piesele paginilor de vânzare: capul cu casierul, calendarul, plăcile, rândurile, schema locurilor, capul cursei (locuri și vânzare), lista biletelor, panoul pasagerului, suma, numerarul primit, butonul de plată, biletul netipărit |
+| `qml/sale/components/` | piesele paginilor de vânzare, pe subfoldere după fel: `card/` (pașii, mesajul, butoanele și plata rămasă), `cash/` (calculatorul de numerar), `buttons/` (plata, locul), `sheets/` (calendarul, pasagerul), `headers/` (casierul, cursa), `notices/` (bonul fiscal, biletul netipărit), `tickets/` (lista, rândul, biletul tipărit, suma), `trips/` (destinațiile, cursele, schema locurilor). Paginile le importă pe toate cu același prefix, `SaleUi` |
 | `qml/sale/Gara.js`, `FrequentDestinations.qml` | ajutoare comune ale vânzării (zile, nume, bani) și memoria destinațiilor frecvente pe aparat |
 | `qml/sale/SaleOrder.qml`, `Passengers.js` | vânzarea față de server (reduceri, calcul, încasare, verificare, bilet netipărit); regulile locurilor (date lipsă, rânduri, sume) |
 | `resources/icons/` | logo-ul și roata din UnaWaiter; PNG-urile proprii (autobuz, utilizator, lacăt, ochi) sunt randate din `src/*.svg` |
@@ -53,6 +55,34 @@ bon neterminat, pagina de vânzare nu lasă o vânzare nouă.
 - Retipărirea unui bilet nu emite bon (ghid 6.6).
 - **De stabilit cu Gheorghe:** litera TVA a biletelor și departamentul; dacă tariful și
   comisionul au cote diferite, bonul trebuie să primească componentele din PHP.
+
+## Plata cu cardul
+
+Cardul îl încasează Payment Core, aplicația SmartOne de pe terminal (127.0.0.1:8888, documentată
+pe docs.smartoneclub.com → RETAIL → POS APPLICATIONS → CORES → PAYMENT CORE). Aplicația
+noastră pornește plata, Payment Core trece în față cu ecranul ei (cardul, PIN-ul) și ne
+readuce după `package_name`; rezultatul îl spune doar `/check` după `pay_id`.
+
+1. `vanzare_calcul` dă suma.
+2. `CardPayment` scrie `pending_card.json` (cu cererea `vanzare` gata făcută), apoi `/sale` cu
+   `pay_id` = `op_id`-ul vânzării (o legătură între terminal și jurnalul PHP; id nou la fiecare
+   încercare).
+3. Aprobată (`/check` → `APPROVED`, cu `rrn`, `auth`): `vanzare` cu `pay_type` 2, `primit` =
+   suma, `rrn` și `auth` (PHP le ține în jurnalul lui, ghid 6.5).
+4. Bonul fiscal cu plata „Card” (`V`), apoi biletele, ca la numerar.
+
+Dacă serverul refuză vânzarea, refuzul se verifică o dată cu `operatie` (poate a ajuns totuși în
+bază), apoi plata se anulează pe terminal (`/cancel` cu RRN-ul, `pay_id` `<op_id>-A<n>`). Fără
+răspuns de la server cardul nu se anulează: se întreabă serverul. O plată rămasă nelămurită
+după repornire apare pe pagina de vânzare și oprește următoarea plată cu cardul până se
+lămurește: aprobată, vânzarea se termină cu cererea salvată și același `op_id` (dacă serverul o
+făcuse deja, răspunde cu ea), apoi bon și bilete; anularea doar dacă serverul o refuză.
+
+- Returul biletelor plătite cu cardul e încă doar din numerar (ghid 7.4, de hotărât cu Gheorghe).
+- Anularea (`/cancel`) n-a fost încercată încă pe un card real.
+- Cât Payment Core e pe ecran, Android poate opri serviciul fiscal (8080) din lipsă de memorie
+  și îl repornește după ~30 s. De aceea verificarea turei reîncearcă la 2 s, până la ~2 minute,
+  cât portul refuză conexiunea (serviciul n-a primit nimic, deci nu poate ieși bon dublu).
 
 ## Build
 

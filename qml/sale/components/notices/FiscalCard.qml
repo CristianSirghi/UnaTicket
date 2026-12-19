@@ -1,8 +1,8 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
+import "../../../theme"
+import "../../../components/controls" as Components
 
 // De ce nu se poate vinde acum din cauza bonului fiscal (FiscalController.blockReason):
 // un bon rămas neemis de la o vânzare anterioară, cota TVA nealeasă, serviciul fiscal oprit.

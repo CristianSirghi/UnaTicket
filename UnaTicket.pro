@@ -8,6 +8,7 @@ INCLUDEPATH += \
     src \
     src/core \
     src/network \
+    src/payment/card \
     src/payment/fiscal \
     src/payment/smartone \
     src/platform \
@@ -18,6 +19,8 @@ HEADERS += \
     src/core/appversion.h \
     src/core/translationmanager.h \
     src/network/garaclient.h \
+    src/payment/card/cardpayment.h \
+    src/payment/card/pendingcardstore.h \
     src/payment/fiscal/fiscalcontroller.h \
     src/payment/fiscal/fiscalreceipt.h \
     src/payment/fiscal/fiscalsettings.h \
@@ -37,6 +40,8 @@ SOURCES += \
     src/core/applog.cpp \
     src/core/translationmanager.cpp \
     src/network/garaclient.cpp \
+    src/payment/card/cardpayment.cpp \
+    src/payment/card/pendingcardstore.cpp \
     src/payment/fiscal/fiscalcontroller.cpp \
     src/payment/fiscal/fiscalreceipt.cpp \
     src/payment/fiscal/fiscalsettings.cpp \

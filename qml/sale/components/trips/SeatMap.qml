@@ -1,6 +1,7 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import "../../theme"
+import "../../../theme"
+import "../buttons"
 
 // Schema locurilor: scaunele în rânduri 2 + culoar + 2, iar dacă la sfârșit rămâne un singur
 // loc, ultimul rând are 5 (locul din mijloc stă pe culoar, ca la banca din spate).

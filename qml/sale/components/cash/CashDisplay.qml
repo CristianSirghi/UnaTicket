@@ -1,9 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../Gara.js" as Gara
-import "../Cash.js" as Cash
+import "../../../theme"
+import "../../Gara.js" as Gara
+import "../../Cash.js" as Cash
 
 // Capul paginii de încasare: cât e de plată, ce scrie casierul (mare) și restul. Cât timp nu
 // s-a scris nimic, suma e un „0” gri; când primit nu ajunge, se vede cât mai lipsește.

@@ -3,7 +3,7 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 import "../../theme"
 import "../../components/controls" as Components
-import "../components" as SaleUi
+import "../components/cash" as SaleUi
 import ".." as SaleData
 import "../Cash.js" as Cash
 import "../Gara.js" as Gara

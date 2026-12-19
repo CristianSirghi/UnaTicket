@@ -3,7 +3,12 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 import "../../theme"
 import "../../components/controls" as Components
-import "../components" as SaleUi
+import "../components/buttons" as SaleUi
+import "../components/card" as SaleUi
+import "../components/headers" as SaleUi
+import "../components/notices" as SaleUi
+import "../components/sheets" as SaleUi
+import "../components/tickets" as SaleUi
 import ".." as SaleData
 import "../Gara.js" as Gara
 import "../Passengers.js" as Passengers
@@ -11,7 +16,8 @@ import "../Passengers.js" as Passengers
 // Al patrulea pas: biletele alese, suma și încasarea. Fiecare loc e un rând; atingerea lui
 // deschide reducerea și datele pasagerului (pe producție doar 0,1% din bilete au reducere).
 // Cererile către server sunt în SaleOrder, regulile pentru locuri în Passengers.js; pagina doar
-// le leagă. „Numerar” duce la pagina de încasare (CashPage), care vinde prin același SaleOrder.
+// le leagă. „Numerar” duce la pagina de încasare (CashPage), „Card” la pagina de card (CardPage);
+// amândouă vând prin același SaleOrder.
 Page {
     id: root
 
@@ -34,6 +40,8 @@ Page {
     signal saleDone(var result)
     // Încasarea în numerar: pagina de încasare primește comanda și parametrii vânzării.
     signal cashRequested(var order, var params)
+    // Plata cu cardul; recover = se reia plata rămasă de la o pornire anterioară.
+    signal cardRequested(var order, var params, bool recover)
     signal reprintRequested(var ticket)
     // Cardul bonului fiscal: casierul alege cota TVA sau verifică serviciul.
     signal fiscalSettingsRequested()
@@ -72,6 +80,15 @@ Page {
         }
         order.saleError = ""
         root.cashRequested(order, root.saleParams())
+    }
+
+    function payCard() {
+        if (root.missing !== "") {
+            order.saleError = root.missing
+            return
+        }
+        order.saleError = ""
+        root.cardRequested(order, root.saleParams(), false)
     }
 
     Component.onCompleted: {
@@ -142,6 +159,12 @@ Page {
                     onSettingsRequested: root.fiscalSettingsRequested()
                 }
 
+                SaleUi.CardPendingCard {
+                    visible: card.hasPending
+                    Layout.fillWidth: true
+                    onResolveRequested: root.cardRequested(order, root.saleParams(), true)
+                }
+
                 SaleUi.UnprintedCard {
                     visible: order.unprintedCode !== ""
                     code: order.unprintedCode
@@ -205,10 +228,13 @@ Page {
             SaleUi.PayButton {
                 text: qsTr("Card")
                 iconSource: "qrc:/icons/card_white.png"
-                // plata cu cardul vine într-un pas separat (anularea pe terminal când baza refuză)
-                enabled: false
+                busy: order.phase === "selling"
+                // doar pe terminalul SmartOne, cu bonul fiscal pregătit și fără o plată nelămurită
+                enabled: order.calcReady && !order.calcBusy && order.unprintedCode === "" && fiscal.ready
+                         && card.available && !card.hasPending
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
+                onClicked: root.payCard()
             }
 
             SaleUi.PayButton {

@@ -1,8 +1,8 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
+import "../../../theme"
+import "../../../components/controls" as Components
 
 // Capul paginilor de vânzare: casierul (inițiala, numele, casa), ziua aleasă și ieșirea.
 // Ziua e colorată când nu e azi, ca vânzarea pe altă zi să nu treacă neobservată.

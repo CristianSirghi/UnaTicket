@@ -1,8 +1,8 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
+import "../../../theme"
+import "../../../components/controls" as Components
 
 // Butonul unei metode de plată: iconiță albă și text, pe albastru. Numerar și Card au aceeași
 // mărime: pagina le pune unul lângă altul, pe jumătăți egale.

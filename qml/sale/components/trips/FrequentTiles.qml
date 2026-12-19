@@ -1,9 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
-import "../Gara.js" as Gara
+import "../../../theme"
+import "../../../components/controls" as Components
+import "../../Gara.js" as Gara
 
 // Destinațiile vândute des pe acest aparat, ca plăci mari: o atingere și ești la curse.
 // Fără titlu deasupra (economisim loc); se ascund cât timp casierul caută.

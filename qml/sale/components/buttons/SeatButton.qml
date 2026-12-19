@@ -1,7 +1,7 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import "../../theme"
-import "../../components/controls" as Components
+import "../../../theme"
+import "../../../components/controls" as Components
 
 // Un loc din schemă: liber (alb), ales (albastru), ocupat sau nevândabil (gri, nu se atinge).
 Rectangle {

@@ -1,8 +1,8 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import "../../theme"
-import "../../components/controls" as Components
-import "../Gara.js" as Gara
+import "../../../theme"
+import "../../../components/controls" as Components
+import "../../Gara.js" as Gara
 
 // Un rând din lista destinațiilor: numele și ora următoarei plecări;
 // fără plecări rămase, rândul e gri și spune asta în locul orei.

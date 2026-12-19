@@ -1,9 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
-import "../Gara.js" as Gara
+import "../../../theme"
+import "../../../components/controls" as Components
+import "../../Gara.js" as Gara
 
 // Capul paginilor de după alegerea cursei (locuri, vânzare): înapoi, „ora · stația”, ruta
 // (cu prețul, dacă showPrice) și ziua, doar când nu e azi.

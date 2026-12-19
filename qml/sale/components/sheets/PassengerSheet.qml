@@ -1,9 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
-import "../Passengers.js" as Passengers
+import "../../../theme"
+import "../../../components/controls" as Components
+import "../../Passengers.js" as Passengers
 
 // Datele unui loc: reducerea și, doar când trebuie, legitimația, numele și pașaportul.
 // Urcă de jos; cât se scrie într-un câmp stă sus, ca să nu fie acoperită de tastatură.

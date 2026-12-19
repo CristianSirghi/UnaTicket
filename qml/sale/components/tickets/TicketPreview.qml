@@ -1,7 +1,7 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import "../../theme"
-import "../Gara.js" as Gara
+import "../../../theme"
+import "../../Gara.js" as Gara
 
 // Textul unui bilet, cum iese pe hârtie, pe un card alb. Blocul întreg stă la mijloc;
 // rândurile rămân aliniate la stânga între ele (centrarea fiecărui rând ar strica coloanele).

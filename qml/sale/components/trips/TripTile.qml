@@ -1,9 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
-import "../Gara.js" as Gara
+import "../../../theme"
+import "../../../components/controls" as Components
+import "../../Gara.js" as Gara
 
 // O cursă în orarul pe 2 coloane: ora și prețul sus, ruta întreagă dedesubt, apoi locurile.
 // Prețul și ruta diferă de la o cursă la alta (în baza de test, 65 din 165 de destinații

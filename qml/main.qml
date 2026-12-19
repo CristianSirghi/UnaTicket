@@ -128,10 +128,15 @@ ApplicationWindow {
             onCashRequested: stack.push(cashPage, {
                 order: order, params: params, trip: trip, destName: destName, ticketCount: seats.length
             })
+            onCardRequested: stack.push(cardPage, {
+                order: order, params: params, trip: trip, destName: destName, ticketCount: seats.length,
+                recover: recover
+            })
             onSaleDone: {
                 // vânzarea se încheie pe pagina de încasare: rezultatul ia locul ei și al vânzării
                 stack.pop(appWindow.pageNamed("sale"), StackView.Immediate)
-                stack.replace(resultPage, { result: result, destName: destName })
+                // label: destinația plății cu cardul reluate după repornire (alta decât a paginii)
+                stack.replace(resultPage, { result: result, destName: result.label || destName })
             }
             onReprintRequested: stack.push(resultPage, { reprint: true, result: { bilete: [ticket] } })
             onFiscalSettingsRequested: stack.push(fiscalPage)
@@ -151,6 +156,14 @@ ApplicationWindow {
         id: cashPage
 
         Sale.CashPage {
+            onBackRequested: stack.pop()
+        }
+    }
+
+    Component {
+        id: cardPage
+
+        Sale.CardPage {
             onBackRequested: stack.pop()
         }
     }
@@ -198,6 +211,11 @@ ApplicationWindow {
 
     // Butonul „Înapoi” al terminalului: o pagină în urmă, nu ieșirea din aplicație.
     onClosing: {
+        // pagina de card nu se închide cât banii pot fi luați fără vânzare
+        if (stack.currentItem && stack.currentItem.locked === true) {
+            close.accepted = false
+            return
+        }
         if (stack.depth > 1) {
             close.accepted = false
             stack.pop()

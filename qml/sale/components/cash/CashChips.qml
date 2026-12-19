@@ -1,9 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
-import "../Cash.js" as Cash
+import "../../../theme"
+import "../../../components/controls" as Components
+import "../../Cash.js" as Cash
 
 // Sumele care se primesc dintr-o atingere (Cash.quickAmounts): leul următor și bancnotele mai
 // mari. Cea egală cu ce scrie pe calculator e marcată.

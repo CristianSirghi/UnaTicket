@@ -127,7 +127,8 @@ void FiscalController::issue(const QVariantMap &sale, const QString &destName, c
     PendingFiscal p;
     p.saleId = saleId;
     p.docNumber = nextDocNumber();
-    p.payType = QStringLiteral("C");
+    // pay_type din răspunsul serverului: 2 = card (bonul spune „Card”, fără rest)
+    p.payType = sale.value(QStringLiteral("pay_type")).toInt() == 2 ? QStringLiteral("V") : QStringLiteral("C");
     p.total = sale.value(QStringLiteral("suma")).toDouble();
     p.received = sale.value(QStringLiteral("primit")).toDouble();
     p.change = qMax(0.0, sale.value(QStringLiteral("rest")).toDouble());

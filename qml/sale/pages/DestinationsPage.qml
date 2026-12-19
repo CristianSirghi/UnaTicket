@@ -3,7 +3,9 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 import "../../theme"
 import "../../components/controls" as Components
-import "../components" as SaleUi
+import "../components/headers" as SaleUi
+import "../components/sheets" as SaleUi
+import "../components/trips" as SaleUi
 import "../Gara.js" as Gara
 import ".." as SaleData
 

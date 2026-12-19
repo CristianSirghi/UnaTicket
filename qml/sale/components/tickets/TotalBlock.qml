@@ -1,10 +1,10 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
-import "../../theme"
-import "../../components/controls" as Components
-import "../Gara.js" as Gara
-import "../Passengers.js" as Passengers
+import "../../../theme"
+import "../../../components/controls" as Components
+import "../../Gara.js" as Gara
+import "../../Passengers.js" as Passengers
 
 // „De plată” cu suma de la server și, dedesubt, din ce se compune (tarif, comision...).
 // Cât se calculează: rotița; la eroare: mesajul și, dacă are sens, „Calculează din nou”.

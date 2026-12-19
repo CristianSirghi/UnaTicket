@@ -3,7 +3,7 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 import "../../theme"
 import "../../components/controls" as Components
-import "../components" as SaleUi
+import "../components/tickets" as SaleUi
 import "../Gara.js" as Gara
 
 // După vânzare: întâi bonul fiscal (FiscalController, `fiscal`), apoi biletele, pe rând;
@@ -25,6 +25,7 @@ Page {
     property bool waitingFiscal: false
     // id-ul vânzării poate veni din PHP ca text
     readonly property int saleId: Number(root.result.id) || 0
+    readonly property bool byCard: Number(root.result.pay_type) === 2
     readonly property bool fiscalBusy: fiscal.busy && fiscal.pendingSaleId === root.saleId
 
     property var tickets: root.result.bilete || []
@@ -177,7 +178,7 @@ Page {
             width: parent.width - 32
             spacing: 10
 
-            // Restul: primul lucru pe care îl caută casierul.
+            // Restul: primul lucru pe care îl caută casierul (la card, suma luată de pe card).
             Rectangle {
                 visible: !root.reprint
                 Layout.fillWidth: true
@@ -192,13 +193,13 @@ Page {
 
                     Label {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: qsTr("Change")
+                        text: root.byCard ? qsTr("Paid by card") : qsTr("Change")
                         color: Theme.textSecondary
                     }
 
                     Label {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: Gara.money(root.result.rest)
+                        text: Gara.money(root.byCard ? root.result.suma : root.result.rest)
                         font.pixelSize: 34 * Theme.fontScale
                         font.bold: true
                         color: Theme.success
@@ -207,7 +208,7 @@ Page {
             }
 
             Label {
-                visible: !root.reprint
+                visible: !root.reprint && !root.byCard
                 text: qsTr("Paid %1, received %2").arg(Gara.money(root.result.suma)).arg(Gara.money(root.result.primit))
                 color: Theme.textSecondary
                 Layout.alignment: Qt.AlignHCenter
