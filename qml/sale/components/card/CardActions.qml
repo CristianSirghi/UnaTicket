@@ -6,7 +6,7 @@ import "../../../components/controls" as Components
 ColumnLayout {
     id: root
 
-    // CardPage: begin(), leave(), order, unknown, selling
+    // CardPage: retry(), leave(), order, unknown, selling
     property var page
 
     readonly property string cs: card.state
@@ -34,7 +34,7 @@ ColumnLayout {
         visible: root.cs === "failed"
         text: qsTr("Try again")
         Layout.fillWidth: true
-        onClicked: root.page.begin()
+        onClicked: root.page.retry()
     }
 
     Components.PrimaryButton {

@@ -4,6 +4,7 @@ import QtQuick.Layouts 1.15
 import "../../theme"
 import "../../components/controls" as Components
 import "../components/card" as SaleUi
+import "../components/notices" as SaleUi
 import ".." as SaleData
 import "../Gara.js" as Gara
 
@@ -49,6 +50,11 @@ Page {
         var body = root.order.saleBody(root.params, { type: "card", received: root.order.total })
         if (body)
             card.start(body.op_id, root.order.total, root.destName, body)
+    }
+
+    // „Încearcă din nou”: hârtia se verifică iar, ca la prima plată (pagina de vânzare)
+    function retry() {
+        paperDialog.check(root.begin)
     }
 
     function approved() {
@@ -114,6 +120,8 @@ Page {
     }
 
     background: Rectangle { color: Theme.background }
+
+    SaleUi.PaperDialog { id: paperDialog }
 
     ColumnLayout {
         anchors.fill: parent

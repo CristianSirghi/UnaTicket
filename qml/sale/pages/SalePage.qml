@@ -79,7 +79,7 @@ Page {
             return
         }
         order.saleError = ""
-        root.cashRequested(order, root.saleParams())
+        paperDialog.check(function () { root.cashRequested(order, root.saleParams()) })
     }
 
     function payCard() {
@@ -88,7 +88,7 @@ Page {
             return
         }
         order.saleError = ""
-        root.cardRequested(order, root.saleParams(), false)
+        paperDialog.check(function () { root.cardRequested(order, root.saleParams(), false) })
     }
 
     Component.onCompleted: {
@@ -98,6 +98,9 @@ Page {
     }
 
     background: Rectangle { color: Theme.background }
+
+    // fără hârtie nu se încasează: bonul și biletele n-ar ieși
+    SaleUi.PaperDialog { id: paperDialog }
 
     SaleData.SaleOrder {
         id: order

@@ -33,6 +33,7 @@
         <file alias="sale/pages/DestinationsPage.qml">../qml/sale/pages/DestinationsPage.qml</file>
         <file alias="sale/FrequentDestinations.qml">../qml/sale/FrequentDestinations.qml</file>
         <file alias="sale/SaleOrder.qml">../qml/sale/SaleOrder.qml</file>
+        <file alias="sale/SalePrinting.qml">../qml/sale/SalePrinting.qml</file>
         <file alias="sale/components/headers/CashierHeader.qml">../qml/sale/components/headers/CashierHeader.qml</file>
         <file alias="sale/components/sheets/DaySheet.qml">../qml/sale/components/sheets/DaySheet.qml</file>
         <file alias="sale/components/trips/FrequentTiles.qml">../qml/sale/components/trips/FrequentTiles.qml</file>
@@ -54,6 +55,8 @@
         <file alias="sale/components/card/CardSteps.qml">../qml/sale/components/card/CardSteps.qml</file>
         <file alias="sale/components/notices/UnprintedCard.qml">../qml/sale/components/notices/UnprintedCard.qml</file>
         <file alias="sale/components/notices/FiscalCard.qml">../qml/sale/components/notices/FiscalCard.qml</file>
+        <file alias="sale/components/notices/PaperDialog.qml">../qml/sale/components/notices/PaperDialog.qml</file>
+        <file alias="sale/components/notices/PrintTroublePanel.qml">../qml/sale/components/notices/PrintTroublePanel.qml</file>
         <file alias="sale/components/tickets/TicketPreview.qml">../qml/sale/components/tickets/TicketPreview.qml</file>
         <file alias="sale/pages/TripsPage.qml">../qml/sale/pages/TripsPage.qml</file>
         <file alias="sale/pages/SeatsPage.qml">../qml/sale/pages/SeatsPage.qml</file>

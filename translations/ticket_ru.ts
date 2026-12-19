@@ -110,17 +110,17 @@
 <context>
     <name>CardPage</name>
     <message>
-        <location filename="../qml/sale/pages/CardPage.qml" line="85"/>
+        <location filename="../qml/sale/pages/CardPage.qml" line="91"/>
         <source>the sale was not confirmed before the app closed</source>
         <translation>продажа не была подтверждена до закрытия приложения</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/CardPage.qml" line="141"/>
+        <location filename="../qml/sale/pages/CardPage.qml" line="149"/>
         <source>Card</source>
         <translation>Карта</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/CardPage.qml" line="151"/>
+        <location filename="../qml/sale/pages/CardPage.qml" line="159"/>
         <source>%n ticket(s)</source>
         <translation>
             <numerusform>%n билет</numerusform>
@@ -129,12 +129,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/CardPage.qml" line="161"/>
+        <location filename="../qml/sale/pages/CardPage.qml" line="169"/>
         <source>Amount to pay</source>
         <translation>К оплате</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/CardPage.qml" line="177"/>
+        <location filename="../qml/sale/pages/CardPage.qml" line="185"/>
         <source>Card •••• %1</source>
         <translation>Карта •••• %1</translation>
     </message>
@@ -661,6 +661,29 @@
     </message>
 </context>
 <context>
+    <name>PaperDialog</name>
+    <message>
+        <location filename="../qml/sale/components/notices/PaperDialog.qml" line="14"/>
+        <source>No paper in the printer</source>
+        <translation>В принтере нет бумаги</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PaperDialog.qml" line="16"/>
+        <source>Still no paper. Check that the roll is in and the cover is closed.</source>
+        <translation>Бумаги всё ещё нет. Проверьте, что рулон вставлен и крышка закрыта.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PaperDialog.qml" line="17"/>
+        <source>Put in a new roll before the payment. Otherwise the money is taken, but the receipt and the tickets do not print.</source>
+        <translation>Вставьте новый рулон до оплаты. Иначе деньги будут списаны, а чек и билеты не напечатаются.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PaperDialog.qml" line="18"/>
+        <source>Paper is in</source>
+        <translation>Бумага вставлена</translation>
+    </message>
+</context>
+<context>
     <name>PassengerSheet</name>
     <message>
         <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="132"/>
@@ -777,104 +800,153 @@
     </message>
 </context>
 <context>
+    <name>PrintTroublePanel</name>
+    <message>
+        <location filename="../qml/sale/components/notices/PrintTroublePanel.qml" line="30"/>
+        <source>the fiscal receipt</source>
+        <translation>фискальный чек</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/sale/components/notices/PrintTroublePanel.qml" line="32"/>
+        <source>%n ticket(s)</source>
+        <translation>
+            <numerusform>%n билет</numerusform>
+            <numerusform>%n билета</numerusform>
+            <numerusform>%n билетов</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PrintTroublePanel.qml" line="33"/>
+        <source>Left to print: %1</source>
+        <translation>Осталось напечатать: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PrintTroublePanel.qml" line="33"/>
+        <source> and </source>
+        <translation> и </translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PrintTroublePanel.qml" line="51"/>
+        <source>The paper ran out</source>
+        <translation>Закончилась бумага</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PrintTroublePanel.qml" line="51"/>
+        <source>Not everything printed</source>
+        <translation>Напечатано не всё</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PrintTroublePanel.qml" line="60"/>
+        <source>The sale is done. Put in a new roll, then continue.</source>
+        <translation>Продажа выполнена. Вставьте новый рулон и продолжите.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PrintTroublePanel.qml" line="61"/>
+        <source>The sale is done. %1</source>
+        <translation>Продажа выполнена. %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PrintTroublePanel.qml" line="75"/>
+        <source>Paper is in, print</source>
+        <translation>Бумага вставлена, печатать</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/notices/PrintTroublePanel.qml" line="75"/>
+        <source>Print again</source>
+        <translation>Напечатать снова</translation>
+    </message>
+</context>
+<context>
     <name>ResultPage</name>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="66"/>
         <source>Ticket %1 has no text to print.</source>
-        <translation>У билета %1 нет текста для печати.</translation>
+        <translation type="vanished">У билета %1 нет текста для печати.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="70"/>
         <source>Printing ticket %1 of %2…</source>
-        <translation>Печать билета %1 из %2…</translation>
+        <translation type="vanished">Печать билета %1 из %2…</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="80"/>
         <source>Printed.</source>
-        <translation>Напечатано.</translation>
+        <translation type="vanished">Напечатано.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="81"/>
         <source>%1 ticket(s) did not print. Check the paper and reprint.</source>
-        <translation>Не напечатано билетов: %1. Проверьте бумагу и повторите печать.</translation>
+        <translation type="vanished">Не напечатано билетов: %1. Проверьте бумагу и повторите печать.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="96"/>
         <source>No printer on this device: the ticket is only shown below.</source>
-        <translation>На устройстве нет принтера: билет только показан ниже.</translation>
+        <translation type="vanished">На устройстве нет принтера: билет только показан ниже.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="162"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="38"/>
         <source>Reprint</source>
         <translation>Повторная печать</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="162"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="38"/>
         <source>Sale complete</source>
         <translation>Продажа завершена</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="196"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="72"/>
         <source>Change</source>
         <translation>Сдача</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="196"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="72"/>
         <source>Paid by card</source>
         <translation>Оплачено картой</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="212"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="88"/>
         <source>Paid %1, received %2</source>
         <translation>К оплате %1, получено %2</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="232"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="110"/>
         <source>Printing the fiscal receipt…</source>
         <translation>Печатается фискальный чек…</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="233"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="111"/>
         <source>Issuing the fiscal receipt…</source>
         <translation>Выдаётся фискальный чек…</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="234"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="114"/>
         <source>Fiscal receipt printed.</source>
         <translation>Фискальный чек напечатан.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="235"/>
         <source>The fiscal receipt was not issued: %1</source>
-        <translation>Фискальный чек не выдан: %1</translation>
+        <translation type="vanished">Фискальный чек не выдан: %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="236"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="124"/>
         <source>No fiscal receipt: this device is not a fiscal terminal.</source>
         <translation>Без фискального чека: устройство не фискальный терминал.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="250"/>
         <source>Issue the fiscal receipt again</source>
-        <translation>Выдать фискальный чек снова</translation>
+        <translation type="vanished">Выдать фискальный чек снова</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="276"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="139"/>
         <source>The server did not record the printing: %1</source>
         <translation>Сервер не записал печать: %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="284"/>
         <source>Reprint failed tickets</source>
-        <translation>Перепечатать ненапечатанные</translation>
+        <translation type="vanished">Перепечатать ненапечатанные</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="290"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="146"/>
         <source>Back to sale</source>
         <translation>Назад к продаже</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/ResultPage.qml" line="290"/>
+        <location filename="../qml/sale/pages/ResultPage.qml" line="146"/>
         <source>New sale</source>
         <translation>Новая продажа</translation>
     </message>
@@ -905,24 +977,47 @@
 <context>
     <name>SalePage</name>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="210"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="213"/>
         <source>It is not known whether the sale was recorded. Do not sell again: check it first.</source>
         <translation>Неизвестно, записана ли продажа. Не продавайте снова: сначала проверьте.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="229"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="232"/>
         <source>Card</source>
         <translation>Карта</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="241"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="244"/>
         <source>Cash</source>
         <translation>Наличные</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="254"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="257"/>
         <source>Check the sale</source>
         <translation>Проверить продажу</translation>
+    </message>
+</context>
+<context>
+    <name>SalePrinting</name>
+    <message>
+        <location filename="../qml/sale/SalePrinting.qml" line="87"/>
+        <source>No printer on this device: the ticket is only shown below.</source>
+        <translation>На устройстве нет принтера: билет только показан ниже.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePrinting.qml" line="103"/>
+        <source>Ticket %1 has no text to print.</source>
+        <translation>У билета %1 нет текста для печати.</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePrinting.qml" line="106"/>
+        <source>Printing ticket %1 of %2…</source>
+        <translation>Печать билета %1 из %2…</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SalePrinting.qml" line="125"/>
+        <source>Printed.</source>
+        <translation>Напечатано.</translation>
     </message>
 </context>
 <context>
