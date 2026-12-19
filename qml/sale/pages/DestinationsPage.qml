@@ -4,6 +4,7 @@ import QtQuick.Layouts 1.15
 import "../../theme"
 import "../../components/controls" as Components
 import "../components/headers" as SaleUi
+import "../components/notices" as SaleUi
 import "../components/sheets" as SaleUi
 import "../components/trips" as SaleUi
 import "../Gara.js" as Gara
@@ -93,6 +94,12 @@ Page {
             otherDay: Gara.daysFromToday(root.day) !== 0
             onDayRequested: daySheet.open()
             onLogoutRequested: logoutDialog.open()
+        }
+
+        // fără rețea nu se vinde; banda dispare singură când revine
+        SaleUi.OfflineBanner {
+            Layout.fillWidth: true
+            Layout.topMargin: visible ? 10 : 0
         }
 
         Components.SearchField {

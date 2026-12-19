@@ -33,6 +33,7 @@ ColumnLayout {
     Components.PrimaryButton {
         visible: root.cs === "failed"
         text: qsTr("Try again")
+        busy: root.page.order.reaching
         Layout.fillWidth: true
         onClicked: root.page.retry()
     }

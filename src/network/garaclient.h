@@ -45,6 +45,9 @@ public:
     Q_INVOKABLE int get(const QString &command, const QVariantMap &params = QVariantMap());
     // POST (vanzare_calcul, vanzare, vanzare_tiparit, ...).
     Q_INVOKABLE int post(const QString &command, const QVariantMap &params = QVariantMap());
+    // Serverul răspunde acum? „sesiune”, cu așteptare scurtă: înainte de plata cu cardul, ca
+    // banii să nu se ia când vânzarea n-ar avea cum să ajungă la server.
+    Q_INVOKABLE int ping();
     // Id nou pentru o operație care scrie în bază (vânzare): serverul nu o face de două ori.
     Q_INVOKABLE QString newOpId() const;
 
@@ -59,7 +62,7 @@ signals:
     void sessionExpired(const QString &message);
 
 private:
-    int send(const QString &command, const QVariantMap &params, bool post);
+    int send(const QString &command, const QVariantMap &params, bool post, int timeoutMs);
     void handleReply(QNetworkReply *reply, const QString &command, int requestId);
     void failLater(int requestId, const QString &message);
     void saveSession();

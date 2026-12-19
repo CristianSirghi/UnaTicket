@@ -31,6 +31,11 @@ QtObject {
     property int saleReq: 0
     property int opReq: 0
     property int unprintedReq: 0
+    property int pingReq: 0
+
+    // Înainte de plata cu cardul: serverul răspunde? (reach)
+    property bool reaching: false
+    property var onReached: null
 
     // Pagina de card ține reîncărcarea locurilor/curselor până anulează plata: reîncărcarea ar
     // închide pagina în mijlocul anulării. O dă mai departe la ieșire (releaseReload).
@@ -147,6 +152,25 @@ QtObject {
         root.saleDone(data)
     }
 
+    // Plata cu cardul pornește doar dacă serverul răspunde: altfel banii s-ar lua, iar vânzarea
+    // n-ar avea cum să ajungă în bază. onReady se cheamă doar la răspuns; altfel saleError.
+    function reach(onReady) {
+        root.saleError = ""
+        root.reaching = true
+        root.onReached = onReady
+        root.pingReq = gara.ping()
+    }
+
+    function handlePing(ok, message) {
+        var onReady = root.onReached
+        root.reaching = false
+        root.onReached = null
+        if (!ok)
+            root.saleError = qsTr("The card payment did not start: %1").arg(message)
+        else if (onReady)
+            onReady()
+    }
+
     function checkSale() {
         root.phase = "selling"
         root.saleError = ""
@@ -229,6 +253,8 @@ QtObject {
                 root.handleSale(ok, data, message)
             } else if (requestId === root.opReq) {
                 root.handleOperation(ok, data, message)
+            } else if (requestId === root.pingReq) {
+                root.handlePing(ok, message)
             } else if (requestId === root.unprintedReq) {
                 if (ok && data.bilet)
                     root.reprintRequested(data.bilet)

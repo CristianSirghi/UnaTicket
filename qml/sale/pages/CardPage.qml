@@ -52,9 +52,9 @@ Page {
             card.start(body.op_id, root.order.total, root.destName, body)
     }
 
-    // „Încearcă din nou”: hârtia se verifică iar, ca la prima plată (pagina de vânzare)
+    // „Încearcă din nou”: hârtia și serverul se verifică iar, ca la prima plată (pagina de vânzare)
     function retry() {
-        paperDialog.check(root.begin)
+        paperDialog.check(function () { root.order.reach(root.begin) })
     }
 
     function approved() {

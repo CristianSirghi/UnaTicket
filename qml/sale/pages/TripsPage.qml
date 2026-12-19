@@ -3,6 +3,7 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 import "../../theme"
 import "../../components/controls" as Components
+import "../components/notices" as SaleUi
 import "../components/trips" as SaleUi
 import "../Gara.js" as Gara
 
@@ -118,6 +119,12 @@ Page {
                     Layout.fillWidth: true
                 }
             }
+        }
+
+        // fără rețea nu se vinde; banda dispare singură când revine
+        SaleUi.OfflineBanner {
+            Layout.fillWidth: true
+            Layout.topMargin: visible ? 10 : 0
         }
 
         Item {

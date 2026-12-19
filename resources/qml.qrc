@@ -55,6 +55,7 @@
         <file alias="sale/components/card/CardSteps.qml">../qml/sale/components/card/CardSteps.qml</file>
         <file alias="sale/components/notices/UnprintedCard.qml">../qml/sale/components/notices/UnprintedCard.qml</file>
         <file alias="sale/components/notices/FiscalCard.qml">../qml/sale/components/notices/FiscalCard.qml</file>
+        <file alias="sale/components/notices/OfflineBanner.qml">../qml/sale/components/notices/OfflineBanner.qml</file>
         <file alias="sale/components/notices/PaperDialog.qml">../qml/sale/components/notices/PaperDialog.qml</file>
         <file alias="sale/components/notices/PrintTroublePanel.qml">../qml/sale/components/notices/PrintTroublePanel.qml</file>
         <file alias="sale/components/tickets/TicketPreview.qml">../qml/sale/components/tickets/TicketPreview.qml</file>

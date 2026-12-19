@@ -88,7 +88,9 @@ Page {
             return
         }
         order.saleError = ""
-        paperDialog.check(function () { root.cardRequested(order, root.saleParams(), false) })
+        paperDialog.check(function () {
+            order.reach(function () { root.cardRequested(order, root.saleParams(), false) })
+        })
     }
 
     Component.onCompleted: {
@@ -134,6 +136,14 @@ Page {
             Layout.leftMargin: 16
             Layout.rightMargin: 16
             onBackRequested: root.backRequested()
+        }
+
+        // fără rețea nu se vinde; banda dispare singură când revine
+        SaleUi.OfflineBanner {
+            Layout.fillWidth: true
+            Layout.topMargin: visible ? 10 : 0
+            Layout.leftMargin: 16
+            Layout.rightMargin: 16
         }
 
         Flickable {
@@ -231,10 +241,11 @@ Page {
             SaleUi.PayButton {
                 text: qsTr("Card")
                 iconSource: "qrc:/icons/card_white.png"
-                busy: order.phase === "selling"
-                // doar pe terminalul SmartOne, cu bonul fiscal pregătit și fără o plată nelămurită
+                busy: order.phase === "selling" || order.reaching
+                // doar pe terminalul SmartOne, cu bonul fiscal pregătit, fără o plată nelămurită și
+                // cu rețea (serverul se mai întreabă o dată la apăsare)
                 enabled: order.calcReady && !order.calcBusy && order.unprintedCode === "" && fiscal.ready
-                         && card.available && !card.hasPending
+                         && card.available && !card.hasPending && !order.reaching && network.online
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 onClicked: root.payCard()
@@ -246,6 +257,7 @@ Page {
                 busy: order.phase === "selling"
                 // bonul fiscal se emite după COMMIT: fără terminal fiscal pregătit nu se vinde
                 enabled: order.calcReady && !order.calcBusy && order.unprintedCode === "" && fiscal.ready
+                         && !order.reaching && network.online
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 onClicked: root.payCash()

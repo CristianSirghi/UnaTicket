@@ -45,6 +45,9 @@ Rectangle {
             return card.message + "\n"
                    + qsTr("The money stays charged on the card. Try again; if it keeps failing, call the administrator.")
         case "failed":
+            // „Încearcă din nou” n-a ajuns la server: plata nici n-a pornit
+            if (root.page.order.saleError !== "")
+                return root.page.order.saleError
             return card.message + "\n" + qsTr("Nothing was charged.")
         }
         return ""

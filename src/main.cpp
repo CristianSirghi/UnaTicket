@@ -11,6 +11,7 @@
 #include "garaclient.h"
 #include "haptics.h"
 #include "keyboarddismiss.h"
+#include "networkwatch.h"
 #include "safearea.h"
 #include "smartonefiscal.h"
 #include "smartonepos.h"
@@ -48,6 +49,7 @@ int main(int argc, char *argv[])
     SystemTheme systemTheme;
     Haptics haptics;
     GaraClient garaClient(&appLog);
+    NetworkWatch networkWatch;
 
     QObject::connect(&smartOnePrinter, &SmartOnePrinter::printFinished, &appLog,
                      [&appLog](bool ok, const QString &reason, const QString &tag, const QString &) {
@@ -72,6 +74,7 @@ int main(int argc, char *argv[])
         ctx->setContextProperty(QStringLiteral("haptics"), &haptics);
         ctx->setContextProperty(QStringLiteral("appLog"), &appLog);
         ctx->setContextProperty(QStringLiteral("gara"), &garaClient);
+        ctx->setContextProperty(QStringLiteral("network"), &networkWatch);
 
         const QUrl url(QStringLiteral("qrc:/main.qml"));
         QObject::connect(

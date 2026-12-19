@@ -15,6 +15,8 @@
 namespace {
 // Pe clouddev lista curselor ia ~4 s și locurile ~8 s; lăsăm loc și pentru rețea slabă.
 constexpr int kRequestTimeoutMs = 30000;
+// ping: răspunsul la „sesiune” vine sub o secundă; mai mult înseamnă rețea care nu merge
+constexpr int kPingTimeoutMs = 5000;
 
 // Serverul de test. Producția (serverul gării) se pune din setări.
 const char kDefaultServerUrl[] = "https://unisim-soft.com/una_ticket/gara_test.php";
@@ -75,7 +77,7 @@ int GaraClient::login(const QString &user, const QString &password)
     p.insert(QStringLiteral("user"), user.trimmed());
     p.insert(QStringLiteral("parola"), password);
     p.insert(QStringLiteral("comp"), m_deviceName);
-    return send(QStringLiteral("login"), p, true);
+    return send(QStringLiteral("login"), p, true, kRequestTimeoutMs);
 }
 
 void GaraClient::logout()
@@ -94,12 +96,17 @@ void GaraClient::logout()
 
 int GaraClient::get(const QString &command, const QVariantMap &params)
 {
-    return send(command, params, false);
+    return send(command, params, false, kRequestTimeoutMs);
 }
 
 int GaraClient::post(const QString &command, const QVariantMap &params)
 {
-    return send(command, params, true);
+    return send(command, params, true, kRequestTimeoutMs);
+}
+
+int GaraClient::ping()
+{
+    return send(QStringLiteral("sesiune"), QVariantMap(), false, kPingTimeoutMs);
 }
 
 QString GaraClient::newOpId() const
@@ -107,7 +114,7 @@ QString GaraClient::newOpId() const
     return QUuid::createUuid().toString(QUuid::WithoutBraces);
 }
 
-int GaraClient::send(const QString &command, const QVariantMap &params, bool post)
+int GaraClient::send(const QString &command, const QVariantMap &params, bool post, int timeoutMs)
 {
     const int requestId = m_nextId++;
 
@@ -129,7 +136,7 @@ int GaraClient::send(const QString &command, const QVariantMap &params, bool pos
     url.setQuery(query);
 
     QNetworkRequest request(url);
-    request.setTransferTimeout(kRequestTimeoutMs);
+    request.setTransferTimeout(timeoutMs);
     if (!m_token.isEmpty())
         request.setRawHeader("X-Token", m_token.toLatin1());
 

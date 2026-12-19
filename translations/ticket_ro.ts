@@ -19,17 +19,17 @@
         <translation>Încearcă din nou</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/card/CardActions.qml" line="42"/>
+        <location filename="../qml/sale/components/card/CardActions.qml" line="43"/>
         <source>Cancel the payment again</source>
         <translation>Anulează plata din nou</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/card/CardActions.qml" line="50"/>
+        <location filename="../qml/sale/components/card/CardActions.qml" line="51"/>
         <source>Close without cancelling</source>
         <translation>Închide fără anulare</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/card/CardActions.qml" line="61"/>
+        <location filename="../qml/sale/components/card/CardActions.qml" line="62"/>
         <source>Back to sale</source>
         <translation>Înapoi la vânzare</translation>
     </message>
@@ -102,7 +102,7 @@
         <translation>Banii rămân luați de pe card. Încercați din nou; dacă tot nu merge, sunați administratorul.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/card/CardNotice.qml" line="48"/>
+        <location filename="../qml/sale/components/card/CardNotice.qml" line="51"/>
         <source>Nothing was charged.</source>
         <translation>Nu s-au luat bani de pe card.</translation>
     </message>
@@ -355,32 +355,32 @@
 <context>
     <name>DestinationsPage</name>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="101"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="108"/>
         <source>Search destination</source>
         <translation>Caută destinația</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="149"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="156"/>
         <source>No trips for sale on this day.</source>
         <translation>Nu sunt curse de vânzare în această zi.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="150"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="157"/>
         <source>Nothing found.</source>
         <translation>Nu s-a găsit nimic.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="159"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="166"/>
         <source>Log out?</source>
         <translation>Ieși din cont?</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="160"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="167"/>
         <source>To sell again you will need to enter your password.</source>
         <translation>Ca să vinzi din nou va trebui să introduci parola.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="161"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="168"/>
         <source>Log out</source>
         <translation>Ieși</translation>
     </message>
@@ -528,27 +528,27 @@
 <context>
     <name>GaraClient</name>
     <message>
-        <location filename="../src/network/garaclient.cpp" line="116"/>
+        <location filename="../src/network/garaclient.cpp" line="123"/>
         <source>The server address is not set. Open Settings.</source>
         <translation>Adresa serverului nu e setată. Deschideți setările.</translation>
     </message>
     <message>
-        <location filename="../src/network/garaclient.cpp" line="169"/>
+        <location filename="../src/network/garaclient.cpp" line="176"/>
         <source>The server did not answer in time. Try again.</source>
         <translation>Serverul nu a răspuns la timp. Încercați din nou.</translation>
     </message>
     <message>
-        <location filename="../src/network/garaclient.cpp" line="171"/>
+        <location filename="../src/network/garaclient.cpp" line="178"/>
         <source>No connection to the server. Check the Internet.</source>
         <translation>Nu există legătură cu serverul. Verificați internetul.</translation>
     </message>
     <message>
-        <location filename="../src/network/garaclient.cpp" line="173"/>
+        <location filename="../src/network/garaclient.cpp" line="180"/>
         <source>Unexpected answer from the server (HTTP %1).</source>
         <translation>Răspuns neașteptat de la server (HTTP %1).</translation>
     </message>
     <message>
-        <location filename="../src/network/garaclient.cpp" line="185"/>
+        <location filename="../src/network/garaclient.cpp" line="192"/>
         <source>Server error.</source>
         <translation>Eroare pe server.</translation>
     </message>
@@ -658,6 +658,14 @@
         <location filename="../qml/settings/MainSetting.qml" line="121"/>
         <source>Version %1</source>
         <translation>Versiunea %1</translation>
+    </message>
+</context>
+<context>
+    <name>OfflineBanner</name>
+    <message>
+        <location filename="../qml/sale/components/notices/OfflineBanner.qml" line="21"/>
+        <source>No Internet. Sales are paused until the connection is back.</source>
+        <translation>Fără internet. Vânzarea e oprită până revine legătura.</translation>
     </message>
 </context>
 <context>
@@ -954,22 +962,27 @@
 <context>
     <name>SaleOrder</name>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="90"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="95"/>
         <source>This payment method is not available yet.</source>
         <translation>Această metodă de plată nu este încă disponibilă.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="94"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="99"/>
         <source>The amount received is less than the amount to pay.</source>
         <translation>Suma primită e mai mică decât suma de plată.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="209"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="169"/>
+        <source>The card payment did not start: %1</source>
+        <translation>Plata cu cardul nu a pornit: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/SaleOrder.qml" line="233"/>
         <source>The server is still processing the sale. Check again in a few seconds.</source>
         <translation>Serverul încă procesează vânzarea. Verificați din nou peste câteva secunde.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="214"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="238"/>
         <source>The sale was not recorded. You can try again.</source>
         <translation>Vânzarea nu s-a înregistrat. Puteți încerca din nou.</translation>
     </message>
@@ -977,22 +990,22 @@
 <context>
     <name>SalePage</name>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="213"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="223"/>
         <source>It is not known whether the sale was recorded. Do not sell again: check it first.</source>
         <translation>Nu se știe dacă vânzarea s-a înregistrat. Nu vindeți din nou: verificați întâi.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="232"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="242"/>
         <source>Card</source>
         <translation>Card</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="244"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="255"/>
         <source>Cash</source>
         <translation>Numerar</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="257"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="269"/>
         <source>Check the sale</source>
         <translation>Verifică vânzarea</translation>
     </message>
@@ -1031,47 +1044,47 @@
 <context>
     <name>SeatsPage</name>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="126"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="133"/>
         <source>&lt;b&gt;%1&lt;/b&gt; free of %2</source>
         <translation>&lt;b&gt;%1&lt;/b&gt; libere din %2</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="145"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="152"/>
         <source>First free</source>
         <translation>Primul liber</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="190"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="197"/>
         <source>front</source>
         <translation>față</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="211"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="218"/>
         <source>No free seats on this part of the route.</source>
         <translation>Nu sunt locuri libere pe această porțiune.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="225"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="232"/>
         <source>free</source>
         <translation>liber</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="226"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="233"/>
         <source>selected</source>
         <translation>ales</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="227"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="234"/>
         <source>taken</source>
         <translation>ocupat</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="253"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="260"/>
         <source>Choose seats</source>
         <translation>Alege locurile</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="255"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="262"/>
         <source>Continue · %n seat(s): %1</source>
         <translation>
             <numerusform>Continuă · locul %1</numerusform>
@@ -1080,7 +1093,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="256"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="263"/>
         <source>Continue · %n seats</source>
         <translation>
             <numerusform>Continuă · %n loc</numerusform>
@@ -1427,12 +1440,12 @@
 <context>
     <name>TripsPage</name>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="157"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="164"/>
         <source>Hide departed</source>
         <translation>Ascunde plecatele</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/TripsPage.qml" line="157"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="164"/>
         <source>%n departed</source>
         <translation>
             <numerusform>%n cursă a plecat</numerusform>
@@ -1441,12 +1454,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="190"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="197"/>
         <source>No trips to this destination on this day.</source>
         <translation>Nu sunt curse spre această destinație în această zi.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="199"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="206"/>
         <source>All trips to this destination have left today.</source>
         <translation>Azi toate cursele spre această stație au plecat.</translation>
     </message>

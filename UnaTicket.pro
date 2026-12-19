@@ -31,6 +31,7 @@ HEADERS += \
     src/payment/smartone/smartoneresponse.h \
     src/platform/haptics.h \
     src/platform/keyboarddismiss.h \
+    src/platform/networkwatch.h \
     src/platform/safearea.h \
     src/platform/systemtheme.h \
     src/printing/smartoneprinter.h
@@ -52,6 +53,7 @@ SOURCES += \
     src/payment/smartone/smartoneresponse.cpp \
     src/platform/haptics.cpp \
     src/platform/keyboarddismiss.cpp \
+    src/platform/networkwatch.cpp \
     src/platform/safearea.cpp \
     src/platform/safearea_stub.cpp \
     src/platform/systemtheme.cpp \

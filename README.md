@@ -18,7 +18,7 @@ SmartOne de aici e luat din UnaWaiter.
 | `src/payment/smartone/` | bridge-urile de pe terminal, din UnaWaiter: `SmartOneFiscal` (8080), `SmartOnePos` (8888, Payment Core: plata, verificarea, anularea cu cardul), `SmartOneResponse` (citirea răspunsurilor) |
 | `src/printing/` | `SmartOnePrinter`: imprimanta nefiscală prin SDK-ul `PosSdkXzy` (JNI → `PrintHelper.java`) |
 | `src/core/` | `AppLog` (jurnal pe disc), `TranslationManager`, `appversion.h` (versiunea, o singură linie) |
-| `src/platform/` | `SafeArea`, `SystemTheme`, `Haptics` |
+| `src/platform/` | `SafeArea`, `SystemTheme`, `Haptics`, `NetworkWatch` (rețeaua aparatului, `network` în QML) |
 | `qml/start/WelcomePage.qml` | ecranul de start (tiparul UnaWaiter): logo, roata dințată → setările serverului, „Autentificare” |
 | `qml/start/LoginPage.qml` | logarea casierului: utilizator și parolă, cu ochiul care arată parola |
 | `qml/settings/MainSetting.qml` | ecranul de setări (roata de pe start): doar lista de rânduri |
@@ -55,6 +55,20 @@ bon neterminat, pagina de vânzare nu lasă o vânzare nouă.
 - Retipărirea unui bilet nu emite bon (ghid 6.6).
 - **De stabilit cu Gheorghe:** litera TVA a biletelor și departamentul; dacă tariful și
   comisionul au cote diferite, bonul trebuie să primească componentele din PHP.
+
+## Fără internet
+
+Nu se vinde offline: locurile sunt comune cu ghișeul și celelalte aparate (aceeași bază), iar
+cardul are nevoie de bancă. Terminalul de test are doar Wi-Fi (fără SIM).
+
+- `NetworkWatch` citește interfețele la 3 s (Wi-Fi sau cablu cu adresă). Fără rețea, paginile de
+  vânzare arată banda „Fără internet” (`notices/OfflineBanner.qml`), iar Numerar și Card sunt
+  inactive.
+- Wi-Fi fără internet arată „conectat”; de aceea plata cu cardul întreabă întâi serverul
+  (`gara.ping()` = `sesiune`, 5 s) și pornește doar dacă răspunde. Altfel banii s-ar lua, iar
+  vânzarea n-ar avea cum să ajungă în bază.
+- Dacă legătura cade după ce s-a trimis vânzarea, aplicația nu presupune nimic: „Verifică
+  vânzarea” după `op_id`; plata cu cardul rămâne salvată și nu se anulează fără răspunsul serverului.
 
 ## Plata cu cardul
 
