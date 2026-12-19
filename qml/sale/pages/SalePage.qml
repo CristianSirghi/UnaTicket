@@ -107,6 +107,9 @@ Page {
     SaleData.SaleOrder {
         id: order
 
+        destName: root.destName
+        tripTime: root.trip.ora_plecare || ""
+
         onSaleDone: root.saleDone(result)
         onReprintRequested: root.reprintRequested(ticket)
         onReloadRequested: root.reloadRequested(what)

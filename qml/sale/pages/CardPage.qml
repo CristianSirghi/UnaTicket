@@ -98,6 +98,15 @@ Page {
         target: card
 
         function onStateChanged() {
+            // jurnalul local: plata cu cardul nu ajunge la server dacă nu trece
+            var notes = {
+                approved: { card: "aprobat", rrn: card.rrn || "" },
+                failed: { card: "refuzat", stare: "esuat", mesaj: card.message },
+                cancelled: { card: "anulat", mesaj: card.message },
+                cancelFailed: { card: "neanulat", mesaj: card.message }
+            }
+            if (notes[card.state] && card.payId !== "")
+                saleLog.note(card.payId, notes[card.state])
             if (card.state === "approved")
                 root.approved()
         }

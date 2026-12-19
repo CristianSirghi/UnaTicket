@@ -25,6 +25,8 @@ Page {
     signal destinationChosen(var day, int destId, string destName)
     signal backRequested()
     signal logoutRequested()
+    signal historyRequested()
+    signal settingsRequested()
 
     readonly property bool searching: searchField.displayText !== "" || searchField.activeFocus
 
@@ -93,7 +95,7 @@ Page {
             dayText: Gara.dayShort(root.day)
             otherDay: Gara.daysFromToday(root.day) !== 0
             onDayRequested: daySheet.open()
-            onLogoutRequested: logoutDialog.open()
+            onProfileRequested: profileSheet.open()
         }
 
         // fără rețea nu se vinde; banda dispare singură când revine
@@ -168,6 +170,14 @@ Page {
         acceptText: qsTr("Log out")
         danger: true
         onAccepted: root.logoutRequested()
+    }
+
+    SaleUi.ProfileSheet {
+        id: profileSheet
+
+        onHistoryRequested: root.historyRequested()
+        onSettingsRequested: root.settingsRequested()
+        onLogoutRequested: logoutDialog.open()
     }
 
     SaleUi.DaySheet {

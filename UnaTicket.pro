@@ -16,6 +16,7 @@ INCLUDEPATH += \
 
 HEADERS += \
     src/core/applog.h \
+    src/core/salehistory.h \
     src/core/appversion.h \
     src/core/translationmanager.h \
     src/network/garaclient.h \
@@ -23,6 +24,7 @@ HEADERS += \
     src/payment/card/pendingcardstore.h \
     src/payment/fiscal/fiscalcontroller.h \
     src/payment/fiscal/fiscalreceipt.h \
+    src/payment/fiscal/fiscalreprint.h \
     src/payment/fiscal/fiscalsettings.h \
     src/payment/fiscal/fiscaltext.h \
     src/payment/fiscal/pendingfiscalstore.h \
@@ -39,12 +41,14 @@ HEADERS += \
 SOURCES += \
     src/main.cpp \
     src/core/applog.cpp \
+    src/core/salehistory.cpp \
     src/core/translationmanager.cpp \
     src/network/garaclient.cpp \
     src/payment/card/cardpayment.cpp \
     src/payment/card/pendingcardstore.cpp \
     src/payment/fiscal/fiscalcontroller.cpp \
     src/payment/fiscal/fiscalreceipt.cpp \
+    src/payment/fiscal/fiscalreprint.cpp \
     src/payment/fiscal/fiscalsettings.cpp \
     src/payment/fiscal/fiscaltext.cpp \
     src/payment/fiscal/pendingfiscalstore.cpp \

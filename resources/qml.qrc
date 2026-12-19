@@ -55,6 +55,18 @@
         <file alias="sale/components/card/CardSteps.qml">../qml/sale/components/card/CardSteps.qml</file>
         <file alias="sale/components/notices/UnprintedCard.qml">../qml/sale/components/notices/UnprintedCard.qml</file>
         <file alias="sale/components/notices/FiscalCard.qml">../qml/sale/components/notices/FiscalCard.qml</file>
+        <file alias="history/History.js">../qml/history/History.js</file>
+        <file alias="history/HistoryText.js">../qml/history/HistoryText.js</file>
+        <file alias="history/HistoryData.qml">../qml/history/HistoryData.qml</file>
+        <file alias="history/TicketReprint.qml">../qml/history/TicketReprint.qml</file>
+        <file alias="history/pages/HistoryPage.qml">../qml/history/pages/HistoryPage.qml</file>
+        <file alias="history/pages/SaleDetailPage.qml">../qml/history/pages/SaleDetailPage.qml</file>
+        <file alias="history/components/FilterChip.qml">../qml/history/components/FilterChip.qml</file>
+        <file alias="history/components/KindTabs.qml">../qml/history/components/KindTabs.qml</file>
+        <file alias="history/components/StatusBadge.qml">../qml/history/components/StatusBadge.qml</file>
+        <file alias="history/components/HistoryRow.qml">../qml/history/components/HistoryRow.qml</file>
+        <file alias="history/components/TicketPrintRow.qml">../qml/history/components/TicketPrintRow.qml</file>
+        <file alias="sale/components/sheets/ProfileSheet.qml">../qml/sale/components/sheets/ProfileSheet.qml</file>
         <file alias="sale/components/notices/OfflineBanner.qml">../qml/sale/components/notices/OfflineBanner.qml</file>
         <file alias="sale/components/notices/PaperDialog.qml">../qml/sale/components/notices/PaperDialog.qml</file>
         <file alias="sale/components/notices/PrintTroublePanel.qml">../qml/sale/components/notices/PrintTroublePanel.qml</file>
@@ -84,6 +96,7 @@
         <file alias="icons/search.png">icons/search.png</file>
         <file alias="icons/calendar.png">icons/calendar.png</file>
         <file alias="icons/logout.png">icons/logout.png</file>
+        <file alias="icons/receipt.png">icons/receipt.png</file>
         <file alias="icons/clear.png">icons/clear.png</file>
         <file alias="icons/cash_white.png">icons/cash_white.png</file>
         <file alias="icons/card_white.png">icons/card_white.png</file>

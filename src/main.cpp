@@ -8,10 +8,12 @@
 #include "appversion.h"
 #include "cardpayment.h"
 #include "fiscalcontroller.h"
+#include "fiscalreprint.h"
 #include "garaclient.h"
 #include "haptics.h"
 #include "keyboarddismiss.h"
 #include "networkwatch.h"
+#include "salehistory.h"
 #include "safearea.h"
 #include "smartonefiscal.h"
 #include "smartonepos.h"
@@ -43,6 +45,7 @@ int main(int argc, char *argv[])
     SmartOneFiscal smartOneFiscal;
     SmartOnePrinter smartOnePrinter;
     FiscalController fiscalController(&smartOneFiscal, &smartOnePrinter);
+    FiscalReprint fiscalReprint;
     SmartOnePos smartOnePos;
     CardPayment cardPayment(&smartOnePos, &smartOnePrinter);
     SafeArea safeArea;
@@ -50,6 +53,14 @@ int main(int argc, char *argv[])
     Haptics haptics;
     GaraClient garaClient(&appLog);
     NetworkWatch networkWatch;
+    SaleHistory saleHistory;
+
+    // Bonul fiscal al fiecărei vânzări: numărul lui îl știe doar acest aparat (istoricul îl arată).
+    QObject::connect(&fiscalController, &FiscalController::finished, &saleHistory,
+                     [&saleHistory, &fiscalController](int saleId, bool ok, const QString &message) {
+                         if (fiscalController.required())
+                             saleHistory.noteFiscal(saleId, fiscalController.documentNumber(), ok, message);
+                     });
 
     QObject::connect(&smartOnePrinter, &SmartOnePrinter::printFinished, &appLog,
                      [&appLog](bool ok, const QString &reason, const QString &tag, const QString &) {
@@ -68,6 +79,7 @@ int main(int argc, char *argv[])
         ctx->setContextProperty(QStringLiteral("translationManager"), &translationManager);
         ctx->setContextProperty(QStringLiteral("smartOnePrinter"), &smartOnePrinter);
         ctx->setContextProperty(QStringLiteral("fiscal"), &fiscalController);
+        ctx->setContextProperty(QStringLiteral("fiscalReprint"), &fiscalReprint);
         ctx->setContextProperty(QStringLiteral("card"), &cardPayment);
         ctx->setContextProperty(QStringLiteral("safeArea"), &safeArea);
         ctx->setContextProperty(QStringLiteral("systemTheme"), &systemTheme);
@@ -75,6 +87,7 @@ int main(int argc, char *argv[])
         ctx->setContextProperty(QStringLiteral("appLog"), &appLog);
         ctx->setContextProperty(QStringLiteral("gara"), &garaClient);
         ctx->setContextProperty(QStringLiteral("network"), &networkWatch);
+        ctx->setContextProperty(QStringLiteral("saleLog"), &saleHistory);
 
         const QUrl url(QStringLiteral("qrc:/main.qml"));
         QObject::connect(

@@ -115,12 +115,12 @@
         <translation>vânzarea nu s-a confirmat înainte de închiderea aplicației</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/CardPage.qml" line="149"/>
+        <location filename="../qml/sale/pages/CardPage.qml" line="158"/>
         <source>Card</source>
         <translation>Card</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/CardPage.qml" line="159"/>
+        <location filename="../qml/sale/pages/CardPage.qml" line="168"/>
         <source>%n ticket(s)</source>
         <translation>
             <numerusform>%n bilet</numerusform>
@@ -129,12 +129,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/CardPage.qml" line="169"/>
+        <location filename="../qml/sale/pages/CardPage.qml" line="178"/>
         <source>Amount to pay</source>
         <translation>De plată</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/CardPage.qml" line="185"/>
+        <location filename="../qml/sale/pages/CardPage.qml" line="194"/>
         <source>Card •••• %1</source>
         <translation>Card •••• %1</translation>
     </message>
@@ -249,36 +249,9 @@
     </message>
 </context>
 <context>
-    <name>CashReceived</name>
-    <message>
-        <source>Exact</source>
-        <translation type="vanished">Exact</translation>
-    </message>
-    <message>
-        <source>Other</source>
-        <translation type="vanished">Altă</translation>
-    </message>
-    <message>
-        <source>Cash received</source>
-        <translation type="vanished">Numerar primit</translation>
-    </message>
-    <message>
-        <source>Amount received</source>
-        <translation type="vanished">Suma primită</translation>
-    </message>
-    <message>
-        <source>Change</source>
-        <translation type="vanished">Rest</translation>
-    </message>
-    <message>
-        <source>not enough</source>
-        <translation type="vanished">insuficient</translation>
-    </message>
-</context>
-<context>
     <name>CashierHeader</name>
     <message>
-        <location filename="../qml/sale/components/headers/CashierHeader.qml" line="49"/>
+        <location filename="../qml/sale/components/headers/CashierHeader.qml" line="63"/>
         <source>casa %1</source>
         <translation>casa %1</translation>
     </message>
@@ -299,42 +272,42 @@
 <context>
     <name>DaySheet</name>
     <message>
-        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="17"/>
+        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="22"/>
         <source>Mo</source>
         <translation>Lu</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="17"/>
+        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="22"/>
         <source>Tu</source>
         <translation>Ma</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="17"/>
+        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="22"/>
         <source>We</source>
         <translation>Mi</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="17"/>
+        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="22"/>
         <source>Th</source>
         <translation>Jo</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="18"/>
+        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="23"/>
         <source>Fr</source>
         <translation>Vi</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="18"/>
+        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="23"/>
         <source>Sa</source>
         <translation>Sâ</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="18"/>
+        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="23"/>
         <source>Su</source>
         <translation>Du</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="70"/>
+        <location filename="../qml/sale/components/sheets/DaySheet.qml" line="18"/>
         <source>Departure day</source>
         <translation>Ziua plecării</translation>
     </message>
@@ -355,32 +328,32 @@
 <context>
     <name>DestinationsPage</name>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="108"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="110"/>
         <source>Search destination</source>
         <translation>Caută destinația</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="156"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="158"/>
         <source>No trips for sale on this day.</source>
         <translation>Nu sunt curse de vânzare în această zi.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="157"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="159"/>
         <source>Nothing found.</source>
         <translation>Nu s-a găsit nimic.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="166"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="168"/>
         <source>Log out?</source>
         <translation>Ieși din cont?</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="167"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="169"/>
         <source>To sell again you will need to enter your password.</source>
         <translation>Ca să vinzi din nou va trebui să introduci parola.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="168"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="170"/>
         <source>Log out</source>
         <translation>Ieși</translation>
     </message>
@@ -551,6 +524,248 @@
         <location filename="../src/network/garaclient.cpp" line="192"/>
         <source>Server error.</source>
         <translation>Eroare pe server.</translation>
+    </message>
+</context>
+<context>
+    <name>HistoryPage</name>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="52"/>
+        <source>My sales</source>
+        <translation>Vânzările mele</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="67"/>
+        <source>Ticket code, receipt, destination</source>
+        <translation>Cod bilet, bon, destinație</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="82"/>
+        <source>Today</source>
+        <translation>Azi</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="90"/>
+        <source>Yesterday</source>
+        <translation>Ieri</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="98"/>
+        <source>Other day</source>
+        <translation>Altă zi</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="111"/>
+        <source>All</source>
+        <translation>Toate</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="112"/>
+        <source>Done</source>
+        <translation>Reușite</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="113"/>
+        <source>To fix</source>
+        <translation>De rezolvat</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="114"/>
+        <source>Failed</source>
+        <translation>Eșuate</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="126"/>
+        <source>Only this device&apos;s records are shown: %1</source>
+        <translation>Se văd doar înregistrările de pe aparat: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="163"/>
+        <source>No sales on this day.</source>
+        <translation>Nicio vânzare în această zi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="164"/>
+        <source>Nothing found.</source>
+        <translation>Nu s-a găsit nimic.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="165"/>
+        <source>No sales with this status.</source>
+        <translation>Nicio vânzare cu această stare.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="177"/>
+        <source>Collected</source>
+        <translation>Încasat</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="195"/>
+        <source>Sales day</source>
+        <translation>Ziua vânzărilor</translation>
+    </message>
+</context>
+<context>
+    <name>HistoryRow</name>
+    <message>
+        <location filename="../qml/history/components/HistoryRow.qml" line="50"/>
+        <source>Sale</source>
+        <translation>Vânzare</translation>
+    </message>
+</context>
+<context>
+    <name>HistoryText</name>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="8"/>
+        <source>done</source>
+        <translation>reușită</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="10"/>
+        <source>to fix</source>
+        <translation>de rezolvat</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="11"/>
+        <source>failed</source>
+        <translation>eșuată</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="16"/>
+        <source>cash</source>
+        <translation>numerar</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="18"/>
+        <source>card</source>
+        <translation>card</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="27"/>
+        <source>tickets returned</source>
+        <translation>bilete returnate</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/history/HistoryText.js" line="28"/>
+        <source>%n ticket(s) not printed</source>
+        <translation>
+            <numerusform>%n bilet netipărit</numerusform>
+            <numerusform>%n bilete netipărite</numerusform>
+            <numerusform>%n de bilete netipărite</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="29"/>
+        <source>receipt not printed</source>
+        <translation>bonul netipărit</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="30"/>
+        <source>still being processed</source>
+        <translation>încă în lucru</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="31"/>
+        <source>card charged, sale not recorded</source>
+        <translation>card debitat, vânzare neînregistrată</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="32"/>
+        <source>not known if it reached the server</source>
+        <translation>nu se știe dacă a ajuns la server</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="33"/>
+        <source>not recorded</source>
+        <translation>neînregistrată</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="34"/>
+        <source>payment failed, nothing charged</source>
+        <translation>plata n-a trecut, nimic încasat</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="35"/>
+        <source>cancelled, money returned</source>
+        <translation>anulată, banii întorși</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="36"/>
+        <source>did not reach the server, nothing charged</source>
+        <translation>n-a ajuns la server, nimic încasat</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="38"/>
+        <source>receipt %1</source>
+        <translation>bon %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="47"/>
+        <source>Some tickets did not print. Print them below.</source>
+        <translation>Unele bilete nu s-au tipărit. Tipăriți-le mai jos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="50"/>
+        <source>The fiscal receipt did not print: %1</source>
+        <translation>Bonul fiscal nu s-a tipărit: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="51"/>
+        <source>The fiscal receipt did not print.</source>
+        <translation>Bonul fiscal nu s-a tipărit.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="53"/>
+        <source>The server has not finished this sale yet. Refresh the list in a minute.</source>
+        <translation>Serverul n-a terminat încă această vânzare. Reîncărcați lista peste un minut.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="55"/>
+        <source>The card was charged, but the sale is not on the server. Do not sell again; call the administrator.</source>
+        <translation>Cardul a fost debitat, dar vânzarea nu e pe server. Nu vindeți din nou; sunați administratorul.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="57"/>
+        <source>There was no connection. When it is back, refresh the list to see whether the sale was recorded.</source>
+        <translation>Nu era legătură. Când revine, reîncărcați lista ca să vedeți dacă vânzarea s-a înregistrat.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="59"/>
+        <source>The server did not record the sale: %1</source>
+        <translation>Serverul nu a înregistrat vânzarea: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="60"/>
+        <source>The server did not record the sale.</source>
+        <translation>Serverul nu a înregistrat vânzarea.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="62"/>
+        <source>Nothing was charged.</source>
+        <translation>Nu s-a încasat nimic.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="64"/>
+        <source>The card payment was cancelled; the money returns to the customer&apos;s card.</source>
+        <translation>Plata cu cardul a fost anulată; banii se întorc pe cardul clientului.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="66"/>
+        <source>The sale did not reach the server. Nothing was charged.</source>
+        <translation>Vânzarea n-a ajuns la server. Nu s-a încasat nimic.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="68"/>
+        <source>All tickets of this sale were returned or cancelled.</source>
+        <translation>Toate biletele acestei vânzări au fost returnate sau anulate.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/history/HistoryText.js" line="75"/>
+        <source>%n seat(s)</source>
+        <translation>
+            <numerusform>%n loc</numerusform>
+            <numerusform>%n locuri</numerusform>
+            <numerusform>%n de locuri</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -865,27 +1080,35 @@
     </message>
 </context>
 <context>
+    <name>ProfileSheet</name>
+    <message>
+        <location filename="../qml/sale/components/sheets/ProfileSheet.qml" line="17"/>
+        <source>My sales</source>
+        <translation>Vânzările mele</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/sheets/ProfileSheet.qml" line="18"/>
+        <source>Settings</source>
+        <translation>Setări</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/sheets/ProfileSheet.qml" line="19"/>
+        <source>Log out</source>
+        <translation>Ieși</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/sheets/ProfileSheet.qml" line="107"/>
+        <source>casa %1 · device %2</source>
+        <translation>casa %1 · aparat %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/sheets/ProfileSheet.qml" line="108"/>
+        <source>casa %1</source>
+        <translation>casa %1</translation>
+    </message>
+</context>
+<context>
     <name>ResultPage</name>
-    <message>
-        <source>Ticket %1 has no text to print.</source>
-        <translation type="vanished">Biletul %1 nu are text de tipărit.</translation>
-    </message>
-    <message>
-        <source>Printing ticket %1 of %2…</source>
-        <translation type="vanished">Se tipărește biletul %1 din %2…</translation>
-    </message>
-    <message>
-        <source>Printed.</source>
-        <translation type="vanished">Tipărit.</translation>
-    </message>
-    <message>
-        <source>%1 ticket(s) did not print. Check the paper and reprint.</source>
-        <translation type="vanished">%1 bilet(e) nu s-au tipărit. Verificați hârtia și retipăriți.</translation>
-    </message>
-    <message>
-        <source>No printer on this device: the ticket is only shown below.</source>
-        <translation type="vanished">Aparatul nu are imprimantă: biletul e doar afișat mai jos.</translation>
-    </message>
     <message>
         <location filename="../qml/sale/pages/ResultPage.qml" line="38"/>
         <source>Reprint</source>
@@ -927,26 +1150,14 @@
         <translation>Bonul fiscal s-a tipărit.</translation>
     </message>
     <message>
-        <source>The fiscal receipt was not issued: %1</source>
-        <translation type="vanished">Bonul fiscal nu s-a emis: %1</translation>
-    </message>
-    <message>
         <location filename="../qml/sale/pages/ResultPage.qml" line="124"/>
         <source>No fiscal receipt: this device is not a fiscal terminal.</source>
         <translation>Fără bon fiscal: aparatul nu e terminal fiscal.</translation>
     </message>
     <message>
-        <source>Issue the fiscal receipt again</source>
-        <translation type="vanished">Emite din nou bonul fiscal</translation>
-    </message>
-    <message>
         <location filename="../qml/sale/pages/ResultPage.qml" line="139"/>
         <source>The server did not record the printing: %1</source>
         <translation>Serverul nu a înregistrat tipărirea: %1</translation>
-    </message>
-    <message>
-        <source>Reprint failed tickets</source>
-        <translation type="vanished">Retipărește biletele netipărite</translation>
     </message>
     <message>
         <location filename="../qml/sale/pages/ResultPage.qml" line="146"/>
@@ -960,29 +1171,112 @@
     </message>
 </context>
 <context>
+    <name>SaleDetailPage</name>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="34"/>
+        <source>Trip</source>
+        <translation>Cursa</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="36"/>
+        <source>Seats</source>
+        <translation>Locuri</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="39"/>
+        <source>received %1, change %2</source>
+        <translation>primit %1, rest %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="42"/>
+        <source>Payment</source>
+        <translation>Plata</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="44"/>
+        <source>Fiscal receipt</source>
+        <translation>Bon fiscal</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="45"/>
+        <source>printed</source>
+        <translation>tipărit</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="45"/>
+        <source>not printed</source>
+        <translation>netipărit</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="48"/>
+        <source>Operation</source>
+        <translation>Operația</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="66"/>
+        <source>Fiscal receipt %1 printed again.</source>
+        <translation>Bonul fiscal %1 a fost retipărit.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="67"/>
+        <source>The fiscal receipt did not print: %1</source>
+        <translation>Bonul fiscal nu s-a tipărit: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="83"/>
+        <source>Sale at %1</source>
+        <translation>Vânzarea de la %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="83"/>
+        <source>Sale</source>
+        <translation>Vânzare</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="176"/>
+        <source>Print the fiscal receipt</source>
+        <translation>Tipărește bonul fiscal</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="187"/>
+        <source>Printing…</source>
+        <translation>Se tipărește…</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="187"/>
+        <source>Reprint the fiscal receipt</source>
+        <translation>Retipărește bonul fiscal</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="223"/>
+        <source>Tickets</source>
+        <translation>Bilete</translation>
+    </message>
+</context>
+<context>
     <name>SaleOrder</name>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="95"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="98"/>
         <source>This payment method is not available yet.</source>
         <translation>Această metodă de plată nu este încă disponibilă.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="99"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="102"/>
         <source>The amount received is less than the amount to pay.</source>
         <translation>Suma primită e mai mică decât suma de plată.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="169"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="179"/>
         <source>The card payment did not start: %1</source>
         <translation>Plata cu cardul nu a pornit: %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="233"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="245"/>
         <source>The server is still processing the sale. Check again in a few seconds.</source>
         <translation>Serverul încă procesează vânzarea. Verificați din nou peste câteva secunde.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/SaleOrder.qml" line="238"/>
+        <location filename="../qml/sale/SaleOrder.qml" line="251"/>
         <source>The sale was not recorded. You can try again.</source>
         <translation>Vânzarea nu s-a înregistrat. Puteți încerca din nou.</translation>
     </message>
@@ -990,22 +1284,22 @@
 <context>
     <name>SalePage</name>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="223"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="226"/>
         <source>It is not known whether the sale was recorded. Do not sell again: check it first.</source>
         <translation>Nu se știe dacă vânzarea s-a înregistrat. Nu vindeți din nou: verificați întâi.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="242"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="245"/>
         <source>Card</source>
         <translation>Card</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="255"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="258"/>
         <source>Cash</source>
         <translation>Numerar</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SalePage.qml" line="269"/>
+        <location filename="../qml/sale/pages/SalePage.qml" line="272"/>
         <source>Check the sale</source>
         <translation>Verifică vânzarea</translation>
     </message>
@@ -1141,50 +1435,7 @@
     </message>
 </context>
 <context>
-    <name>SmartOneClient</name>
-    <message>
-        <source>The fiscal service is not available on this terminal. The receipt can only be issued on a SmartOne terminal with fiscal memory.</source>
-        <translation type="vanished">Serviciul fiscal nu este disponibil pe acest terminal. Bonul poate fi emis doar pe un terminal SmartOne cu memorie fiscala.</translation>
-    </message>
-    <message>
-        <source>The payment was confirmed, but the fiscal service did not respond when issuing the receipt. Do NOT repeat the payment - the receipt must be reissued.</source>
-        <translation type="vanished">Plata a fost confirmată, dar serviciul fiscal nu a răspuns la emiterea bonului. NU repetați plata - bonul trebuie reemis.</translation>
-    </message>
-    <message>
-        <source>The fiscal service did not respond while issuing the receipt. Do NOT sell again - issue this receipt again.</source>
-        <translation type="vanished">Serviciul fiscal nu a răspuns la emiterea bonului. NU vindeți din nou: emiteți din nou acest bon.</translation>
-    </message>
-    <message>
-        <source>Invalid response from the fiscal service.</source>
-        <translation type="vanished">Răspuns invalid de la serviciul fiscal.</translation>
-    </message>
-    <message>
-        <source>The fiscal service did not return a document number.</source>
-        <translation type="vanished">Serviciul fiscal nu a întors numărul documentului.</translation>
-    </message>
-    <message>
-        <source>There is no document to reprint.</source>
-        <translation type="vanished">Nu există document de retipărit.</translation>
-    </message>
-    <message>
-        <source>Network error while printing the receipt.</source>
-        <translation type="vanished">Eroare de rețea la tipărirea bonului.</translation>
-    </message>
-    <message>
-        <source>Invalid response while printing the receipt.</source>
-        <translation type="vanished">Răspuns invalid la tipărirea bonului.</translation>
-    </message>
-    <message>
-        <source>Printing the receipt failed - check the paper roll.</source>
-        <translation type="vanished">Tipărirea bonului a eșuat - verificați rola de hârtie.</translation>
-    </message>
-</context>
-<context>
     <name>SmartOneFiscal</name>
-    <message>
-        <source>The fiscal service is not available on this terminal. The receipt can only be issued on a SmartOne terminal with fiscal memory.</source>
-        <translation type="vanished">Serviciul fiscal nu este disponibil pe acest terminal. Bonul poate fi emis doar pe un terminal SmartOne cu memorie fiscala.</translation>
-    </message>
     <message>
         <location filename="../src/payment/smartone/smartonefiscal.cpp" line="85"/>
         <source>The fiscal service is not responding. Wait a minute, then issue the receipt again.</source>
@@ -1390,6 +1641,82 @@
         <location filename="../qml/sale/components/tickets/TicketList.qml" line="48"/>
         <source>%1 · no discount</source>
         <translation>%1 · fără reducere</translation>
+    </message>
+</context>
+<context>
+    <name>TicketPrintRow</name>
+    <message>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="40"/>
+        <source>Seat %1</source>
+        <translation>Locul %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="47"/>
+        <source>returned or cancelled</source>
+        <translation>returnat sau anulat</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="48"/>
+        <source>not printed</source>
+        <translation>netipărit</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="49"/>
+        <source>printed</source>
+        <translation>tipărit</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="50"/>
+        <source>printed %1 times</source>
+        <translation>tipărit de %1 ori</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="64"/>
+        <source>Printing…</source>
+        <translation>Se tipărește…</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="64"/>
+        <source>Print</source>
+        <translation>Tipărește</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="64"/>
+        <source>Reprint</source>
+        <translation>Retipărește</translation>
+    </message>
+</context>
+<context>
+    <name>TicketReprint</name>
+    <message>
+        <location filename="../qml/history/TicketReprint.qml" line="25"/>
+        <source>This device has no printer.</source>
+        <translation>Acest aparat n-are imprimantă.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/TicketReprint.qml" line="29"/>
+        <source>There is no paper in the printer.</source>
+        <translation>Nu e hârtie în imprimantă.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/TicketReprint.qml" line="42"/>
+        <source>The ticket has no text to print.</source>
+        <translation>Biletul n-are text de tipărit.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/TicketReprint.qml" line="52"/>
+        <source>The ticket printed, but the server was not told: %1</source>
+        <translation>Biletul s-a tipărit, dar serverul n-a aflat: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/TicketReprint.qml" line="66"/>
+        <source>The paper ran out. Put in paper and print again.</source>
+        <translation>S-a terminat hârtia. Puneți hârtie și tipăriți din nou.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/TicketReprint.qml" line="67"/>
+        <source>The ticket did not print: %1</source>
+        <translation>Biletul nu s-a tipărit: %1</translation>
     </message>
 </context>
 <context>

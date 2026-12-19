@@ -25,6 +25,9 @@ QtObject {
     property string saleError: ""
     property string opId: ""
     property string unprintedCode: ""
+    // pentru jurnalul local (saleLog): unde merge și ora cursei
+    property string destName: ""
+    property string tripTime: ""
 
     property int discountsReq: 0
     property int calcReq: 0
@@ -106,6 +109,11 @@ QtObject {
         body.pay_type = payType
         body.suma = root.total.toFixed(1)
         body.primit = payment.received.toFixed(1)
+        saleLog.note(root.opId, {
+            stare: "pregatit", pay_type: payType, suma: root.total, dest: root.destName,
+            ora_cursa: root.tripTime, zi_cursa: params.zi || "",
+            locuri: String(params.locuri || "").split(",").filter(function (l) { return l !== "" })
+        })
         return body
     }
 
@@ -121,6 +129,7 @@ QtObject {
         root.opId = body.op_id
         root.saleError = ""
         root.phase = "selling"
+        saleLog.note(root.opId, { stare: "trimis" })
         root.saleReq = gara.post("vanzare", body)
     }
 
@@ -144,6 +153,7 @@ QtObject {
 
     // Vânzarea există în bază. La card, plata de pe terminal e acum legată de ea.
     function done(data) {
+        saleLog.note(root.opId, { stare: "gata", id: Number(data.id) || 0, mesaj: "" })
         root.phase = "edit"
         if (card.state === "approved" && card.payId === root.opId) {
             data.label = card.label
@@ -209,7 +219,9 @@ QtObject {
             // fără răspuns, sau aceeași vânzare e încă în lucru pe server: nu e un refuz
             root.phase = "unknown"
             root.saleError = message
+            saleLog.note(root.opId, { stare: "necunoscut", mesaj: message })
         } else {
+            saleLog.note(root.opId, { stare: "esuat", mesaj: message })
             root.phase = "edit"
             root.saleError = message
             root.saleRefused(message)
@@ -233,6 +245,7 @@ QtObject {
             root.saleError = qsTr("The server is still processing the sale. Check again in a few seconds.")
         } else {
             // nu a ajuns în bază: se poate încerca din nou, cu alt id
+            saleLog.note(root.opId, { stare: "esuat", mesaj: data.mesaj || "" })
             root.opId = ""
             root.phase = "edit"
             root.saleError = data.mesaj ? data.mesaj : qsTr("The sale was not recorded. You can try again.")

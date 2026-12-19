@@ -7,6 +7,7 @@ import "start" as Start
 import "settings" as AppSettings
 import "settings/pages" as SettingsPages
 import "sale/pages" as Sale
+import "history/pages" as History
 
 ApplicationWindow {
     id: appWindow
@@ -89,6 +90,25 @@ ApplicationWindow {
                 stack.pop(null)
             }
             onDestinationChosen: stack.push(tripsPage, { day: day, destId: destId, destName: destName })
+            onHistoryRequested: stack.push(historyPage)
+            onSettingsRequested: stack.push(settingsPage)
+        }
+    }
+
+    Component {
+        id: historyPage
+
+        History.HistoryPage {
+            onBackRequested: stack.pop()
+            onSaleOpened: stack.push(saleDetailPage, { history: history, opId: opId })
+        }
+    }
+
+    Component {
+        id: saleDetailPage
+
+        History.SaleDetailPage {
+            onBackRequested: stack.pop()
         }
     }
 

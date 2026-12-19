@@ -14,10 +14,10 @@ SmartOne de aici e luat din UnaWaiter.
 | folder | ce |
 |---|---|
 | `src/payment/card/` | plata cu cardul: `CardPayment` (în QML `card`), `PendingCardStore` (plata nelămurită, pe disc) |
-| `src/payment/fiscal/` | bonul fiscal: `FiscalController` (în QML `fiscal`), `PendingFiscalStore` (bonul neterminat, pe disc), `FiscalSettings` (litera TVA, departamentul, contorul), `FiscalPayload` (rândurile și corpul bonului), `FiscalText` (textul în ASCII) |
+| `src/payment/fiscal/` | bonul fiscal: `FiscalController` (în QML `fiscal`), `FiscalReprint` (în QML `fiscalReprint`, retipărirea unui bon deja ieșit), `PendingFiscalStore` (bonul neterminat, pe disc), `FiscalSettings` (litera TVA, departamentul, contorul), `FiscalPayload` (rândurile și corpul bonului), `FiscalText` (textul în ASCII) |
 | `src/payment/smartone/` | bridge-urile de pe terminal, din UnaWaiter: `SmartOneFiscal` (8080), `SmartOnePos` (8888, Payment Core: plata, verificarea, anularea cu cardul), `SmartOneResponse` (citirea răspunsurilor) |
 | `src/printing/` | `SmartOnePrinter`: imprimanta nefiscală prin SDK-ul `PosSdkXzy` (JNI → `PrintHelper.java`) |
-| `src/core/` | `AppLog` (jurnal pe disc), `TranslationManager`, `appversion.h` (versiunea, o singură linie) |
+| `src/core/` | `AppLog` (jurnal pe disc), `SaleHistory` (jurnalul local al vânzărilor, `saleLog` în QML), `TranslationManager`, `appversion.h` (versiunea, o singură linie) |
 | `src/platform/` | `SafeArea`, `SystemTheme`, `Haptics`, `NetworkWatch` (rețeaua aparatului, `network` în QML) |
 | `qml/start/WelcomePage.qml` | ecranul de start (tiparul UnaWaiter): logo, roata dințată → setările serverului, „Autentificare” |
 | `qml/start/LoginPage.qml` | logarea casierului: utilizator și parolă, cu ochiul care arată parola |
@@ -31,7 +31,8 @@ SmartOne de aici e luat din UnaWaiter.
 | `qml/sale/pages/CashPage.qml` | încasarea în numerar: suma primită (calculator, bancnote rapide), restul, „Plată exactă” și „Confirmă” |
 | `qml/sale/pages/CardPage.qml` | plata cu cardul: pașii (terminal, server, bon), anularea pe terminal când serverul refuză vânzarea |
 | `qml/sale/pages/ResultPage.qml`, `qml/sale/SalePrinting.qml` | rezultatul vânzării: restul sau plata cu cardul, apoi tipărirea (în `SalePrinting`): bonul fiscal, apoi biletele pe imprimanta nefiscală. La primul bilet care nu iese se oprește; un singur panou (`notices/PrintTroublePanel.qml`) spune ce a rămas („S-a terminat hârtia” când imprimanta n-are hârtie) și reia în ordine: bonul (retipărit dacă e deja emis), apoi biletele rămase |
-| `qml/sale/components/` | piesele paginilor de vânzare, pe subfoldere după fel: `card/` (pașii, mesajul, butoanele și plata rămasă), `cash/` (calculatorul de numerar), `buttons/` (plata, locul), `sheets/` (calendarul, pasagerul), `headers/` (casierul, cursa), `notices/` (bonul fiscal, biletul netipărit, hârtia), `tickets/` (lista, rândul, biletul tipărit, suma), `trips/` (destinațiile, cursele, schema locurilor). Paginile le importă pe toate cu același prefix, `SaleUi` |
+| `qml/sale/components/` | piesele paginilor de vânzare, pe subfoldere după fel: `card/` (pașii, mesajul, butoanele și plata rămasă), `cash/` (calculatorul de numerar), `buttons/` (plata, locul), `sheets/` (calendarul, pasagerul, meniul casierului `ProfileSheet`), `headers/` (casierul, cursa), `notices/` (bonul fiscal, biletul netipărit, hârtia), `tickets/` (lista, rândul, biletul tipărit, suma), `trips/` (destinațiile, cursele, schema locurilor). Paginile le importă pe toate cu același prefix, `SaleUi` |
+| `qml/history/` | „Vânzările mele” (atingerea casierului din capul paginii → meniul `ProfileSheet` → Vânzările mele): `pages/HistoryPage` (căutare în zi după destinație, cod de bilet, bon fiscal, loc sau sumă; ziua: azi, ieri sau din calendar, până la 30 de zile; filtrul după stare, `components/KindTabs`; încasat), `pages/SaleDetailPage` (cursa, plata, bonul fiscal, biletele cu câte un buton „Tipărește”/„Retipărește”), `HistoryData` (lista serverului + jurnalul local), `History.js` (unirea după `op_id` și starea fiecăreia), `HistoryText.js` (textele), `TicketReprint` (un bilet: `bilet` → imprimantă → `vanzare_tiparit`) |
 | `qml/sale/Gara.js`, `FrequentDestinations.qml` | ajutoare comune ale vânzării (zile, nume, bani) și memoria destinațiilor frecvente pe aparat |
 | `qml/sale/SaleOrder.qml`, `Passengers.js` | vânzarea față de server (reduceri, calcul, încasare, verificare, bilet netipărit); regulile locurilor (date lipsă, rânduri, sume) |
 | `resources/icons/` | logo-ul și roata din UnaWaiter; PNG-urile proprii (autobuz, utilizator, lacăt, ochi) sunt randate din `src/*.svg` |
@@ -69,6 +70,28 @@ cardul are nevoie de bancă. Terminalul de test are doar Wi-Fi (fără SIM).
   vânzarea n-ar avea cum să ajungă în bază.
 - Dacă legătura cade după ce s-a trimis vânzarea, aplicația nu presupune nimic: „Verifică
   vânzarea” după `op_id`; plata cu cardul rămâne salvată și nu se anulează fără răspunsul serverului.
+
+## Istoricul vânzărilor
+
+Lista unește două surse, după `op_id`:
+
+- **Serverul** (`istoric?zi=`): jurnalul `op` al vânzărilor casierului pe **acest aparat** (și cele
+  refuzate), cu biletele din `V0_BILETS` (de câte ori s-a tipărit fiecare, `PRINTS`, și dacă mai
+  e valabil). Jurnalul de pe server nu se șterge, deci orice zi de când există aplicația.
+- **Aparatul** (`SaleHistory`, `sale_history.json`, 30 de zile): ce serverul n-are cum să știe —
+  plata cu cardul refuzată, anulată sau debitată fără vânzare, vânzarea trimisă fără legătură și
+  **numărul bonului fiscal** (memoria fiscală a acestui aparat; baza gării n-are coloană pentru el).
+
+Fără server se văd doar cele de pe aparat. Biletele se retipăresc câte unul (`bilet?cod=` → textul,
+doar al casei acestui aparat); `PRINTS` crește la fiecare. Un bilet care nu iese la retipărire nu e
+raportat ca eroare (un bilet deja tipărit nu devine „netipărit”).
+
+**Bonul fiscal nu se retipărește din istoric pe alt aparat**: acolo ar ieși un bon nou, adică
+vânzarea declarată de două ori. Pe aparatul care l-a emis se poate tipări doar un bon care n-a ieșit
+(FiscalController îl mai ține, același număr). Un bon deja ieșit se **retipărește** din detaliu („Retipărește bonul fiscal”, `FiscalReprint`, `fiscalReprint` în
+QML): `/print_check` cu numărul lui, ca la UNARetail, tot doar pe aparatul care l-a emis. Nu face document nou
+(raportul Z nu se schimbă), dar iese identic, fără „COPIE”: Fiscal Core 1.4.6-md n-are `/check_copy` (404,
+verificat pe terminal la 19.12.2026). Copia marcată: de întrebat SmartOne/Gheorghe.
 
 ## Plata cu cardul
 

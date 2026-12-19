@@ -5,12 +5,17 @@ import "../../../theme"
 import "../../../components/controls" as Components
 import "../../Gara.js" as Gara
 
-// Ziua plecării: un calendar care urcă de jos, de azi până la Gara.maxDaysAhead.
-// Zilele trecute nu apar; atingerea unei zile o trimite prin chosen() și închide calendarul.
+// Un calendar care urcă de jos. Implicit ziua plecării: de azi până la Gara.maxDaysAhead, fără
+// zilele trecute. Istoricul îl folosește înapoi (firstDay negativ, lastDay 0). Atingerea unei zile
+// o trimite prin chosen() și închide calendarul.
 Drawer {
     id: root
 
     property var selected: Gara.today()
+    // zilele arătate, față de azi
+    property int firstDay: 0
+    property int lastDay: Gara.maxDaysAhead
+    property string title: qsTr("Departure day")
 
     signal chosen(var day)
 
@@ -19,12 +24,12 @@ Drawer {
 
     // celule: întâi golurile până la ziua săptămânii de azi (luni = 0), apoi zilele
     function cells() {
-        var first = Gara.today()
+        var first = Gara.addDays(Gara.today(), root.firstDay)
         var out = []
         var offset = (first.getDay() + 6) % 7
         for (var i = 0; i < offset; ++i)
             out.push(null)
-        for (var n = 0; n <= Gara.maxDaysAhead; ++n)
+        for (var n = 0; n <= root.lastDay - root.firstDay; ++n)
             out.push(Gara.addDays(first, n))
         return out
     }
@@ -67,7 +72,7 @@ Drawer {
         }
 
         Label {
-            text: qsTr("Departure day")
+            text: root.title
             font.pixelSize: 17 * Theme.fontScale
             font.bold: true
             color: Theme.textPrimary
@@ -108,8 +113,9 @@ Drawer {
                     readonly property bool isSelected: day !== null
                                                        && Gara.daysFromToday(day) === Gara.daysFromToday(root.selected)
                     readonly property bool isToday: day !== null && Gara.daysFromToday(day) === 0
-                    // luna se scrie sub prima zi și sub fiecare 1 al lunii
-                    readonly property bool showMonth: day !== null && (isToday || day.getDate() === 1)
+                    // luna se scrie sub azi, sub prima zi arătată și sub fiecare 1 al lunii
+                    readonly property bool showMonth: day !== null && (isToday || day.getDate() === 1
+                                                                       || Gara.daysFromToday(day) === root.firstDay)
 
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
