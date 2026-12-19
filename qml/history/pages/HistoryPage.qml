@@ -165,6 +165,14 @@ Page {
                          : qsTr("No sales with this status.")
                 onRetry: history.load()
             }
+
+            // tras în jos: lista rămâne; dacă serverul nu răspunde, banda de sus spune de ce
+            Components.PullRefresh {
+                anchors.fill: parent
+                target: list
+                busy: history.busy && history.items.length > 0
+                onRefresh: history.load()
+            }
         }
 
         RowLayout {

@@ -20,6 +20,8 @@ Page {
     property var destinations: []
     property int requestId: 0
     property bool busy: false
+    // tras în jos: lista rămâne pe ecran până vine răspunsul („următoarea” se învechește)
+    property bool refreshing: false
     property string errorText: ""
 
     signal destinationChosen(var day, int destId, string destName)
@@ -56,6 +58,11 @@ Page {
         root.requestId = gara.get("destinatii", { zi: Gara.dayParam(root.day) })
     }
 
+    function refresh() {
+        root.refreshing = true
+        root.requestId = gara.get("destinatii", { zi: Gara.dayParam(root.day) })
+    }
+
     function choose(d) {
         frequent.record(d.id)
         root.destinationChosen(root.day, d.id, Gara.placeName(d.denumire))
@@ -69,11 +76,17 @@ Page {
         function onReplied(requestId, ok, data, message) {
             if (requestId !== root.requestId)
                 return
+            var quiet = root.refreshing && root.destinations.length > 0
             root.busy = false
-            if (ok)
+            root.refreshing = false
+            if (ok) {
                 root.destinations = data.destinatii
-            else
+                root.errorText = ""
+            } else if (quiet) {
+                pull.say(qsTr("Not updated: %1").arg(message), true)
+            } else {
                 root.errorText = message
+            }
         }
     }
 
@@ -158,6 +171,15 @@ Page {
                            ? qsTr("No trips for sale on this day.")
                            : qsTr("Nothing found.")
                 onRetry: root.load()
+            }
+
+            Components.PullRefresh {
+                id: pull
+
+                anchors.fill: parent
+                target: list
+                busy: root.refreshing
+                onRefresh: root.refresh()
             }
         }
     }

@@ -1,5 +1,6 @@
 #include "fiscalsettings.h"
 
+#include <QDateTime>
 #include <QSettings>
 #include <QStringList>
 
@@ -8,6 +9,7 @@ namespace {
 const char *kTaxLetterKey = "fiscal/taxLetter";
 const char *kDepartmentKey = "fiscal/department";
 const char *kNextDocKey = "fiscal/nextDocNumber";
+const char *kTrackedSinceKey = "fiscal/trackedSince";
 
 } // namespace
 
@@ -44,6 +46,17 @@ bool FiscalSettings::setDepartment(const QString &name)
 int FiscalSettings::nextDocNumber()
 {
     return qMax(1, QSettings().value(QLatin1String(kNextDocKey), 1).toInt());
+}
+
+qint64 FiscalSettings::trackedSince()
+{
+    QSettings s;
+    qint64 since = s.value(QLatin1String(kTrackedSinceKey), 0).toLongLong();
+    if (since <= 0) {
+        since = QDateTime::currentSecsSinceEpoch();
+        s.setValue(QLatin1String(kTrackedSinceKey), since);
+    }
+    return since;
 }
 
 bool FiscalSettings::setNextDocNumber(int value)

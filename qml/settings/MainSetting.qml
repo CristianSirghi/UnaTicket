@@ -115,6 +115,19 @@ Page {
                     showChevron: false
                     onClicked: testTicket.printTicket()
                 }
+
+                SettingsUi.SettingsDivider {}
+
+                // jurnalul aplicației pe server, ca să se citească fără cablu
+                SettingsUi.SettingsRow {
+                    enabled: !logUpload.busy && gara.loggedIn
+                    icon: "qrc:/icons/set_log.png"
+                    text: qsTr("Send the log")
+                    value: logUpload.stateText
+                    valueColor: logUpload.stateColor
+                    showChevron: false
+                    onClicked: logUpload.send()
+                }
             }
 
             Label {
@@ -144,5 +157,9 @@ Page {
 
     SettingsPages.TestTicket {
         id: testTicket
+    }
+
+    SettingsPages.LogUpload {
+        id: logUpload
     }
 }

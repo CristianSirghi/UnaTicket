@@ -27,6 +27,7 @@ function summary(item) {
     case "returned": what = qsTr("tickets returned"); break
     case "unprinted": what = qsTr("%n ticket(s) not printed", "", History.unprintedTickets(item).length); break
     case "fiscal": what = qsTr("receipt not printed"); break
+    case "no_receipt": what = qsTr("no fiscal receipt"); break
     case "pending": what = qsTr("still being processed"); break
     case "card_charged": what = qsTr("card charged, sale not recorded"); break
     case "unknown": what = qsTr("not known if it reached the server"); break
@@ -49,6 +50,8 @@ function explain(item) {
         return item.fiscal && item.fiscal.mesaj
             ? qsTr("The fiscal receipt did not print: %1").arg(item.fiscal.mesaj)
             : qsTr("The fiscal receipt did not print.")
+    case "no_receipt":
+        return qsTr("The sale is recorded, but no fiscal receipt was issued for it (the connection or the app stopped right after the sale). Issue it below.")
     case "pending":
         return qsTr("The server has not finished this sale yet. Refresh the list in a minute.")
     case "card_charged":

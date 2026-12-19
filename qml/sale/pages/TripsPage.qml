@@ -21,6 +21,8 @@ Page {
     property var trips: []
     property int requestId: 0
     property bool busy: false
+    // tras în jos: cursele rămân pe ecran până vine răspunsul
+    property bool refreshing: false
     property string errorText: ""
     property bool showDeparted: false
     // ora curentă, reîmprospătată la 30 s, ca o cursă să treacă singură la „plecate”
@@ -55,6 +57,11 @@ Page {
         root.requestId = gara.get("curse", { zi: Gara.dayParam(root.day), dest: root.destId })
     }
 
+    function refresh() {
+        root.refreshing = true
+        root.requestId = gara.get("curse", { zi: Gara.dayParam(root.day), dest: root.destId })
+    }
+
     background: Rectangle { color: Theme.background }
 
     Connections {
@@ -63,12 +70,18 @@ Page {
         function onReplied(requestId, ok, data, message) {
             if (requestId !== root.requestId)
                 return
+            var quiet = root.refreshing && root.trips.length > 0
             root.busy = false
+            root.refreshing = false
             root.now = new Date()
-            if (ok)
+            if (ok) {
                 root.trips = data.curse
-            else
+                root.errorText = ""
+            } else if (quiet) {
+                pull.say(qsTr("Not updated: %1").arg(message), true)
+            } else {
                 root.errorText = message
+            }
         }
     }
 
@@ -212,6 +225,15 @@ Page {
                 empty: root.trips.length === 0
                 emptyText: qsTr("No trips to this destination on this day.")
                 onRetry: root.load()
+            }
+
+            Components.PullRefresh {
+                id: pull
+
+                anchors.fill: parent
+                target: grid
+                busy: root.refreshing
+                onRefresh: root.refresh()
             }
 
             Label {

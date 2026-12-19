@@ -44,6 +44,8 @@ class FiscalController : public QObject
     Q_PROPERTY(QString taxLetter READ taxLetter WRITE setTaxLetter NOTIFY settingsChanged)
     Q_PROPERTY(QString department READ department WRITE setDepartment NOTIFY settingsChanged)
     Q_PROPERTY(int nextDocNumber READ nextDocNumber WRITE setNextDocNumber NOTIFY settingsChanged)
+    // De când se știe sigur dacă o vânzare are bon (istoricul arată „fără bon” doar de atunci).
+    Q_PROPERTY(double trackedSince READ trackedSince CONSTANT)
 
 public:
     FiscalController(SmartOneFiscal *client, SmartOnePrinter *printer, QObject *parent = nullptr);
@@ -65,6 +67,7 @@ public:
     QString department() const;
     void setDepartment(const QString &name);
     int nextDocNumber() const;
+    double trackedSince() const;
     void setNextDocNumber(int value);
 
     // Bonul vânzării abia comise. sale = răspunsul serverului la „vanzare”
@@ -84,6 +87,9 @@ signals:
     void settingsChanged();
     // Doar pentru bonul cerut de pagină (issue/retry), nu pentru recuperarea tăcută.
     void finished(int saleId, bool ok, const QString &message);
+    // Orice bon care s-a terminat, cerut sau reluat singur la pornire: tipărit sau rămas
+    // neterminat. Pentru jurnalul de pe aparat (istoricul).
+    void settled(int saleId, const QString &document, bool printed, const QString &message);
 
 private:
     enum Service { Unknown, Available, Unavailable };

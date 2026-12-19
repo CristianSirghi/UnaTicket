@@ -9,8 +9,7 @@ import "../HistoryText.js" as HT
 import ".." as HistoryData
 
 // O vânzare din istoric: ce s-a întâmplat, cursa, plata, bonul fiscal și biletele, fiecare cu
-// butonul lui de tipărire. Bonul fiscal se poate tipări doar aici, pe aparatul care l-a emis, și
-// doar cât n-a ieșit (FiscalController îl mai ține); o copie a unui bon tipărit nu se face.
+// butonul lui de tipărire. Butoanele bonului fiscal sunt în components/FiscalActions.
 Page {
     id: root
 
@@ -19,8 +18,6 @@ Page {
     property string opId: ""
 
     readonly property var item: root.history ? root.history.find(root.opId) : null
-    readonly property bool fiscalLeft: root.item !== null && root.item.id > 0 && fiscal.hasPending
-                                       && fiscal.pendingSaleId === root.item.id
 
     signal backRequested()
 
@@ -50,23 +47,6 @@ Page {
     }
 
     background: Rectangle { color: Theme.background }
-
-    // bonul deja ieșit, tipărit din nou (/print_check, același număr): doar pe aparatul care l-a
-    // emis, singurul care îi știe numărul. Iese identic, fără „COPIE” (vezi FiscalReprint).
-    readonly property bool canReprintFiscal: root.item !== null && !root.fiscalLeft && !!root.item.fiscal
-                                             && !!root.item.fiscal.document && root.item.fiscal.tiparit === true
-    property string fiscalMessage: ""
-    property bool fiscalFailed: false
-
-    Connections {
-        target: fiscalReprint
-
-        function onFinished(documentNumber, ok, message) {
-            root.fiscalFailed = !ok
-            root.fiscalMessage = ok ? qsTr("Fiscal receipt %1 printed again.").arg(documentNumber)
-                                    : qsTr("The fiscal receipt did not print: %1").arg(message)
-        }
-    }
 
     HistoryData.TicketReprint {
         id: reprint
@@ -170,51 +150,10 @@ Page {
                     }
                 }
 
-                // bonul fiscal rămas netipărit: doar pe acest aparat, cât FiscalController îl ține
-                Components.PrimaryButton {
-                    visible: root.fiscalLeft
-                    text: qsTr("Print the fiscal receipt")
-                    busy: fiscal.busy
-                    Layout.fillWidth: true
-                    onClicked: fiscal.retry()
-                }
-
-                Button {
-                    id: copyButton
-
-                    visible: root.canReprintFiscal
-                    enabled: !fiscalReprint.busy && !fiscal.busy && !reprint.busy
-                    text: fiscalReprint.busy ? qsTr("Printing…") : qsTr("Reprint the fiscal receipt")
-                    font.pixelSize: 14 * Theme.fontScale
-                    Layout.fillWidth: true
-                    onClicked: {
-                        root.fiscalMessage = ""
-                        fiscalReprint.reprint(root.item.fiscal.document)
-                    }
-
-                    background: Rectangle {
-                        implicitHeight: 44
-                        radius: 12
-                        color: "transparent"
-                        border.color: Theme.border
-                        opacity: copyButton.enabled ? (copyButton.pressed ? 0.7 : 1) : 0.45
-                    }
-
-                    contentItem: Label {
-                        text: copyButton.text
-                        font: copyButton.font
-                        color: Theme.primary
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                }
-
-                Label {
-                    visible: root.canReprintFiscal && root.fiscalMessage !== ""
-                    text: root.fiscalMessage
-                    color: root.fiscalFailed ? Theme.danger : Theme.textSecondary
-                    font.pixelSize: 13 * Theme.fontScale
-                    wrapMode: Text.WordWrap
+                // bonul fiscal: de tipărit, de emis sau de retipărit (doar pe acest aparat)
+                HistoryUi.FiscalActions {
+                    item: root.item
+                    ticketBusy: reprint.busy
                     Layout.fillWidth: true
                 }
 

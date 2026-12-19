@@ -24,6 +24,8 @@ Page {
     property var selected: []
     property int requestId: 0
     property bool busy: false
+    // tras în jos: schema rămâne pe ecran până vine răspunsul
+    property bool refreshing: false
     property string errorText: ""
 
     signal backRequested()
@@ -44,6 +46,24 @@ Page {
         root.requestId = gara.get("locuri", {
             zi: Gara.dayParam(root.day), codu: root.trip.codu, dest: root.destId
         })
+    }
+
+    // tras în jos: casa de la birou vinde în paralel, deci locurile se pot schimba între timp
+    function refresh() {
+        root.refreshing = true
+        root.requestId = gara.get("locuri", {
+            zi: Gara.dayParam(root.day), codu: root.trip.codu, dest: root.destId
+        })
+    }
+
+    // după actualizare rămân alese doar locurile încă libere; cele vândute între timp se spun
+    function keepFreeSelected() {
+        var free = root.freeSeats.map(function (s) { return s.loc })
+        var lost = root.selected.filter(function (l) { return free.indexOf(l) < 0 })
+        if (lost.length === 0)
+            return
+        root.selected = root.selected.filter(function (l) { return free.indexOf(l) >= 0 })
+        pull.say(qsTr("Seat(s) %1 no longer free.", "", lost.length).arg(lost.join(", ")), true)
     }
 
     // PHP-ul vechi trimite doar „locuri” (cele libere); cel nou și „toate”.
@@ -88,11 +108,18 @@ Page {
         function onReplied(requestId, ok, data, message) {
             if (requestId !== root.requestId)
                 return
+            var quiet = root.refreshing && root.seats.length > 0
             root.busy = false
-            if (ok)
+            root.refreshing = false
+            if (ok) {
+                root.errorText = ""
                 root.seats = root.fromReply(data)
-            else
+                root.keepFreeSelected()
+            } else if (quiet) {
+                pull.say(qsTr("Not updated: %1").arg(message), true)
+            } else {
                 root.errorText = message
+            }
         }
     }
 
@@ -180,7 +207,6 @@ Page {
                 clip: true
                 contentWidth: width
                 contentHeight: mapColumn.height + 28
-                boundsBehavior: Flickable.StopAtBounds
 
                 Column {
                     id: mapColumn
@@ -234,41 +260,21 @@ Page {
                 emptyText: qsTr("No free seats on this part of the route.")
                 onRetry: root.load()
             }
+
+            Components.PullRefresh {
+                id: pull
+
+                anchors.fill: parent
+                target: flick
+                busy: root.refreshing
+                onRefresh: root.refresh()
+            }
         }
 
-        // legenda
-        RowLayout {
+        SaleUi.SeatLegend {
             visible: root.seats.length > 0
-            spacing: 16
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 10
-
-            Repeater {
-                model: [
-                    { text: qsTr("free"), fill: Theme.seatFree, line: Theme.seatFreeLine },
-                    { text: qsTr("selected"), fill: Theme.seatChosen, line: Theme.seatChosenLine },
-                    { text: qsTr("reserved"), fill: Theme.seatReserved, line: Theme.seatReservedLine },
-                    { text: qsTr("taken"), fill: Theme.seatTaken, line: Theme.seatTakenLine }
-                ]
-
-                RowLayout {
-                    spacing: 5
-
-                    Rectangle {
-                        Layout.preferredWidth: 14
-                        Layout.preferredHeight: 14
-                        radius: 4
-                        color: modelData.fill
-                        border.color: modelData.line
-                    }
-
-                    Label {
-                        text: modelData.text
-                        font.pixelSize: 12 * Theme.fontScale
-                        color: Theme.textSecondary
-                    }
-                }
-            }
         }
 
         Components.PrimaryButton {

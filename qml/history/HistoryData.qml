@@ -18,7 +18,9 @@ QtObject {
     readonly property var items: {
         var rev = saleLog.revision
         return History.merge(root.serverRows, saleLog.attempts(Gara.dayParam(root.day)),
-                             function (id) { return saleLog.fiscalFor(id) })
+                             function (id) { return saleLog.fiscalFor(id) },
+                             { fiscalRequired: fiscal.required, since: fiscal.trackedSince,
+                               pendingSaleId: fiscal.hasPending ? fiscal.pendingSaleId : 0 })
     }
 
     function load() {

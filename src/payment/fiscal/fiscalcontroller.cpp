@@ -27,6 +27,9 @@ FiscalController::FiscalController(SmartOneFiscal *client, SmartOnePrinter *prin
     connect(m_client, &SmartOneFiscal::fiscalServiceProbed, this, &FiscalController::onServiceProbed);
     connect(m_printer, &SmartOnePrinter::availableChanged, this, &FiscalController::availabilityChanged);
 
+    // Din prima pornire a acestei versiuni istoricul știe sigur ce vânzare n-are bon.
+    FiscalSettings::trackedSince();
+
     // Un bon rămas de la o pornire anterioară: vânzarea lui există deja în bază.
     PendingFiscal saved;
     if (PendingFiscalStore::exists() && PendingFiscalStore::load(saved)) {
@@ -88,6 +91,11 @@ void FiscalController::setDepartment(const QString &name)
 int FiscalController::nextDocNumber() const
 {
     return FiscalSettings::nextDocNumber();
+}
+
+double FiscalController::trackedSince() const
+{
+    return double(FiscalSettings::trackedSince());
 }
 
 void FiscalController::setNextDocNumber(int value)
@@ -225,8 +233,10 @@ void FiscalController::advanceDocNumber(int used)
     setNextDocNumber(qMax(nextDocNumber(), used + 1));
 }
 
+// Doar după un bon dus la capăt (tipărit sau găsit deja emis).
 void FiscalController::clearPending()
 {
+    emit settled(m_pending.saleId, m_lastDocument, true, QString());
     PendingFiscalStore::remove();
     m_pending = PendingFiscal();
     emit availabilityChanged();
@@ -245,6 +255,7 @@ void FiscalController::fail(const QString &reason)
 {
     // Bonul rămâne pe disc: vânzarea există, deci bonul se va emite la reluare.
     const int saleId = m_pending.saleId;
+    emit settled(saleId, m_pending.documentNumber, false, reason);
     setState(QStringLiteral("failed"), reason);
     emit availabilityChanged();
     if (m_reportResult) {

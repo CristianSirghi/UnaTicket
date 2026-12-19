@@ -61,6 +61,13 @@ int main(int argc, char *argv[])
                          if (fiscalController.required())
                              saleHistory.noteFiscal(saleId, fiscalController.documentNumber(), ok, message);
                      });
+    // Și bonurile reluate singure la pornire (fără `finished`): altfel istoricul nu află de ele.
+    QObject::connect(&fiscalController, &FiscalController::settled, &saleHistory,
+                     [&saleHistory, &fiscalController](int saleId, const QString &document,
+                                                       bool printed, const QString &message) {
+                         if (fiscalController.required())
+                             saleHistory.noteFiscal(saleId, document, printed, message);
+                     });
 
     QObject::connect(&smartOnePrinter, &SmartOnePrinter::printFinished, &appLog,
                      [&appLog](bool ok, const QString &reason, const QString &tag, const QString &) {

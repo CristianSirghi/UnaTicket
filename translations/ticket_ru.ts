@@ -328,34 +328,93 @@
 <context>
     <name>DestinationsPage</name>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="110"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="86"/>
+        <source>Not updated: %1</source>
+        <translation>Не обновлено: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="123"/>
         <source>Search destination</source>
         <translation>Поиск направления</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="158"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="171"/>
         <source>No trips for sale on this day.</source>
         <translation>В этот день нет рейсов в продаже.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="159"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="172"/>
         <source>Nothing found.</source>
         <translation>Ничего не найдено.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="168"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="190"/>
         <source>Log out?</source>
         <translation>Выйти из аккаунта?</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="169"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="191"/>
         <source>To sell again you will need to enter your password.</source>
         <translation>Чтобы снова продавать, нужно будет ввести пароль.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/DestinationsPage.qml" line="170"/>
+        <location filename="../qml/sale/pages/DestinationsPage.qml" line="192"/>
         <source>Log out</source>
         <translation>Выйти</translation>
+    </message>
+</context>
+<context>
+    <name>FiscalActions</name>
+    <message>
+        <location filename="../qml/history/components/FiscalActions.qml" line="45"/>
+        <source>Fiscal receipt %1 printed again.</source>
+        <translation>Фискальный чек %1 напечатан повторно.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/FiscalActions.qml" line="46"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="58"/>
+        <source>The fiscal receipt did not print: %1</source>
+        <translation>Фискальный чек не напечатался: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/FiscalActions.qml" line="57"/>
+        <source>Fiscal receipt issued.</source>
+        <translation>Фискальный чек выдан.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/FiscalActions.qml" line="64"/>
+        <source>Print the fiscal receipt</source>
+        <translation>Напечатать фискальный чек</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/FiscalActions.qml" line="73"/>
+        <source>Issue the fiscal receipt</source>
+        <translation>Выдать фискальный чек</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/FiscalActions.qml" line="84"/>
+        <source>Printing…</source>
+        <translation>Печать…</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/FiscalActions.qml" line="84"/>
+        <source>Reprint the fiscal receipt</source>
+        <translation>Перепечатать фискальный чек</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/FiscalActions.qml" line="121"/>
+        <source>Issue the fiscal receipt?</source>
+        <translation>Выдать фискальный чек?</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/FiscalActions.qml" line="122"/>
+        <source>Issue it only if the customer did not get a receipt for this sale. If unsure, check the document list in the SmartOne app first.</source>
+        <translation>Выдавайте его, только если клиент не получил чек за эту продажу. Если не уверены, сначала проверьте список документов в приложении SmartOne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/components/FiscalActions.qml" line="124"/>
+        <source>Issue</source>
+        <translation>Выдать</translation>
     </message>
 </context>
 <context>
@@ -389,17 +448,17 @@
         <translation>Фискальный сервис на этом терминале не отвечает. Без него чек выдать нельзя.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="121"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="126"/>
         <source>The receipt of an earlier sale is still pending. Issue it, then call the administrator about this sale.</source>
         <translation>Чек одной из прошлых продаж ещё не выдан. Выдайте его, затем сообщите администратору об этой продаже.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="141"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="146"/>
         <source>The sale has no tickets to put on the receipt.</source>
         <translation>В продаже нет билетов для чека.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="176"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="181"/>
         <source>No VAT rate is set. Choose it in Settings &gt; Fiscal terminal, then issue the receipt.</source>
         <translation>Ставка НДС не выбрана. Выберите её в Настройки &gt; Фискальный терминал, затем выдайте чек.</translation>
     </message>
@@ -594,12 +653,12 @@
         <translation>Нет продаж с этим статусом.</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/HistoryPage.qml" line="177"/>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="185"/>
         <source>Collected</source>
         <translation>Получено</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/HistoryPage.qml" line="195"/>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="203"/>
         <source>Sales day</source>
         <translation>День продаж</translation>
     </message>
@@ -660,106 +719,116 @@
     </message>
     <message>
         <location filename="../qml/history/HistoryText.js" line="30"/>
+        <source>no fiscal receipt</source>
+        <translation>без фискального чека</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="31"/>
         <source>still being processed</source>
         <translation>ещё обрабатывается</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="31"/>
+        <location filename="../qml/history/HistoryText.js" line="32"/>
         <source>card charged, sale not recorded</source>
         <translation>карта списана, продажа не записана</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="32"/>
+        <location filename="../qml/history/HistoryText.js" line="33"/>
         <source>not known if it reached the server</source>
         <translation>неизвестно, дошла ли до сервера</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="33"/>
+        <location filename="../qml/history/HistoryText.js" line="34"/>
         <source>not recorded</source>
         <translation>не записана</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="34"/>
+        <location filename="../qml/history/HistoryText.js" line="35"/>
         <source>payment failed, nothing charged</source>
         <translation>оплата не прошла, ничего не списано</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="35"/>
+        <location filename="../qml/history/HistoryText.js" line="36"/>
         <source>cancelled, money returned</source>
         <translation>отменена, деньги возвращены</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="36"/>
+        <location filename="../qml/history/HistoryText.js" line="37"/>
         <source>did not reach the server, nothing charged</source>
         <translation>не дошла до сервера, ничего не списано</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="38"/>
+        <location filename="../qml/history/HistoryText.js" line="39"/>
         <source>receipt %1</source>
         <translation>чек %1</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="47"/>
+        <location filename="../qml/history/HistoryText.js" line="48"/>
         <source>Some tickets did not print. Print them below.</source>
         <translation>Некоторые билеты не напечатались. Напечатайте их ниже.</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="50"/>
+        <location filename="../qml/history/HistoryText.js" line="51"/>
         <source>The fiscal receipt did not print: %1</source>
         <translation>Фискальный чек не напечатался: %1</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="51"/>
+        <location filename="../qml/history/HistoryText.js" line="52"/>
         <source>The fiscal receipt did not print.</source>
         <translation>Фискальный чек не напечатался.</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="53"/>
+        <location filename="../qml/history/HistoryText.js" line="54"/>
+        <source>The sale is recorded, but no fiscal receipt was issued for it (the connection or the app stopped right after the sale). Issue it below.</source>
+        <translation>Продажа записана, но фискальный чек не был выдан (связь или приложение остановились сразу после продажи). Выдайте его ниже.</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/HistoryText.js" line="56"/>
         <source>The server has not finished this sale yet. Refresh the list in a minute.</source>
         <translation>Сервер ещё не завершил эту продажу. Обновите список через минуту.</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="55"/>
+        <location filename="../qml/history/HistoryText.js" line="58"/>
         <source>The card was charged, but the sale is not on the server. Do not sell again; call the administrator.</source>
         <translation>С карты списано, но продажи нет на сервере. Не продавайте повторно; позвоните администратору.</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="57"/>
+        <location filename="../qml/history/HistoryText.js" line="60"/>
         <source>There was no connection. When it is back, refresh the list to see whether the sale was recorded.</source>
         <translation>Не было связи. Когда она вернётся, обновите список, чтобы увидеть, записана ли продажа.</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="59"/>
+        <location filename="../qml/history/HistoryText.js" line="62"/>
         <source>The server did not record the sale: %1</source>
         <translation>Сервер не записал продажу: %1</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="60"/>
+        <location filename="../qml/history/HistoryText.js" line="63"/>
         <source>The server did not record the sale.</source>
         <translation>Сервер не записал продажу.</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="62"/>
+        <location filename="../qml/history/HistoryText.js" line="65"/>
         <source>Nothing was charged.</source>
         <translation>Ничего не списано.</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="64"/>
+        <location filename="../qml/history/HistoryText.js" line="67"/>
         <source>The card payment was cancelled; the money returns to the customer&apos;s card.</source>
         <translation>Оплата картой отменена; деньги вернутся на карту клиента.</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="66"/>
+        <location filename="../qml/history/HistoryText.js" line="69"/>
         <source>The sale did not reach the server. Nothing was charged.</source>
         <translation>Продажа не дошла до сервера. Ничего не списано.</translation>
     </message>
     <message>
-        <location filename="../qml/history/HistoryText.js" line="68"/>
+        <location filename="../qml/history/HistoryText.js" line="71"/>
         <source>All tickets of this sale were returned or cancelled.</source>
         <translation>Все билеты этой продажи возвращены или отменены.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/history/HistoryText.js" line="75"/>
+        <location filename="../qml/history/HistoryText.js" line="78"/>
         <source>%n seat(s)</source>
         <translation>
             <numerusform>%n место</numerusform>
@@ -782,6 +851,29 @@
         <location filename="../qml/components/controls/LoadState.qml" line="43"/>
         <source>Try again</source>
         <translation>Повторить</translation>
+    </message>
+</context>
+<context>
+    <name>LogUpload</name>
+    <message>
+        <location filename="../qml/settings/pages/LogUpload.qml" line="18"/>
+        <source>Sending…</source>
+        <translation>Отправка…</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/LogUpload.qml" line="19"/>
+        <source>Sent</source>
+        <translation>Отправлено</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/LogUpload.qml" line="21"/>
+        <source>Log in first</source>
+        <translation>Сначала войдите</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/pages/LogUpload.qml" line="41"/>
+        <source>The log was not sent.</source>
+        <translation>Логи не отправлены.</translation>
     </message>
 </context>
 <context>
@@ -870,7 +962,12 @@
         <translation>Пробный билет</translation>
     </message>
     <message>
-        <location filename="../qml/settings/MainSetting.qml" line="121"/>
+        <location filename="../qml/settings/MainSetting.qml" line="125"/>
+        <source>Send the log</source>
+        <translation>Отправить логи</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="134"/>
         <source>Version %1</source>
         <translation>Версия %1</translation>
     </message>
@@ -1173,82 +1270,57 @@
 <context>
     <name>SaleDetailPage</name>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="34"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="31"/>
         <source>Trip</source>
         <translation>Рейс</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="36"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="33"/>
         <source>Seats</source>
         <translation>Места</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="39"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="36"/>
         <source>received %1, change %2</source>
         <translation>получено %1, сдача %2</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="42"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="39"/>
         <source>Payment</source>
         <translation>Оплата</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="44"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="41"/>
         <source>Fiscal receipt</source>
         <translation>Фискальный чек</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="45"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="42"/>
         <source>printed</source>
         <translation>напечатан</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="45"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="42"/>
         <source>not printed</source>
         <translation>не напечатан</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="48"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="45"/>
         <source>Operation</source>
         <translation>Операция</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="66"/>
-        <source>Fiscal receipt %1 printed again.</source>
-        <translation>Фискальный чек %1 напечатан повторно.</translation>
-    </message>
-    <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="67"/>
-        <source>The fiscal receipt did not print: %1</source>
-        <translation>Фискальный чек не напечатан: %1</translation>
-    </message>
-    <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="83"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="63"/>
         <source>Sale at %1</source>
         <translation>Продажа в %1</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="83"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="63"/>
         <source>Sale</source>
         <translation>Продажа</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="176"/>
-        <source>Print the fiscal receipt</source>
-        <translation>Напечатать фискальный чек</translation>
-    </message>
-    <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="187"/>
-        <source>Printing…</source>
-        <translation>Печать…</translation>
-    </message>
-    <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="187"/>
-        <source>Reprint the fiscal receipt</source>
-        <translation>Перепечатать фискальный чек</translation>
-    </message>
-    <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="223"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="162"/>
         <source>Tickets</source>
         <translation>Билеты</translation>
     </message>
@@ -1328,6 +1400,29 @@
     </message>
 </context>
 <context>
+    <name>SeatLegend</name>
+    <message>
+        <location filename="../qml/sale/components/trips/SeatLegend.qml" line="12"/>
+        <source>free</source>
+        <translation>свободно</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/trips/SeatLegend.qml" line="13"/>
+        <source>selected</source>
+        <translation>выбрано</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/trips/SeatLegend.qml" line="14"/>
+        <source>reserved</source>
+        <translation>забронировано</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/trips/SeatLegend.qml" line="15"/>
+        <source>taken</source>
+        <translation>занято</translation>
+    </message>
+</context>
+<context>
     <name>SeatMap</name>
     <message>
         <location filename="../qml/sale/components/trips/SeatMap.qml" line="90"/>
@@ -1337,53 +1432,47 @@
 </context>
 <context>
     <name>SeatsPage</name>
+    <message numerus="yes">
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="66"/>
+        <source>Seat(s) %1 no longer free.</source>
+        <translation>
+            <numerusform>Место %1 уже занято.</numerusform>
+            <numerusform>Места %1 уже заняты.</numerusform>
+            <numerusform>Места %1 уже заняты.</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="133"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="119"/>
+        <source>Not updated: %1</source>
+        <translation>Не обновлено: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="160"/>
         <source>&lt;b&gt;%1&lt;/b&gt; free of %2</source>
         <translation>&lt;b&gt;%1&lt;/b&gt; свободно из %2</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="152"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="179"/>
         <source>First free</source>
         <translation>Первое свободное</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="212"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="238"/>
         <source>front</source>
         <translation>перед</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="234"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="260"/>
         <source>No free seats on this part of the route.</source>
         <translation>На этом участке нет свободных мест.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="248"/>
-        <source>free</source>
-        <translation>свободно</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="249"/>
-        <source>selected</source>
-        <translation>выбрано</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="250"/>
-        <source>reserved</source>
-        <translation>забронировано</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="251"/>
-        <source>taken</source>
-        <translation>занято</translation>
-    </message>
-    <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="277"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="283"/>
         <source>Choose seats</source>
         <translation>Выберите места</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="279"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="285"/>
         <source>Continue · %n seat(s): %1</source>
         <translation>
             <numerusform>Далее · место %1</numerusform>
@@ -1392,7 +1481,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="280"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="286"/>
         <source>Continue · %n seats</source>
         <translation>
             <numerusform>Далее · %n место</numerusform>
@@ -1772,12 +1861,17 @@
 <context>
     <name>TripsPage</name>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="169"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="81"/>
+        <source>Not updated: %1</source>
+        <translation>Не обновлено: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="182"/>
         <source>Hide departed</source>
         <translation>Скрыть ушедшие</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/TripsPage.qml" line="169"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="182"/>
         <source>%n departed</source>
         <translation>
             <numerusform>%n рейс ушёл</numerusform>
@@ -1786,12 +1880,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="213"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="226"/>
         <source>No trips to this destination on this day.</source>
         <translation>В этот день нет рейсов в это направление.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="222"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="244"/>
         <source>All trips to this destination have left today.</source>
         <translation>Сегодня все рейсы в этот пункт уже ушли.</translation>
     </message>

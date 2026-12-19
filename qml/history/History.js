@@ -7,7 +7,8 @@
 // kind:   ok | problem | failed
 // reason: de ce (pagina îl face text):
 //   ok:      "" | "returned" (toate biletele returnate sau anulate)
-//   problem: "unprinted" (bilete netipărite) | "fiscal" (bonul n-a ieșit) | "pending" (serverul
+//   problem: "unprinted" (bilete netipărite) | "fiscal" (bonul n-a ieșit) | "no_receipt" (vânzarea
+//            e pe server, dar bonul n-a fost nici măcar început) | "pending" (serverul
 //            încă lucrează la ea) | "card_charged" (cardul e debitat, vânzarea nu există) |
 //            "unknown" (fără legătură: nu se știe ce a ajuns la server)
 //   failed:  "refused" (serverul a refuzat) | "card_declined" | "card_cancelled" (banii s-au
@@ -32,10 +33,22 @@ function cardCharged(local) {
     return local && (local.card === "aprobat" || local.card === "neanulat")
 }
 
-function classifyServer(item, local) {
+// Fără nicio urmă de bon în jurnalul aparatului: aplicația n-a apucat să-l înceapă (oprită
+// între vânzare și bon). Doar pe terminalul fiscal și doar pentru vânzările de după ce jurnalul
+// ține sigur fiecare bon (opts.since, secunde; fixat la prima pornire a versiunii).
+function missingReceipt(item, opts) {
+    return !!opts && opts.fiscalRequired && !item.fiscal && item.id > 0 && item.creat >= opts.since
+}
+
+function classifyServer(item, local, opts) {
     if (item.stare === "gata") {
         if ((item.bilete || []).length > 0 && activeTickets(item).length === 0)
             return { kind: "ok", reason: "returned" }
+        // bonul început și oprit (aplicația căzută în timpul lui): FiscalController îl mai ține
+        if (!item.fiscal && opts && item.id > 0 && item.id === opts.pendingSaleId)
+            return { kind: "problem", reason: "fiscal" }
+        if (missingReceipt(item, opts))
+            return { kind: "problem", reason: "no_receipt" }
         if (unprintedTickets(item).length > 0)
             return { kind: "problem", reason: "unprinted" }
         if (item.fiscal && item.fiscal.tiparit === false)
@@ -69,8 +82,9 @@ function classifyLocal(local, serverKnown) {
 }
 
 // serverRows: [] sau null (fără legătură); attempts: saleLog.attempts(zi);
-// fiscalFor: function(saleId) → {document, tiparit, mesaj} sau {}
-function merge(serverRows, attempts, fiscalFor) {
+// fiscalFor: function(saleId) → {document, tiparit, mesaj} sau {} (jurnalul aparatului);
+// opts: {fiscalRequired, since, pendingSaleId} pentru „no_receipt”
+function merge(serverRows, attempts, fiscalFor, opts) {
     var byOp = {}
     attempts.forEach(function (a) { byOp[a.op_id] = a })
     var seen = {}
@@ -89,7 +103,7 @@ function merge(serverRows, attempts, fiscalFor) {
             item.dest = local.dest || ""
         if (!item.ora_cursa && local)
             item.ora_cursa = local.ora_cursa || ""
-        var c = classifyServer(item, local)
+        var c = classifyServer(item, local, opts)
         item.kind = c.kind
         item.reason = c.reason
         out.push(item)

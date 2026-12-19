@@ -18,6 +18,10 @@ bool setDepartment(const QString &name);
 int nextDocNumber();
 bool setNextDocNumber(int value);
 
+// De când (secunde Unix) jurnalul de pe aparat ține sigur bonul fiecărei vânzări (și pe cele
+// reluate la pornire). Vânzările mai vechi nu se socotesc „fără bon”. Se fixează la prima citire.
+qint64 trackedSince();
+
 } // namespace FiscalSettings
 
 #endif // FISCALSETTINGS_H

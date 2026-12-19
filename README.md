@@ -25,8 +25,8 @@ SmartOne de aici e luat din UnaWaiter.
 | `qml/settings/pages/` | câte un fișier pe setare: `LanguageSheet`, `ThemeSheet`, `TextSizeSheet` (liste care urcă de jos, pe `OptionSheet`), `ServerPage` (adresa serverului, numele aparatului), `FiscalPage` (litera TVA, departamentul, numărul următor de document), `TestTicket` (bilet de probă) |
 | `qml/settings/components/` | `SettingsGroup`, `SettingsRow`, `SettingsDivider`: cardurile și rândurile ecranului de setări |
 | `qml/sale/pages/DestinationsPage.qml` | primul pas al vânzării: căutarea destinației, plăcile cu destinațiile frecvente pe aparat (`FrequentDestinations`, ținute local), lista cu ora următoarei plecări; piesele în `qml/sale/components/` |
-| `qml/sale/pages/TripsPage.qml` | cursele spre stația aleasă: orar pe 2 coloane (`components/TripTile`) cu ora, prețul, ruta și locurile; cursele plecate azi strânse sus |
-| `qml/sale/pages/SeatsPage.qml` | locurile: schema 2+2 (`components/SeatMap`, `SeatButton`) cu libere, rezervate, ocupate și nevândabile, locurile în picioare separat, „Primul liber”. „Rezervat” (roșu deschis) e doar afișaj: locul ținut de o rezervare neplătită (`T1RUTABRONI.STAREA=0`, practic site-ul cât clientul plătește); nu se vinde și nu se rezervă din aplicație (decis cu Gheorghe, 19.12.2026). Culorile stărilor sunt ale lui Gheorghe, în `Theme` (`seat*`) |
+| `qml/sale/pages/TripsPage.qml` | cursele spre stația aleasă: orar pe 2 coloane (`components/TripTile`) cu ora, prețul, ruta și locurile; cursele plecate azi strânse sus. Tras în jos (`components/controls/PullRefresh`, cercul cu săgeată ca în Android) se reîncarcă fără să se golească; la fel destinațiile, locurile și „Vânzările mele” |
+| `qml/sale/pages/SeatsPage.qml` | locurile: schema 2+2 (`components/SeatMap`, `SeatButton`) cu libere, rezervate, ocupate și nevândabile, locurile în picioare separat, „Primul liber”. „Rezervat” (roșu deschis) e doar afișaj: locul ținut de o rezervare neplătită (`T1RUTABRONI.STAREA=0`, practic site-ul cât clientul plătește); nu se vinde și nu se rezervă din aplicație (decis cu Gheorghe, 19.12.2026). Culorile stărilor sunt ale lui Gheorghe, în `Theme` (`seat*`). Trasă în jos, schema se reîncarcă (casa de la birou vinde în paralel); locurile alese care între timp s-au vândut ies din selecție, cu un mesaj |
 | `qml/sale/pages/SalePage.qml` | biletele (un rând pe loc; peste 3 locuri cele fără date strânse într-un rând), reducerea și datele pasagerului într-un panou de jos, suma calculată de server, numerarul primit („Exact” din start) și restul; butoanele Numerar și Card; fără hârtie în imprimantă nu pornesc (dialog, `notices/PaperDialog.qml`). Pagina doar leagă piesele: cererile în `SaleOrder.qml`, regulile în `Passengers.js` |
 | `qml/sale/pages/CashPage.qml` | încasarea în numerar: suma primită (calculator, bancnote rapide), restul, „Plată exactă” și „Confirmă” |
 | `qml/sale/pages/CardPage.qml` | plata cu cardul: pașii (terminal, server, bon), anularea pe terminal când serverul refuză vânzarea |
@@ -81,6 +81,18 @@ Lista unește două surse, după `op_id`:
 - **Aparatul** (`SaleHistory`, `sale_history.json`, 30 de zile): ce serverul n-are cum să știe —
   plata cu cardul refuzată, anulată sau debitată fără vânzare, vânzarea trimisă fără legătură și
   **numărul bonului fiscal** (memoria fiscală a acestui aparat; baza gării n-are coloană pentru el).
+
+**Vânzarea fără bon** („fără bon fiscal”, la „De rezolvat”): pe terminalul fiscal, o vânzare gata,
+de pe acest aparat, fără nicio urmă de bon în jurnalul aparatului: aplicația s-a oprit între vânzare
+și bon. Orice bon terminat, cerut sau reluat singur la pornire (`FiscalController::settled`), intră
+în jurnal. Se socotesc doar vânzările de după prima pornire a versiunii care face asta
+(`fiscal/trackedSince`), ca cele vechi să nu apară false. În
+detaliu, „Emite bonul fiscal” (`components/FiscalActions`, după o confirmare) emite bonul cu
+biletele și suma vânzării, prin același `FiscalController`.
+
+**Jurnalul aplicației, fără cablu:** Setări → „Trimite jurnalul” urcă ultimii ~300 KB din
+`unaticket.log` (`jurnal_aplicatie`) în folderul de date al serverului (`jurnale/`, închis pentru
+browser), pe numele aparatului; rămân ultimele 20 de fișiere pe aparat.
 
 Fără server se văd doar cele de pe aparat. Biletele se retipăresc câte unul (`bilet?cod=` → textul,
 doar al casei acestui aparat); `PRINTS` crește la fiecare. Un bilet care nu iese la retipărire nu e
