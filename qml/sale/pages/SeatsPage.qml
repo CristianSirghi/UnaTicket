@@ -229,10 +229,10 @@ Page {
 
             Repeater {
                 model: [
-                    { text: qsTr("free"), fill: Theme.surface, line: Theme.textSecondary },
-                    { text: qsTr("selected"), fill: Theme.primary, line: Theme.primary },
-                    { text: qsTr("reserved"), fill: Theme.reservedFill, line: Theme.warning },
-                    { text: qsTr("taken"), fill: Theme.border, line: Theme.border }
+                    { text: qsTr("free"), fill: Theme.seatFree, line: Theme.seatFreeLine },
+                    { text: qsTr("selected"), fill: Theme.seatChosen, line: Theme.seatChosenLine },
+                    { text: qsTr("reserved"), fill: Theme.seatReserved, line: Theme.seatReservedLine },
+                    { text: qsTr("taken"), fill: Theme.seatTaken, line: Theme.seatTakenLine }
                 ]
 
                 RowLayout {

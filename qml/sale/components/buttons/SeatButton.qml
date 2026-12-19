@@ -3,8 +3,8 @@ import QtQuick.Controls 2.15
 import "../../../theme"
 import "../../../components/controls" as Components
 
-// Un loc din schemă: liber (alb), ales (albastru), rezervat (portocaliu), ocupat sau nevândabil
-// (gri). Rezervatul e doar afișaj: ca și ocupatul, nu se atinge.
+// Un loc din schemă: liber (alb), ales (verde), rezervat (roșu deschis), ocupat sau nevândabil
+// (gri-albastru). Culorile sunt în Theme (seat*). Rezervatul e doar afișaj: ca ocupatul, nu se atinge.
 Rectangle {
     id: root
 
@@ -16,23 +16,22 @@ Rectangle {
     signal clicked()
 
     radius: 9
-    color: root.chosen ? Theme.primary
-         : root.free ? Theme.surface
-         : root.reserved ? Theme.reservedFill : Theme.border
-    border.color: root.chosen ? Theme.primary
-                : root.free ? Theme.textSecondary
-                : root.reserved ? Theme.warning : Theme.border
-    border.width: (root.free || root.reserved) && !root.chosen ? 1 : 0
+    color: root.chosen ? Theme.seatChosen
+         : root.free ? Theme.seatFree
+         : root.reserved ? Theme.seatReserved : Theme.seatTaken
+    border.color: root.chosen ? Theme.seatChosenLine
+                : root.free ? Theme.seatFreeLine
+                : root.reserved ? Theme.seatReservedLine : Theme.seatTakenLine
+    border.width: 1
 
     Label {
         anchors.centerIn: parent
         text: root.number
         font.pixelSize: Math.min(17 * Theme.fontScale, root.height * 0.42)
-        font.bold: root.free
-        color: root.chosen ? "white"
-             : root.free ? Theme.textPrimary
-             : root.reserved ? Theme.warning : Theme.textSecondary
-        opacity: root.free || root.chosen || root.reserved ? 1 : 0.7
+        font.bold: root.free || root.reserved
+        color: root.chosen ? Theme.seatChosenText
+             : root.free ? Theme.seatFreeText
+             : root.reserved ? Theme.seatReservedText : Theme.seatTakenText
     }
 
     Components.TouchArea {
