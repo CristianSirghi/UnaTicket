@@ -10,7 +10,7 @@ import "../buttons"
 Column {
     id: root
 
-    // [{ loc, liber, vandabil, in_picioare }] — toate locurile autobuzului, în ordine
+    // [{ loc, liber, vandabil, in_picioare, rezervat }] — toate locurile autobuzului, în ordine
     property var seats: []
     property var selected: []
 
@@ -75,6 +75,7 @@ Column {
                         number: visible ? parent.seat.loc : 0
                         free: visible && root.isFree(parent.seat)
                         chosen: visible && root.selected.indexOf(parent.seat.loc) >= 0
+                        reserved: visible && parent.seat.rezervat === true
                         onClicked: root.toggled(parent.seat.loc)
                     }
                 }
@@ -106,6 +107,7 @@ Column {
                 number: modelData.loc
                 free: root.isFree(modelData)
                 chosen: root.selected.indexOf(modelData.loc) >= 0
+                reserved: modelData.rezervat === true
                 onClicked: root.toggled(modelData.loc)
             }
         }

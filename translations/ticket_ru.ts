@@ -1036,7 +1036,7 @@
 <context>
     <name>SeatMap</name>
     <message>
-        <location filename="../qml/sale/components/trips/SeatMap.qml" line="89"/>
+        <location filename="../qml/sale/components/trips/SeatMap.qml" line="90"/>
         <source>Standing</source>
         <translation>Стоячие</translation>
     </message>
@@ -1075,16 +1075,21 @@
     </message>
     <message>
         <location filename="../qml/sale/pages/SeatsPage.qml" line="234"/>
+        <source>reserved</source>
+        <translation>забронировано</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="235"/>
         <source>taken</source>
         <translation>занято</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="260"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="261"/>
         <source>Choose seats</source>
         <translation>Выберите места</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="262"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="263"/>
         <source>Continue · %n seat(s): %1</source>
         <translation>
             <numerusform>Далее · место %1</numerusform>
@@ -1093,7 +1098,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="263"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="264"/>
         <source>Continue · %n seats</source>
         <translation>
             <numerusform>Далее · %n место</numerusform>

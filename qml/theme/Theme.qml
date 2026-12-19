@@ -21,6 +21,8 @@ QtObject {
     readonly property color success: darkMode ? "#3FC463" : "#2E9E4A"
     readonly property color danger: darkMode ? "#E57373" : "#E53935"
     readonly property color warning: darkMode ? "#F2A54A" : "#E08600"
+    // locul rezervat din schema locurilor: portocaliu foarte deschis, conturul e warning
+    readonly property color reservedFill: darkMode ? "#3A2E1C" : "#FDF1E0"
     // Același albastru ca splash-ul Android (android/res/values/colors.xml)
     readonly property color splashBackground: "#516894"
 

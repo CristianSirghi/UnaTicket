@@ -8,8 +8,8 @@ import "../components/notices" as SaleUi
 import "../components/trips" as SaleUi
 import "../Gara.js" as Gara
 
-// Al treilea pas: locurile. Schema 2+2 (components/SeatMap) arată tot autobuzul: libere, ocupate,
-// nevândabile; „Primul liber” alege dintr-o atingere. Nimic nu se rezervă aici: la vânzare
+// Al treilea pas: locurile. Schema 2+2 (components/SeatMap) arată tot autobuzul: libere, rezervate,
+// ocupate, nevândabile (rezervatul e doar afișaj, nu se vinde); „Primul liber” alege dintr-o atingere. Nimic nu se rezervă aici: la vânzare
 // locul poate fi deja luat de altă casă, iar atunci se alege altul.
 Page {
     id: root
@@ -19,7 +19,7 @@ Page {
     property string destName: ""
     property var trip: ({})
 
-    // toate locurile: [{ loc, liber, vandabil, in_picioare }]
+    // toate locurile: [{ loc, liber, vandabil, in_picioare, rezervat }]
     property var seats: []
     property var selected: []
     property int requestId: 0
@@ -231,6 +231,7 @@ Page {
                 model: [
                     { text: qsTr("free"), fill: Theme.surface, line: Theme.textSecondary },
                     { text: qsTr("selected"), fill: Theme.primary, line: Theme.primary },
+                    { text: qsTr("reserved"), fill: Theme.reservedFill, line: Theme.warning },
                     { text: qsTr("taken"), fill: Theme.border, line: Theme.border }
                 ]
 
