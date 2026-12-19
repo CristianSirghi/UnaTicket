@@ -38,10 +38,21 @@ ColumnLayout {
                 border.width: parent.done || (parent.active && root.failed) ? 0 : 2
                 border.color: parent.active ? Theme.primary : Theme.border
 
+                Image {
+                    anchors.centerIn: parent
+                    visible: parent.parent.done
+                    source: "qrc:/icons/check.png"
+                    width: 16
+                    height: 16
+                    sourceSize.width: 32
+                    sourceSize.height: 32
+                    smooth: true
+                }
+
                 Label {
                     anchors.centerIn: parent
-                    visible: parent.parent.done || (parent.parent.active && root.failed)
-                    text: parent.parent.done ? "✓" : "!"
+                    visible: !parent.parent.done && parent.parent.active && root.failed
+                    text: "!"
                     color: "white"
                     font.bold: true
                 }

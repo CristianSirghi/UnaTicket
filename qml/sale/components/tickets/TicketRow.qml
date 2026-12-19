@@ -47,7 +47,7 @@ Item {
         }
 
         Label {
-            text: root.detail + " ›"
+            text: root.detail
             font.pixelSize: 13 * Theme.fontScale
             font.bold: root.tone !== 0
             color: root.tone === 1 ? Theme.primary : (root.tone === 2 ? Theme.warning : Theme.textSecondary)
@@ -55,6 +55,17 @@ Item {
             maximumLineCount: 2
             elide: Text.ElideRight
             Layout.fillWidth: true
+            Layout.alignment: Qt.AlignVCenter
+        }
+
+        // „se deschide”: PNG, nu caracterul ›, pe care unele Android-uri nu-l au în font
+        Image {
+            source: "qrc:/icons/chevron.png"
+            sourceSize.width: 32
+            sourceSize.height: 32
+            smooth: true
+            Layout.preferredWidth: 16
+            Layout.preferredHeight: 16
             Layout.alignment: Qt.AlignVCenter
         }
 

@@ -55,7 +55,7 @@ QString FiscalController::blockReason() const
     if (m_pending.isValid())
         return tr("The fiscal receipt of the previous sale was not issued. Issue it before selling again.");
     if (taxLetter().isEmpty())
-        return tr("Choose the VAT rate in Settings → Fiscal terminal before selling.");
+        return tr("Choose the VAT rate in Settings > Fiscal terminal before selling.");
     if (m_service == Unavailable)
         return tr("The fiscal service does not respond on this terminal. Without it no receipt can be issued.");
     return QString();
@@ -173,7 +173,7 @@ void FiscalController::begin(bool printOnConflict)
             line[QStringLiteral("tax")] = taxLetter();
         if (line.value(QStringLiteral("tax")).toString().isEmpty()) {
             PendingFiscalStore::save(m_pending);
-            fail(tr("No VAT rate is set. Choose it in Settings → Fiscal terminal, then issue the receipt."));
+            fail(tr("No VAT rate is set. Choose it in Settings > Fiscal terminal, then issue the receipt."));
             return;
         }
         lines.append(line);

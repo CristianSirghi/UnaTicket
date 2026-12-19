@@ -76,9 +76,10 @@ function placeName(s) {
     })
 }
 
-// "CHISINAU->TIRASPOL" se rupe pe rând la "-": săgeată cu spații, ca să se rupă între orașe.
+// "CHISINAU->TIRASPOL" se rupe pe rând la "-": liniuță cu spații, ca să se rupă între orașe.
+// Nu „→”: unele Android-uri n-au glifa în font (simbolurile din interfață sunt PNG-uri).
 function routeName(s) {
-    return String(s === undefined || s === null ? "" : s).replace(/\s*->\s*/g, " → ")
+    return String(s === undefined || s === null ? "" : s).replace(/\s*->\s*/g, " - ")
 }
 
 function money(v) {

@@ -191,7 +191,7 @@ Page {
 
         Label {
             visible: card.cardNumber !== ""
-            text: qsTr("Card •••• %1").arg(card.cardNumber.slice(-4))
+            text: qsTr("Card **** %1").arg(card.cardNumber.slice(-4))
             color: Theme.textSecondary
             Layout.alignment: Qt.AlignHCenter
         }

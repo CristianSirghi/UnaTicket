@@ -135,8 +135,8 @@
     </message>
     <message>
         <location filename="../qml/sale/pages/CardPage.qml" line="194"/>
-        <source>Card •••• %1</source>
-        <translation>Карта •••• %1</translation>
+        <source>Card **** %1</source>
+        <translation>Карта **** %1</translation>
     </message>
 </context>
 <context>
@@ -380,8 +380,8 @@
     </message>
     <message>
         <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="58"/>
-        <source>Choose the VAT rate in Settings → Fiscal terminal before selling.</source>
-        <translation>Перед продажей выберите ставку НДС в Настройки → Фискальный терминал.</translation>
+        <source>Choose the VAT rate in Settings &gt; Fiscal terminal before selling.</source>
+        <translation>Перед продажей выберите ставку НДС в Настройки &gt; Фискальный терминал.</translation>
     </message>
     <message>
         <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="60"/>
@@ -400,8 +400,8 @@
     </message>
     <message>
         <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="176"/>
-        <source>No VAT rate is set. Choose it in Settings → Fiscal terminal, then issue the receipt.</source>
-        <translation>Ставка НДС не выбрана. Выберите её в Настройки → Фискальный терминал, затем выдайте чек.</translation>
+        <source>No VAT rate is set. Choose it in Settings &gt; Fiscal terminal, then issue the receipt.</source>
+        <translation>Ставка НДС не выбрана. Выберите её в Настройки &gt; Фискальный терминал, затем выдайте чек.</translation>
     </message>
 </context>
 <context>
@@ -1348,42 +1348,42 @@
         <translation>Первое свободное</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="197"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="212"/>
         <source>front</source>
         <translation>перед</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="218"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="234"/>
         <source>No free seats on this part of the route.</source>
         <translation>На этом участке нет свободных мест.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="232"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="248"/>
         <source>free</source>
         <translation>свободно</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="233"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="249"/>
         <source>selected</source>
         <translation>выбрано</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="234"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="250"/>
         <source>reserved</source>
         <translation>забронировано</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="235"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="251"/>
         <source>taken</source>
         <translation>занято</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="261"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="277"/>
         <source>Choose seats</source>
         <translation>Выберите места</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="263"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="279"/>
         <source>Continue · %n seat(s): %1</source>
         <translation>
             <numerusform>Далее · место %1</numerusform>
@@ -1392,7 +1392,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="264"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="280"/>
         <source>Continue · %n seats</source>
         <translation>
             <numerusform>Далее · %n место</numerusform>
@@ -1772,12 +1772,12 @@
 <context>
     <name>TripsPage</name>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="164"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="169"/>
         <source>Hide departed</source>
         <translation>Скрыть ушедшие</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/TripsPage.qml" line="164"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="169"/>
         <source>%n departed</source>
         <translation>
             <numerusform>%n рейс ушёл</numerusform>
@@ -1786,12 +1786,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="197"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="213"/>
         <source>No trips to this destination on this day.</source>
         <translation>В этот день нет рейсов в это направление.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="206"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="222"/>
         <source>All trips to this destination have left today.</source>
         <translation>Сегодня все рейсы в этот пункт уже ушли.</translation>
     </message>

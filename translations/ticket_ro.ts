@@ -135,8 +135,8 @@
     </message>
     <message>
         <location filename="../qml/sale/pages/CardPage.qml" line="194"/>
-        <source>Card •••• %1</source>
-        <translation>Card •••• %1</translation>
+        <source>Card **** %1</source>
+        <translation>Card **** %1</translation>
     </message>
 </context>
 <context>
@@ -380,8 +380,8 @@
     </message>
     <message>
         <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="58"/>
-        <source>Choose the VAT rate in Settings → Fiscal terminal before selling.</source>
-        <translation>Alegeți cota TVA în Setări → Terminal fiscal înainte de a vinde.</translation>
+        <source>Choose the VAT rate in Settings &gt; Fiscal terminal before selling.</source>
+        <translation>Alegeți cota TVA în Setări &gt; Terminal fiscal înainte de a vinde.</translation>
     </message>
     <message>
         <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="60"/>
@@ -400,8 +400,8 @@
     </message>
     <message>
         <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="176"/>
-        <source>No VAT rate is set. Choose it in Settings → Fiscal terminal, then issue the receipt.</source>
-        <translation>Cota TVA nu e aleasă. Alegeți-o în Setări → Terminal fiscal, apoi emiteți bonul.</translation>
+        <source>No VAT rate is set. Choose it in Settings &gt; Fiscal terminal, then issue the receipt.</source>
+        <translation>Cota TVA nu e aleasă. Alegeți-o în Setări &gt; Terminal fiscal, apoi emiteți bonul.</translation>
     </message>
 </context>
 <context>
@@ -1348,42 +1348,42 @@
         <translation>Primul liber</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="197"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="212"/>
         <source>front</source>
         <translation>față</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="218"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="234"/>
         <source>No free seats on this part of the route.</source>
         <translation>Nu sunt locuri libere pe această porțiune.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="232"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="248"/>
         <source>free</source>
         <translation>liber</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="233"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="249"/>
         <source>selected</source>
         <translation>ales</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="234"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="250"/>
         <source>reserved</source>
         <translation>rezervat</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="235"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="251"/>
         <source>taken</source>
         <translation>ocupat</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="261"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="277"/>
         <source>Choose seats</source>
         <translation>Alege locurile</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="263"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="279"/>
         <source>Continue · %n seat(s): %1</source>
         <translation>
             <numerusform>Continuă · locul %1</numerusform>
@@ -1392,7 +1392,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/SeatsPage.qml" line="264"/>
+        <location filename="../qml/sale/pages/SeatsPage.qml" line="280"/>
         <source>Continue · %n seats</source>
         <translation>
             <numerusform>Continuă · %n loc</numerusform>
@@ -1772,12 +1772,12 @@
 <context>
     <name>TripsPage</name>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="164"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="169"/>
         <source>Hide departed</source>
         <translation>Ascunde plecatele</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/TripsPage.qml" line="164"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="169"/>
         <source>%n departed</source>
         <translation>
             <numerusform>%n cursă a plecat</numerusform>
@@ -1786,12 +1786,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="197"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="213"/>
         <source>No trips to this destination on this day.</source>
         <translation>Nu sunt curse spre această destinație în această zi.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="206"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="222"/>
         <source>All trips to this destination have left today.</source>
         <translation>Azi toate cursele spre această stație au plecat.</translation>
     </message>

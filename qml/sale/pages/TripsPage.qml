@@ -159,12 +159,28 @@ Page {
                         color: "transparent"
                         border.color: Theme.border
 
-                        Label {
+                        // săgeata e PNG, nu caracter: unele Android-uri n-au glifa ▾ în font
+                        Row {
                             anchors.centerIn: parent
-                            text: (root.showDeparted ? qsTr("Hide departed") : qsTr("%n departed", "", root.departed.length))
-                                  + (root.showDeparted ? "  ▴" : "  ▾")
-                            font.pixelSize: 13 * Theme.fontScale
-                            color: Theme.textSecondary
+                            spacing: 6
+
+                            Label {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: root.showDeparted ? qsTr("Hide departed") : qsTr("%n departed", "", root.departed.length)
+                                font.pixelSize: 13 * Theme.fontScale
+                                color: Theme.textSecondary
+                            }
+
+                            Image {
+                                anchors.verticalCenter: parent.verticalCenter
+                                source: "qrc:/icons/chevron.png"
+                                width: 16
+                                height: 16
+                                sourceSize.width: 32
+                                sourceSize.height: 32
+                                rotation: root.showDeparted ? -90 : 90
+                                smooth: true
+                            }
                         }
 
                         Components.TouchArea {

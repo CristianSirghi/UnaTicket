@@ -192,11 +192,27 @@ Page {
                     visible: root.seats.length > 0
 
                     // fără conturul autobuzului: doar unde e fața, ca să se știe încotro e șoferul
-                    Label {
+                    Row {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: "▲ " + qsTr("front")
-                        font.pixelSize: 11 * Theme.fontScale
-                        color: Theme.textSecondary
+                        spacing: 4
+
+                        Image {
+                            anchors.verticalCenter: parent.verticalCenter
+                            source: "qrc:/icons/chevron.png"
+                            width: 14
+                            height: 14
+                            sourceSize.width: 28
+                            sourceSize.height: 28
+                            rotation: -90
+                            smooth: true
+                        }
+
+                        Label {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: qsTr("front")
+                            font.pixelSize: 11 * Theme.fontScale
+                            color: Theme.textSecondary
+                        }
                     }
 
                     SaleUi.SeatMap {
