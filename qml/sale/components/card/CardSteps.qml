@@ -33,7 +33,7 @@ ColumnLayout {
                 implicitWidth: 26
                 implicitHeight: 26
                 radius: 13
-                color: parent.done ? Theme.success
+                color: parent.done ? Theme.paid
                                    : (parent.active && root.failed ? Theme.danger : "transparent")
                 border.width: parent.done || (parent.active && root.failed) ? 0 : 2
                 border.color: parent.active ? Theme.primary : Theme.border

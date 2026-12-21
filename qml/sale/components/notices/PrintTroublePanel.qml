@@ -37,8 +37,8 @@ Rectangle {
 
     implicitHeight: column.implicitHeight + 24
     radius: 12
-    color: Theme.surface
-    border.color: Theme.warning
+    color: Theme.warningSurface
+    border.color: Theme.warningLine
 
     ColumnLayout {
         id: column

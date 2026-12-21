@@ -18,9 +18,17 @@ QtObject {
     readonly property color textPrimary: darkMode ? "#F0F1F3" : "#1B1F24"
     readonly property color textSecondary: darkMode ? "#9AA0A8" : "#6B7280"
     readonly property color border: darkMode ? "#2A2D33" : "#E1E4E8"
-    readonly property color success: darkMode ? "#3FC463" : "#2E9E4A"
     readonly property color danger: darkMode ? "#E57373" : "#E53935"
-    readonly property color warning: darkMode ? "#F2A54A" : "#E08600"
+
+    // Culorile Oxanei din UnaWaiter (Theme.orders*). Avertizările nu mai sunt portocalii:
+    // text albastru-gri, iar casetele au și fundal, și chenar.
+    readonly property color warning: darkMode ? "#D3DEEB" : "#355780"
+    readonly property color warningSurface: darkMode ? "#364354" : "#E4EAF3"
+    readonly property color warningLine: darkMode ? "#7890AC" : "#CDD7E7"
+    // Verdele etichetei „Achitat”: `paid` doar ca fundal, cu text alb; `success` pentru text,
+    // aceeași nuanță, mai închisă ziua (pe fundal deschis `paid` nu s-ar citi).
+    readonly property color paid: darkMode ? "#83A99A" : "#86A99B"
+    readonly property color success: darkMode ? "#83A99A" : "#4E7465"
 
     // Schema locurilor: culorile date de Gheorghe (18.12.2026) pentru tema deschisă; cele
     // întunecate sunt făcute după ele. Fiecare stare: fundal, chenar, text.

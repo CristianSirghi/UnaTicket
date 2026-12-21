@@ -82,16 +82,17 @@ Page {
                 // ce nu e în regulă
                 Rectangle {
                     readonly property string text: root.item ? HT.explain(root.item) : ""
+                    readonly property bool problem: root.item !== null && root.item.kind === "problem"
                     readonly property color tone: root.item && root.item.kind === "failed" ? Theme.danger
-                                                : root.item && root.item.kind === "problem" ? Theme.warning
+                                                : problem ? Theme.warning
                                                 : Theme.textSecondary
 
                     visible: text !== ""
                     Layout.fillWidth: true
                     implicitHeight: notice.implicitHeight + 20
                     radius: 12
-                    color: Theme.surface
-                    border.color: tone
+                    color: problem ? Theme.warningSurface : Theme.surface
+                    border.color: problem ? Theme.warningLine : tone
 
                     Label {
                         id: notice

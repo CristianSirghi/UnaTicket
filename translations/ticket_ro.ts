@@ -624,8 +624,8 @@
     </message>
     <message>
         <location filename="../qml/history/pages/HistoryPage.qml" line="113"/>
-        <source>To fix</source>
-        <translation>De rezolvat</translation>
+        <source>Incomplete</source>
+        <translation>Incomplete</translation>
     </message>
     <message>
         <location filename="../qml/history/pages/HistoryPage.qml" line="114"/>
@@ -676,17 +676,17 @@
     <message>
         <location filename="../qml/history/HistoryText.js" line="8"/>
         <source>done</source>
-        <translation>reușită</translation>
+        <translation>reușit</translation>
     </message>
     <message>
         <location filename="../qml/history/HistoryText.js" line="10"/>
-        <source>to fix</source>
-        <translation>de rezolvat</translation>
+        <source>incomplete</source>
+        <translation>incomplet</translation>
     </message>
     <message>
         <location filename="../qml/history/HistoryText.js" line="11"/>
         <source>failed</source>
-        <translation>eșuată</translation>
+        <translation>eșuat</translation>
     </message>
     <message>
         <location filename="../qml/history/HistoryText.js" line="16"/>
@@ -885,8 +885,8 @@
     </message>
     <message>
         <location filename="../qml/start/LoginPage.qml" line="98"/>
-        <source>Cashier login</source>
-        <translation>Logare casier</translation>
+        <source>Login</source>
+        <translation>Logare</translation>
     </message>
     <message>
         <location filename="../qml/start/LoginPage.qml" line="107"/>

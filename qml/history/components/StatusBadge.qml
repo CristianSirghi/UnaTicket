@@ -3,7 +3,7 @@ import QtQuick.Controls 2.15
 import "../../theme"
 import "../HistoryText.js" as HT
 
-// Starea unei vânzări din istoric: reușită (verde), de rezolvat (portocaliu), eșuată (roșu).
+// Starea unei vânzări din istoric: reușit (verde), incomplet (albastru-gri), eșuat (roșu).
 Rectangle {
     id: root
 

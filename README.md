@@ -82,7 +82,7 @@ Lista unește două surse, după `op_id`:
   plata cu cardul refuzată, anulată sau debitată fără vânzare, vânzarea trimisă fără legătură și
   **numărul bonului fiscal** (memoria fiscală a acestui aparat; baza gării n-are coloană pentru el).
 
-**Vânzarea fără bon** („fără bon fiscal”, la „De rezolvat”): pe terminalul fiscal, o vânzare gata,
+**Vânzarea fără bon** („fără bon fiscal”, la „Incomplete”): pe terminalul fiscal, o vânzare gata,
 de pe acest aparat, fără nicio urmă de bon în jurnalul aparatului: aplicația s-a oprit între vânzare
 și bon. Orice bon terminat, cerut sau reluat singur la pornire (`FiscalController::settled`), intră
 în jurnal. Se socotesc doar vânzările de după prima pornire a versiunii care face asta

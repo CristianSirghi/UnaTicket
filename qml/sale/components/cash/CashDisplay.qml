@@ -46,14 +46,28 @@ ColumnLayout {
         }
     }
 
-    Label {
-        text: root.received < 0 ? qsTr("Enter the amount received")
-                                : (root.change >= 0 ? qsTr("Change %1").arg(Gara.money(root.change))
-                                                    : qsTr("Short by %1").arg(Gara.money(-root.change)))
-        font.pixelSize: 17 * Theme.fontScale
-        font.bold: root.received >= 0
-        color: root.received < 0 ? Theme.textSecondary : (root.change >= 0 ? Theme.success : Theme.danger)
-        horizontalAlignment: Text.AlignHCenter
-        Layout.fillWidth: true
+    // Restul stă pe o etichetă verde, ca „Achitat” din UnaWaiter. Înălțimea e aceeași în toate
+    // stările, ca tastatura de dedesubt să nu sară cât se scrie suma.
+    Rectangle {
+        readonly property bool enough: root.received >= 0 && root.change >= 0
+
+        implicitWidth: changeLabel.implicitWidth + 36
+        implicitHeight: changeLabel.implicitHeight + 10
+        radius: height / 2
+        color: enough ? Theme.paid : "transparent"
+        Layout.alignment: Qt.AlignHCenter
+        Layout.maximumWidth: root.width
+
+        Label {
+            id: changeLabel
+
+            anchors.centerIn: parent
+            text: root.received < 0 ? qsTr("Enter the amount received")
+                                    : (root.change >= 0 ? qsTr("Change %1").arg(Gara.money(root.change))
+                                                        : qsTr("Short by %1").arg(Gara.money(-root.change)))
+            font.pixelSize: 20 * Theme.fontScale
+            font.bold: root.received >= 0
+            color: root.received < 0 ? Theme.textSecondary : (parent.enough ? "white" : Theme.danger)
+        }
     }
 }

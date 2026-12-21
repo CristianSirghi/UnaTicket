@@ -95,7 +95,7 @@ Page {
             }
 
             Label {
-                text: qsTr("Cashier login")
+                text: qsTr("Login")
                 font.pixelSize: 22 * Theme.fontScale
                 font.bold: true
                 color: Theme.textPrimary
@@ -113,14 +113,15 @@ Page {
                 Layout.topMargin: 4
             }
 
-            // sesiunea a expirat: o casetă galbenă, nu un rând pierdut printre câmpuri
+            // sesiunea a expirat: o casetă albastru-gri, nu un rând pierdut printre câmpuri
             Rectangle {
                 visible: root.notice !== ""
                 Layout.fillWidth: true
                 Layout.topMargin: 16
                 Layout.preferredHeight: noticeLabel.implicitHeight + 20
                 radius: 10
-                color: Qt.rgba(Theme.warning.r, Theme.warning.g, Theme.warning.b, 0.12)
+                color: Theme.warningSurface
+                border.color: Theme.warningLine
 
                 Label {
                     id: noticeLabel

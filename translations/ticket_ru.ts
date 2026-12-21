@@ -624,8 +624,8 @@
     </message>
     <message>
         <location filename="../qml/history/pages/HistoryPage.qml" line="113"/>
-        <source>To fix</source>
-        <translation>Требуют внимания</translation>
+        <source>Incomplete</source>
+        <translation>Неполные</translation>
     </message>
     <message>
         <location filename="../qml/history/pages/HistoryPage.qml" line="114"/>
@@ -680,8 +680,8 @@
     </message>
     <message>
         <location filename="../qml/history/HistoryText.js" line="10"/>
-        <source>to fix</source>
-        <translation>требует внимания</translation>
+        <source>incomplete</source>
+        <translation>неполная</translation>
     </message>
     <message>
         <location filename="../qml/history/HistoryText.js" line="11"/>
@@ -885,8 +885,8 @@
     </message>
     <message>
         <location filename="../qml/start/LoginPage.qml" line="98"/>
-        <source>Cashier login</source>
-        <translation>Вход кассира</translation>
+        <source>Login</source>
+        <translation>Вход</translation>
     </message>
     <message>
         <location filename="../qml/start/LoginPage.qml" line="107"/>

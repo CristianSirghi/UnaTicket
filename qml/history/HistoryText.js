@@ -7,7 +7,7 @@ function kindText(kind) {
     if (kind === "ok")
         return qsTr("done")
     if (kind === "problem")
-        return qsTr("to fix")
+        return qsTr("incomplete")
     return qsTr("failed")
 }
 

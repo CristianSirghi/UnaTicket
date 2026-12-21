@@ -110,7 +110,7 @@ Page {
             tabs: [
                 { kind: "all", label: qsTr("All"), count: History.count(root.found, "all") },
                 { kind: "ok", label: qsTr("Done"), count: History.count(root.found, "ok") },
-                { kind: "problem", label: qsTr("To fix"), count: History.count(root.found, "problem") },
+                { kind: "problem", label: qsTr("Incomplete"), count: History.count(root.found, "problem") },
                 { kind: "failed", label: qsTr("Failed"), count: History.count(root.found, "failed") }
             ]
             Layout.fillWidth: true

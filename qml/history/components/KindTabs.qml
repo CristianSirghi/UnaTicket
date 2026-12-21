@@ -5,7 +5,7 @@ import "../../theme"
 import "../../components/controls" as Components
 
 // Filtrul după stare: o bară în patru părți egale, cu numărul deasupra și numele dedesubt.
-// Partea aleasă e plină; numărul celor „de rezolvat” e portocaliu, al celor eșuate roșu.
+// Partea aleasă e plină; numărul celor incomplete e albastru-gri, al celor eșuate roșu.
 Rectangle {
     id: root
 

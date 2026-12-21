@@ -62,12 +62,13 @@ Rectangle {
             return Theme.success
         return Theme.warning
     }
+    readonly property bool isWarning: Qt.colorEqual(root.tone, Theme.warning)
 
     visible: root.title !== ""
     implicitHeight: column.implicitHeight + 24
     radius: 12
-    color: Theme.surface
-    border.color: root.tone
+    color: root.isWarning ? Theme.warningSurface : Theme.surface
+    border.color: root.isWarning ? Theme.warningLine : root.tone
 
     ColumnLayout {
         id: column

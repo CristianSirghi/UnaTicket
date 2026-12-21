@@ -6,7 +6,7 @@ import "../../../components/controls" as Components
 
 // Un rând din lista biletelor: „Locul 7 · Minor · Popescu A. · 27.40”, sau rândul strâns al
 // unui grup („11 locuri · 3, 4, 5…”). Atingerea lui deschide datele pasagerului (sau grupul).
-// tone: 0 = obișnuit (gri), 1 = cu reducere (albastru, fundal), 2 = lipsesc date (portocaliu).
+// tone: 0 = obișnuit (gri), 1 = cu reducere (albastru, fundal), 2 = lipsesc date (roșu).
 Item {
     id: root
 
@@ -50,7 +50,7 @@ Item {
             text: root.detail
             font.pixelSize: 13 * Theme.fontScale
             font.bold: root.tone !== 0
-            color: root.tone === 1 ? Theme.primary : (root.tone === 2 ? Theme.warning : Theme.textSecondary)
+            color: root.tone === 1 ? Theme.primary : (root.tone === 2 ? Theme.danger : Theme.textSecondary)
             wrapMode: Text.WordWrap
             maximumLineCount: 2
             elide: Text.ElideRight

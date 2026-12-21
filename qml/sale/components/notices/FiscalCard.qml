@@ -17,8 +17,8 @@ Rectangle {
 
     implicitHeight: column.implicitHeight + 24
     radius: 12
-    color: Theme.surface
-    border.color: Theme.warning
+    color: Theme.warningSurface
+    border.color: Theme.warningLine
 
     // Sub conținut, ca butonul „Verifică din nou” să-și primească singur atingerile.
     Components.TouchArea {
