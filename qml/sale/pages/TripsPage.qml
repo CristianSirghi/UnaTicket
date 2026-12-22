@@ -9,7 +9,9 @@ import "../Gara.js" as Gara
 
 // Al doilea pas: cu ce autobuz merge pasagerul spre stația aleasă.
 // Orar pe 2 coloane (plăcuța e în components/TripTile); o atingere pe o cursă duce direct la locuri.
-// Azi, cursele a căror oră a trecut stau strânse sus, într-un rând care le poate arăta.
+// La întârzieri decide dispecerul, nu ceasul: cursa căreia i-a trecut ora se vinde mai departe
+// („Întârzie”) până o marchează plecată sau suspendată, cel mult o oră după orar.
+// Cele plecate stau strânse sus, într-un rând care le poate arăta.
 // Prețul e orientativ (fără reduceri și bagaj); suma exactă vine din calculul vânzării.
 Page {
     id: root
@@ -25,7 +27,10 @@ Page {
     property bool refreshing: false
     property string errorText: ""
     property bool showDeparted: false
-    // ora curentă, reîmprospătată la 30 s, ca o cursă să treacă singură la „plecate”
+    // cât se mai vinde după ora din orar: regula bazei (T1RUTA_M.DATIVINZSTOP = ora + 1 h).
+    // Serverul n-o mai trimite după aceea; aici contează pentru lista rămasă deschisă
+    readonly property int lateSaleMs: 60 * 60 * 1000
+    // ora curentă, reîmprospătată la 30 s, ca o cursă să treacă singură la „întârzie” și „plecate”
     property var now: new Date()
 
     signal tripChosen(var trip)
@@ -43,7 +48,13 @@ Page {
         if (trip.stare === "P")
             return true
         var d = root.departure(trip)
-        return d !== null && d < root.now
+        return d !== null && root.now - d > root.lateSaleMs
+    }
+
+    // ora din orar a trecut, dar dispecerul n-a marcat plecarea
+    function isLate(trip) {
+        var d = root.departure(trip)
+        return d !== null && d < root.now && !root.isDeparted(trip)
     }
 
     readonly property var departed: root.trips.filter(function (t) { return root.isDeparted(t) })
@@ -213,6 +224,7 @@ Page {
                         anchors.bottomMargin: grid.gap
                         trip: modelData
                         departed: root.isDeparted(modelData)
+                        late: root.isLate(modelData)
                         onClicked: root.tripChosen(modelData)
                     }
                 }

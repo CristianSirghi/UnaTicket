@@ -5,7 +5,8 @@ import "../../../components/controls" as Components
 import "../../Gara.js" as Gara
 
 // Un rând din lista destinațiilor: numele și ora următoarei plecări;
-// fără plecări rămase, rândul e gri și spune asta în locul orei.
+// fără plecări rămase, rândul e gri și spune asta în locul orei. Când a mai rămas doar o cursă
+// căreia i-a trecut ora (dispecerul n-a marcat-o plecată), ora ei apare cu „Întârzie”.
 // Rândurile stau pe cardul alb al listei; linia de jos lipsește la ultimul.
 Item {
     id: root
@@ -40,9 +41,10 @@ Item {
         anchors.rightMargin: 16
         anchors.verticalCenter: parent.verticalCenter
         text: root.gone ? (root.today ? qsTr("no more departures today") : qsTr("no departures"))
-                        : root.destination.urmatoarea
+                        : (root.destination.intarzie === true ? qsTr("Late, %1").arg(root.destination.urmatoarea)
+                                                              : root.destination.urmatoarea)
         font.pixelSize: (root.gone ? 12 : 14) * Theme.fontScale
-        color: Theme.textSecondary
+        color: root.destination.intarzie === true ? Theme.warning : Theme.textSecondary
     }
 
     Rectangle {

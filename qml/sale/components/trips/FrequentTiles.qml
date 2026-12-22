@@ -10,7 +10,7 @@ import "../../Gara.js" as Gara
 GridLayout {
     id: root
 
-    // [{ id, denumire, urmatoarea }]
+    // [{ id, denumire, urmatoarea, intarzie }]
     property var destinations: []
     property bool today: true
 
@@ -50,11 +50,11 @@ GridLayout {
                 }
 
                 Label {
-                    text: modelData.urmatoarea ? qsTr("next %1").arg(modelData.urmatoarea)
+                    text: modelData.urmatoarea ? (modelData.intarzie === true ? qsTr("Late, %1") : qsTr("next %1")).arg(modelData.urmatoarea)
                                                : (root.today ? qsTr("no more departures today")
                                                              : qsTr("no departures"))
                     font.pixelSize: 12 * Theme.fontScale
-                    color: Theme.textSecondary
+                    color: modelData.intarzie === true ? Theme.warning : Theme.textSecondary
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }

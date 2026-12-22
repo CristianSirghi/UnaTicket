@@ -196,17 +196,17 @@
         <translation>К оплате %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="50"/>
+        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="65"/>
         <source>Enter the amount received</source>
         <translation>Введите полученную сумму</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="51"/>
+        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="66"/>
         <source>Change %1</source>
         <translation>Сдача %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="52"/>
+        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="67"/>
         <source>Short by %1</source>
         <translation>Не хватает %1</translation>
     </message>
@@ -315,14 +315,19 @@
 <context>
     <name>DestinationRow</name>
     <message>
-        <location filename="../qml/sale/components/trips/DestinationRow.qml" line="42"/>
+        <location filename="../qml/sale/components/trips/DestinationRow.qml" line="43"/>
         <source>no more departures today</source>
         <translation>сегодня больше нет рейсов</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/trips/DestinationRow.qml" line="42"/>
+        <location filename="../qml/sale/components/trips/DestinationRow.qml" line="43"/>
         <source>no departures</source>
         <translation>нет рейсов</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/trips/DestinationRow.qml" line="44"/>
+        <source>Late, %1</source>
+        <translation>Опаздывает, %1</translation>
     </message>
 </context>
 <context>
@@ -433,32 +438,32 @@
 <context>
     <name>FiscalController</name>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="56"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="59"/>
         <source>The fiscal receipt of the previous sale was not issued. Issue it before selling again.</source>
         <translation>Фискальный чек предыдущей продажи не выдан. Выдайте его перед новой продажей.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="58"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="61"/>
         <source>Choose the VAT rate in Settings &gt; Fiscal terminal before selling.</source>
         <translation>Перед продажей выберите ставку НДС в Настройки &gt; Фискальный терминал.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="60"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="63"/>
         <source>The fiscal service does not respond on this terminal. Without it no receipt can be issued.</source>
         <translation>Фискальный сервис на этом терминале не отвечает. Без него чек выдать нельзя.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="126"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="129"/>
         <source>The receipt of an earlier sale is still pending. Issue it, then call the administrator about this sale.</source>
         <translation>Чек одной из прошлых продаж ещё не выдан. Выдайте его, затем сообщите администратору об этой продаже.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="146"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="149"/>
         <source>The sale has no tickets to put on the receipt.</source>
         <translation>В продаже нет билетов для чека.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="181"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="184"/>
         <source>No VAT rate is set. Choose it in Settings &gt; Fiscal terminal, then issue the receipt.</source>
         <translation>Ставка НДС не выбрана. Выберите её в Настройки &gt; Фискальный терминал, затем выдайте чек.</translation>
     </message>
@@ -522,6 +527,11 @@
         <location filename="../qml/sale/components/trips/FrequentTiles.qml" line="53"/>
         <source>next %1</source>
         <translation>следующий %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/trips/FrequentTiles.qml" line="53"/>
+        <source>Late, %1</source>
+        <translation>Опаздывает, %1</translation>
     </message>
     <message>
         <location filename="../qml/sale/components/trips/FrequentTiles.qml" line="54"/>
@@ -894,22 +904,22 @@
         <translation>Введите пользователя и пароль</translation>
     </message>
     <message>
-        <location filename="../qml/start/LoginPage.qml" line="143"/>
+        <location filename="../qml/start/LoginPage.qml" line="144"/>
         <source>User</source>
         <translation>Пользователь</translation>
     </message>
     <message>
-        <location filename="../qml/start/LoginPage.qml" line="158"/>
+        <location filename="../qml/start/LoginPage.qml" line="159"/>
         <source>Password</source>
         <translation>Пароль</translation>
     </message>
     <message>
-        <location filename="../qml/start/LoginPage.qml" line="202"/>
+        <location filename="../qml/start/LoginPage.qml" line="203"/>
         <source>Log in</source>
         <translation>Войти</translation>
     </message>
     <message>
-        <location filename="../qml/start/LoginPage.qml" line="210"/>
+        <location filename="../qml/start/LoginPage.qml" line="211"/>
         <source>Device %1</source>
         <translation>Устройство %1</translation>
     </message>
@@ -1320,7 +1330,7 @@
         <translation>Продажа</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="162"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="163"/>
         <source>Tickets</source>
         <translation>Билеты</translation>
     </message>
@@ -1824,27 +1834,32 @@
 <context>
     <name>TripTile</name>
     <message>
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="26"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="28"/>
         <source>Suspended</source>
         <translation>Приостановлен</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="28"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="30"/>
         <source>Departed</source>
         <translation>Отправлен</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="30"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="32"/>
         <source>Full</source>
         <translation>Мест нет</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="32"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="34"/>
         <source>Not for sale</source>
         <translation>Не продаётся</translation>
     </message>
+    <message>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="36"/>
+        <source>Late</source>
+        <translation>Опаздывает</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="35"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="40"/>
         <source>%n seat(s)</source>
         <translation>
             <numerusform>%n место</numerusform>
@@ -1853,7 +1868,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="111"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="39"/>
+        <source>Late, free: %1</source>
+        <translation>Опозд., мест: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="118"/>
         <source>passport</source>
         <translation>паспорт</translation>
     </message>
@@ -1861,17 +1881,17 @@
 <context>
     <name>TripsPage</name>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="81"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="92"/>
         <source>Not updated: %1</source>
         <translation>Не обновлено: %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="182"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="193"/>
         <source>Hide departed</source>
         <translation>Скрыть ушедшие</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/TripsPage.qml" line="182"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="193"/>
         <source>%n departed</source>
         <translation>
             <numerusform>%n рейс ушёл</numerusform>
@@ -1880,12 +1900,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="226"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="238"/>
         <source>No trips to this destination on this day.</source>
         <translation>В этот день нет рейсов в это направление.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="244"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="256"/>
         <source>All trips to this destination have left today.</source>
         <translation>Сегодня все рейсы в этот пункт уже ушли.</translation>
     </message>

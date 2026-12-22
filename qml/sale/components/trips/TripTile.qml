@@ -13,8 +13,10 @@ Rectangle {
 
     // un element din răspunsul „curse” al PHP-ului
     property var trip: ({})
-    // ora a trecut (doar azi), chiar dacă baza n-a marcat-o încă „P”
+    // plecată sau trecută de limita de vânzare (o oră după orar)
     property bool departed: false
+    // ora a trecut, dar dispecerul n-a marcat plecarea: se vinde, cu avertisment
+    property bool late: false
 
     signal clicked()
 
@@ -31,13 +33,18 @@ Rectangle {
         if (!root.trip.vandabila)
             return qsTr("Not for sale")
         if (root.free === null || root.free === undefined)
-            return ""
+            return root.late ? qsTr("Late") : ""
+        // scurt: pe jumătate de ecran trebuie să încapă și numărul de locuri
+        if (root.late)
+            return qsTr("Late, free: %1").arg(root.free)
         return qsTr("%n seat(s)", "", root.free)
     }
 
     function statusColor() {
         if (!root.sellable)
             return Theme.textSecondary
+        if (root.late)
+            return Theme.warning
         return root.free !== null && root.free !== undefined && root.free <= 5
                ? Theme.warning : Theme.success
     }

@@ -196,17 +196,17 @@
         <translation>De plată %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="50"/>
+        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="65"/>
         <source>Enter the amount received</source>
         <translation>Introduceți suma primită</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="51"/>
+        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="66"/>
         <source>Change %1</source>
         <translation>Rest %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="52"/>
+        <location filename="../qml/sale/components/cash/CashDisplay.qml" line="67"/>
         <source>Short by %1</source>
         <translation>Lipsesc %1</translation>
     </message>
@@ -315,14 +315,19 @@
 <context>
     <name>DestinationRow</name>
     <message>
-        <location filename="../qml/sale/components/trips/DestinationRow.qml" line="42"/>
+        <location filename="../qml/sale/components/trips/DestinationRow.qml" line="43"/>
         <source>no more departures today</source>
         <translation>azi nu mai pleacă</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/trips/DestinationRow.qml" line="42"/>
+        <location filename="../qml/sale/components/trips/DestinationRow.qml" line="43"/>
         <source>no departures</source>
         <translation>fără curse</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/trips/DestinationRow.qml" line="44"/>
+        <source>Late, %1</source>
+        <translation>Întârzie, %1</translation>
     </message>
 </context>
 <context>
@@ -433,32 +438,32 @@
 <context>
     <name>FiscalController</name>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="56"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="59"/>
         <source>The fiscal receipt of the previous sale was not issued. Issue it before selling again.</source>
         <translation>Bonul fiscal al vânzării anterioare nu s-a emis. Emiteți-l înainte de o vânzare nouă.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="58"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="61"/>
         <source>Choose the VAT rate in Settings &gt; Fiscal terminal before selling.</source>
         <translation>Alegeți cota TVA în Setări &gt; Terminal fiscal înainte de a vinde.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="60"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="63"/>
         <source>The fiscal service does not respond on this terminal. Without it no receipt can be issued.</source>
         <translation>Serviciul fiscal nu răspunde pe acest terminal. Fără el nu se poate emite bonul.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="126"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="129"/>
         <source>The receipt of an earlier sale is still pending. Issue it, then call the administrator about this sale.</source>
         <translation>Bonul unei vânzări anterioare nu e încă emis. Emiteți-l, apoi anunțați administratorul despre această vânzare.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="146"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="149"/>
         <source>The sale has no tickets to put on the receipt.</source>
         <translation>Vânzarea nu are bilete de pus pe bon.</translation>
     </message>
     <message>
-        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="181"/>
+        <location filename="../src/payment/fiscal/fiscalcontroller.cpp" line="184"/>
         <source>No VAT rate is set. Choose it in Settings &gt; Fiscal terminal, then issue the receipt.</source>
         <translation>Cota TVA nu e aleasă. Alegeți-o în Setări &gt; Terminal fiscal, apoi emiteți bonul.</translation>
     </message>
@@ -522,6 +527,11 @@
         <location filename="../qml/sale/components/trips/FrequentTiles.qml" line="53"/>
         <source>next %1</source>
         <translation>următoarea %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/trips/FrequentTiles.qml" line="53"/>
+        <source>Late, %1</source>
+        <translation>Întârzie, %1</translation>
     </message>
     <message>
         <location filename="../qml/sale/components/trips/FrequentTiles.qml" line="54"/>
@@ -894,22 +904,22 @@
         <translation>Introduceți utilizatorul și parola</translation>
     </message>
     <message>
-        <location filename="../qml/start/LoginPage.qml" line="143"/>
+        <location filename="../qml/start/LoginPage.qml" line="144"/>
         <source>User</source>
         <translation>Utilizator</translation>
     </message>
     <message>
-        <location filename="../qml/start/LoginPage.qml" line="158"/>
+        <location filename="../qml/start/LoginPage.qml" line="159"/>
         <source>Password</source>
         <translation>Parola</translation>
     </message>
     <message>
-        <location filename="../qml/start/LoginPage.qml" line="202"/>
+        <location filename="../qml/start/LoginPage.qml" line="203"/>
         <source>Log in</source>
         <translation>Intră</translation>
     </message>
     <message>
-        <location filename="../qml/start/LoginPage.qml" line="210"/>
+        <location filename="../qml/start/LoginPage.qml" line="211"/>
         <source>Device %1</source>
         <translation>Aparat %1</translation>
     </message>
@@ -1320,7 +1330,7 @@
         <translation>Vânzare</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/SaleDetailPage.qml" line="162"/>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="163"/>
         <source>Tickets</source>
         <translation>Bilete</translation>
     </message>
@@ -1824,27 +1834,32 @@
 <context>
     <name>TripTile</name>
     <message>
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="26"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="28"/>
         <source>Suspended</source>
         <translation>Suspendată</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="28"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="30"/>
         <source>Departed</source>
         <translation>A plecat</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="30"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="32"/>
         <source>Full</source>
         <translation>Plin</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="32"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="34"/>
         <source>Not for sale</source>
         <translation>Nu se vinde</translation>
     </message>
+    <message>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="36"/>
+        <source>Late</source>
+        <translation>Întârzie</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="35"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="40"/>
         <source>%n seat(s)</source>
         <translation>
             <numerusform>%n loc</numerusform>
@@ -1853,7 +1868,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/trips/TripTile.qml" line="111"/>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="39"/>
+        <source>Late, free: %1</source>
+        <translation>Întârzie, libere: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/sale/components/trips/TripTile.qml" line="118"/>
         <source>passport</source>
         <translation>pașaport</translation>
     </message>
@@ -1861,17 +1881,17 @@
 <context>
     <name>TripsPage</name>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="81"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="92"/>
         <source>Not updated: %1</source>
         <translation>Nu s-a actualizat: %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="182"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="193"/>
         <source>Hide departed</source>
         <translation>Ascunde plecatele</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/sale/pages/TripsPage.qml" line="182"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="193"/>
         <source>%n departed</source>
         <translation>
             <numerusform>%n cursă a plecat</numerusform>
@@ -1880,12 +1900,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="226"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="238"/>
         <source>No trips to this destination on this day.</source>
         <translation>Nu sunt curse spre această destinație în această zi.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/pages/TripsPage.qml" line="244"/>
+        <location filename="../qml/sale/pages/TripsPage.qml" line="256"/>
         <source>All trips to this destination have left today.</source>
         <translation>Azi toate cursele spre această stație au plecat.</translation>
     </message>
