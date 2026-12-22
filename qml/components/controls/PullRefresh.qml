@@ -4,8 +4,9 @@ import "../../theme"
 
 // „Trage în jos ca să actualizezi”, ca în Android: lista stă pe loc, de sus coboară un cerc cu
 // săgeată care se învârte după cât tragi. Eliberat după destul drum, cere `refresh()`; cât `busy`
-// e adevărat, cercul stă jos și se rotește. Se pune peste listă (anchors.fill pe același loc) și
-// primește lista în `target`. `say()` arată scurt un mesaj sub cerc (eroare, loc pierdut).
+// e adevărat, dar cel puțin o tură întreagă, cercul stă jos și se rotește. Se pune peste listă
+// (anchors.fill pe același loc) și primește lista în `target`. `say()` arată scurt un mesaj sub
+// cerc (eroare, loc pierdut).
 Item {
     id: root
 
@@ -15,6 +16,12 @@ Item {
     // cât e trasă lista peste capăt; lista nu se mișcă (StopAtBounds), dar drumul se măsoară
     readonly property real pull: root.target ? Math.max(0, -root.target.verticalOvershoot) : 0
     property bool armed: false
+    // degetul ține lista. După eliberare, `pull` mai scade singur câteva clipe (lista se întoarce
+    // la capăt); cercul nu-l mai ascultă, altfel ar sări și săgeata s-ar învârti înapoi în goană
+    property bool held: false
+    // unghiul săgeții la ultima mișcare a degetului; de aici pornește rotirea
+    property real angle: 0
+    readonly property bool spinning: root.busy || turnTimer.running
 
     signal refresh()
 
@@ -34,39 +41,60 @@ Item {
     }
 
     onPullChanged: {
-        if (root.target && root.target.dragging)
-            root.armed = root.pull >= root.threshold
+        if (!root.held)
+            return
+        root.armed = root.pull >= root.threshold
+        root.angle = circle.drop(root.pull) / root.threshold * 270
+    }
+
+    // serverul răspunde adesea în 0,2 s: fără asta cercul doar ar clipi
+    onBusyChanged: {
+        if (root.busy)
+            turnTimer.restart()
     }
 
     Connections {
         target: root.target
 
         function onDraggingChanged() {
-            if (root.target.dragging)
+            if (root.target.dragging) {
+                if (root.spinning)
+                    return
+                slide.enabled = false
+                spinner.rotation = 0
+                root.held = true
                 return
-            if (root.armed && !root.busy)
+            }
+            // întâi animația, apoi schimbarea poziției: cercul pleacă lin de unde l-a lăsat degetul
+            slide.enabled = true
+            if (root.armed)
                 root.refresh()
             root.armed = false
+            root.held = false
         }
     }
 
     Rectangle {
         id: circle
 
-        readonly property bool shown: root.busy || root.pull > 0
+        // cât coboară cercul pentru cât s-a tras; de la un loc în jos nu mai merge
+        function drop(pull) {
+            return Math.min(pull, root.threshold * 1.3)
+        }
 
         anchors.horizontalCenter: parent.horizontalCenter
         width: 40
         height: 40
         radius: 20
         color: Theme.primary
-        visible: circle.shown || y > -height
-        y: root.busy ? 14 : Math.min(root.pull, root.threshold * 1.3) - height
-        opacity: root.busy || root.armed ? 1 : Math.min(1, 0.3 + root.pull / root.threshold)
+        visible: y > -height
+        y: root.spinning ? 14 : (root.held ? circle.drop(root.pull) : 0) - height
+        opacity: root.spinning || root.armed ? 1 : Math.min(1, 0.3 + (y + height) / root.threshold)
 
         // revine sus lin după eliberare; cât tragi, urmează degetul fără întârziere
         Behavior on y {
-            enabled: !root.target || !root.target.dragging
+            id: slide
+
             NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
         }
 
@@ -84,21 +112,17 @@ Item {
                 sourceSize.width: 44
                 sourceSize.height: 44
                 smooth: true
-                rotation: root.busy ? 0 : root.pull / root.threshold * 270
+                rotation: root.angle
             }
         }
 
         RotationAnimator {
             target: spinner
-            running: root.busy
+            running: root.spinning
             from: 0
             to: 360
-            duration: 800
+            duration: turnTimer.interval
             loops: Animation.Infinite
-            onRunningChanged: {
-                if (!running)
-                    spinner.rotation = 0
-            }
         }
     }
 
@@ -130,6 +154,13 @@ Item {
             font.pixelSize: 13 * Theme.fontScale
             color: note.danger ? Theme.danger : Theme.textPrimary
         }
+    }
+
+    // o tură întreagă a cercului
+    Timer {
+        id: turnTimer
+
+        interval: 800
     }
 
     Timer {
