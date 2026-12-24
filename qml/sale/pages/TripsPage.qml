@@ -165,7 +165,7 @@ Page {
                 anchors.rightMargin: -gap
                 clip: true
                 cellWidth: width / 2
-                cellHeight: 112 * Theme.fontScale
+                cellHeight: 132 * Theme.fontScale
                 bottomMargin: 12 + safeArea.bottom
                 model: (root.showDeparted ? root.departed : []).concat(root.upcoming)
 

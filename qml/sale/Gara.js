@@ -82,6 +82,11 @@ function routeName(s) {
     return String(s === undefined || s === null ? "" : s).replace(/\s*->\s*/g, " - ")
 }
 
+// „Urcare: Comrat”: gara din care pleacă cursa. Gol dacă serverul nu o trimite.
+function boardingText(trip) {
+    return trip && trip.urcare ? qsTr("Boarding: %1").arg(placeName(trip.urcare)) : ""
+}
+
 function money(v) {
     if (v === null || v === undefined || v === "")
         return ""

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="164" height="122" viewBox="0 0 164 122">
+  <title>Autobuz cu simbol de localizare</title>
+  <g fill="none" stroke="#C4CAD1" stroke-width="2.5"
+     stroke-linecap="round" stroke-linejoin="round">
+    <!-- Simbol de localizare -->
+    <path d="M 82,44
+             C 79,38.5 70.25,28 70.25,21
+             A 11.75,11.75 0 0 1 93.75,21
+             C 93.75,28 85,38.5 82,44 Z"/>
+    <circle cx="82" cy="21" r="5.25"/>
+
+    <!-- Conturul autobuzului, intrerupt in dreptul rotilor -->
+    <path d="M 26.5,104.5 H 17
+             Q 8,104.5 8,94.5
+             V 67
+             Q 8,55.5 19,55.5
+             H 136
+             Q 145,55.5 147.5,65.5
+             L 152,91.5
+             Q 155,104.5 143.5,104.5
+             H 134.5"/>
+    <path d="M 55.5,104.5 H 105.5"/>
+
+    <!-- Cele trei ferestre -->
+    <rect x="16.5" y="65" width="31" height="18.5" rx="4"/>
+    <rect x="51.5" y="65" width="31" height="18.5" rx="4"/>
+    <rect x="86" y="65" width="30.5" height="18.5" rx="4"/>
+
+    <!-- Parbrizul si oglinda laterala -->
+    <path d="M 148,62.5 H 122
+             Q 122.5,88.5 143,88.5
+             H 151.5"/>
+    <path d="M 146.5,62.5 H 151
+             Q 156.5,62.5 156.5,68
+             V 73.5 H 155"/>
+
+    <!-- Roti -->
+    <circle cx="41.5" cy="103.5" r="10.25"/>
+    <circle cx="120" cy="103.5" r="10.25"/>
+  </g>
+</svg>

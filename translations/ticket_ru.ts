@@ -566,6 +566,11 @@
         <source>Tomorrow</source>
         <translation>Завтра</translation>
     </message>
+    <message>
+        <location filename="../qml/sale/Gara.js" line="87"/>
+        <source>Boarding: %1</source>
+        <translation>Посадка: %1</translation>
+    </message>
 </context>
 <context>
     <name>GaraClient</name>

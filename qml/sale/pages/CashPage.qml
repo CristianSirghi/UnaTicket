@@ -9,8 +9,8 @@ import "../Cash.js" as Cash
 import "../Gara.js" as Gara
 
 // Încasarea în numerar, după pagina de vânzare: cât e de plată, calculatorul pentru suma primită,
-// restul. „Plată exactă” vinde pe loc (un sfert din vânzările de pe producție); „Confirmă”, cu
-// suma scrisă. Vânzarea o face tot SaleOrder-ul paginii de vânzare: aici doar i se dă plata, iar
+// restul. „Plată exactă” doar scrie suma de plată, ca o bancnotă atinsă; de vândut vinde numai
+// „Confirmă”. Vânzarea o face tot SaleOrder-ul paginii de vânzare: aici doar i se dă plata, iar
 // răspunsul (gata, refuz, fără răspuns) vine prin semnalele lui, ca acolo.
 Page {
     id: root
@@ -25,8 +25,6 @@ Page {
     // ce scrie pe calculator; după o bancnotă atinsă, următoarea cifră începe o sumă nouă
     property string entry: ""
     property bool fresh: false
-    // care buton a pornit vânzarea, ca rotița să fie pe el
-    property bool exactSale: false
 
     readonly property real received: Cash.value(root.entry)
     readonly property bool selling: root.order !== null && root.order.phase === "selling"
@@ -52,10 +50,9 @@ Page {
         root.fresh = true
     }
 
-    function sell(exact) {
+    function sell() {
         root.checking = false
-        root.exactSale = exact
-        root.order.sell(root.params, { type: "cash", received: exact ? root.order.total : root.received })
+        root.order.sell(root.params, { type: "cash", received: root.received })
     }
 
     background: Rectangle { color: Theme.background }
@@ -159,21 +156,20 @@ Page {
             Components.PrimaryButton {
                 text: qsTr("Exact amount")
                 secondary: true
-                busy: root.selling && root.exactSale
-                enabled: !root.selling
+                enabled: !root.selling && root.order !== null && root.order.total > 0
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                onClicked: root.sell(true)
+                onClicked: root.choose(root.order.total)
             }
 
             Components.PrimaryButton {
                 text: qsTr("Confirm")
-                busy: root.selling && !root.exactSale
+                busy: root.selling
                 enabled: !root.selling && root.order !== null
                          && Cash.enough(root.received, root.order.total)
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                onClicked: root.sell(false)
+                onClicked: root.sell()
             }
         }
 

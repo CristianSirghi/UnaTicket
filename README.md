@@ -28,7 +28,7 @@ SmartOne de aici e luat din UnaWaiter.
 | `qml/sale/pages/TripsPage.qml` | cursele spre stația aleasă: orar pe 2 coloane (`components/TripTile`) cu ora, prețul, ruta și locurile; cursele plecate strânse sus. O cursă căreia i-a trecut ora se vinde mai departe, cu „Întârzie”, până când dispecerul o marchează plecată (`P`) sau suspendată (`C`), cel mult o oră după orar (`DATIVINZSTOP` în bază). Dacă e ultima din zi, și lista destinațiilor o arată cu „Întârzie” (`intarzie` din `destinatii`). Tras în jos (`components/controls/PullRefresh`, cercul cu săgeată ca în Android) se reîncarcă fără să se golească; la fel destinațiile, locurile și „Vânzările mele” |
 | `qml/sale/pages/SeatsPage.qml` | locurile: schema 2+2 (`components/SeatMap`, `SeatButton`) cu libere, rezervate, ocupate și nevândabile, locurile în picioare separat, „Primul liber”. „Rezervat” (roșu deschis) e doar afișaj: locul ținut de o rezervare neplătită (`T1RUTABRONI.STAREA=0`, practic site-ul cât clientul plătește); nu se vinde și nu se rezervă din aplicație (decis cu Gheorghe, 19.12.2026). Culorile stărilor sunt ale lui Gheorghe, în `Theme` (`seat*`). Trasă în jos, schema se reîncarcă (casa de la birou vinde în paralel); locurile alese care între timp s-au vândut ies din selecție, cu un mesaj |
 | `qml/sale/pages/SalePage.qml` | biletele (un rând pe loc; peste 3 locuri cele fără date strânse într-un rând), reducerea și datele pasagerului într-un panou de jos, suma calculată de server, numerarul primit („Exact” din start) și restul; butoanele Numerar și Card; fără hârtie în imprimantă nu pornesc (dialog, `notices/PaperDialog.qml`). Pagina doar leagă piesele: cererile în `SaleOrder.qml`, regulile în `Passengers.js` |
-| `qml/sale/pages/CashPage.qml` | încasarea în numerar: suma primită (calculator, bancnote rapide), restul, „Plată exactă” și „Confirmă” |
+| `qml/sale/pages/CashPage.qml` | încasarea în numerar: suma primită (calculator, bancnote rapide), restul, „Plată exactă” (doar scrie suma) și „Confirmă” (vinde) |
 | `qml/sale/pages/CardPage.qml` | plata cu cardul: pașii (terminal, server, bon), anularea pe terminal când serverul refuză vânzarea |
 | `qml/sale/pages/ResultPage.qml`, `qml/sale/SalePrinting.qml` | rezultatul vânzării: restul sau plata cu cardul, apoi tipărirea (în `SalePrinting`): bonul fiscal, apoi biletele pe imprimanta nefiscală. La primul bilet care nu iese se oprește; un singur panou (`notices/PrintTroublePanel.qml`) spune ce a rămas („S-a terminat hârtia” când imprimanta n-are hârtie) și reia în ordine: bonul (retipărit dacă e deja emis), apoi biletele rămase |
 | `qml/sale/components/` | piesele paginilor de vânzare, pe subfoldere după fel: `card/` (pașii, mesajul, butoanele și plata rămasă), `cash/` (calculatorul de numerar), `buttons/` (plata, locul), `sheets/` (calendarul, pasagerul, meniul casierului `ProfileSheet`), `headers/` (casierul, cursa), `notices/` (bonul fiscal, biletul netipărit, hârtia), `tickets/` (lista, rândul, biletul tipărit, suma), `trips/` (destinațiile, cursele, schema locurilor). Paginile le importă pe toate cu același prefix, `SaleUi` |
@@ -37,6 +37,20 @@ SmartOne de aici e luat din UnaWaiter.
 | `qml/sale/SaleOrder.qml`, `Passengers.js` | vânzarea față de server (reduceri, calcul, încasare, verificare, bilet netipărit); regulile locurilor (date lipsă, rânduri, sume) |
 | `resources/icons/` | logo-ul și roata din UnaWaiter; PNG-urile proprii (autobuz, utilizator, lacăt, ochi) sunt randate din `src/*.svg` |
 | `android/` | pachet `md.una.unaticket`, `UnaTicketActivity` (WifiLock), Gradle 6.5 / AGP 4.1.3 |
+
+## Rutele terminalului
+
+Terminalul stă la șofer, în autobuz, și vinde doar pe rutele casei lui (decis cu Gheorghe, 24.12.2026):
+
+- `T0CASSA_RUTA` (casa, ruta principală) în schema `gara`; scriptul e `sql/t0cassa_ruta.sql` și se
+  rulează înainte de a pune pe server `oracle_gara.php`. O casă poate avea mai multe rute; fără
+  niciuna, terminalul nu vinde („Casa nu este legată de nicio rută”).
+- Se leagă doar ruta principală. Secundarele (același autobuz, urcare din altă gară, alt preț) au
+  `T0RUTA.CODUBAZA` = ruta principală și intră singure. Au aceeași denumire ca principala, de aceea
+  cursa arată „Urcare: …” (`urcare` din `curse`).
+- Serverul verifică ruta și la calcul, și la vânzare. Căutarea nu mai ține cont de gara casei
+  (`CASAGROUP`): secundarele țin de alte gări.
+- Aplicația doar vinde bilete: fără retur, fără marcarea plecării sau a sosirii.
 
 ## Bonul fiscal
 

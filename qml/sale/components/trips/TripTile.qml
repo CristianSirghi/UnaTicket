@@ -5,7 +5,9 @@ import "../../../theme"
 import "../../../components/controls" as Components
 import "../../Gara.js" as Gara
 
-// O cursă în orarul pe 2 coloane: ora și prețul sus, ruta întreagă dedesubt, apoi locurile.
+// O cursă în orarul pe 2 coloane: ora și prețul sus, de unde urcă pasagerul, ruta, apoi locurile.
+// Ruta principală și secundarele ei au aceeași denumire și se deosebesc doar prin gara de
+// urcare (și preț), de aceea urcarea e scrisă mai tare decât ruta.
 // Prețul și ruta diferă de la o cursă la alta (în baza de test, 65 din 165 de destinații
 // au prețuri diferite pe curse), de aceea stau pe fiecare plăcuță.
 Rectangle {
@@ -87,6 +89,16 @@ Rectangle {
                 font.bold: true
                 color: Theme.textPrimary
             }
+        }
+
+        Label {
+            visible: text !== ""
+            text: Gara.boardingText(root.trip)
+            font.pixelSize: 13 * Theme.fontScale
+            font.bold: true
+            color: Theme.textPrimary
+            elide: Text.ElideRight
+            Layout.fillWidth: true
         }
 
         Label {

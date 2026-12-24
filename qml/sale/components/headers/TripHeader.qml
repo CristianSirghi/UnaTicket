@@ -5,8 +5,8 @@ import "../../../theme"
 import "../../../components/controls" as Components
 import "../../Gara.js" as Gara
 
-// Capul paginilor de după alegerea cursei (locuri, vânzare): înapoi, „ora · stația”, ruta
-// (cu prețul, dacă showPrice) și ziua, doar când nu e azi.
+// Capul paginilor de după alegerea cursei (locuri, vânzare): înapoi, „ora · stația”, urcarea
+// (sau ruta, dacă serverul nu trimite urcarea; cu prețul, dacă showPrice) și ziua, doar când nu e azi.
 RowLayout {
     id: root
 
@@ -40,7 +40,7 @@ RowLayout {
         }
 
         Label {
-            text: Gara.placeName(Gara.routeName(root.trip.denumire))
+            text: (Gara.boardingText(root.trip) || Gara.placeName(Gara.routeName(root.trip.denumire)))
                   + (root.showPrice ? " · " + Gara.money(root.trip.pret) : "")
             font.pixelSize: 13 * Theme.fontScale
             color: Theme.textSecondary

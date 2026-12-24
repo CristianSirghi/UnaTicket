@@ -60,23 +60,27 @@ Page {
         }
 
         Image {
-            // desenul: resources/icons/src/bus.svg (autobuz din profil cu pin), randat în bus.png (960×731)
-            property real iconWidth: 170 * Theme.fontScale
-            property real iconHeight: iconWidth * (731 / 960)
+            // desenul Oxanei: resources/icons/src/bus.svg, randat în bus.png (960×714). La lățimea de 164
+            // linia are 2,5 px, cât a cerut ea; altă lățime înseamnă alt stroke-width în SVG. De
+            // aceea nu crește cu mărimea textului
+            property real iconWidth: 164
+            property real iconHeight: iconWidth * (122 / 164)
 
-            source: "qrc:/icons/bus.png"
+            source: Theme.darkMode ? "qrc:/icons/bus_dark.png" : "qrc:/icons/bus.png"
             fillMode: Image.PreserveAspectFit
             smooth: true
             mipmap: true
             Layout.preferredWidth: iconWidth
             Layout.preferredHeight: iconHeight
             Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: 36
             sourceSize.width: iconWidth * Screen.devicePixelRatio
             sourceSize.height: iconHeight * Screen.devicePixelRatio
         }
 
         Label {
             text: qsTr("Welcome")
+            Layout.topMargin: 16
             font.pixelSize: 22 * Theme.fontScale
             font.bold: true
             color: Theme.textPrimary

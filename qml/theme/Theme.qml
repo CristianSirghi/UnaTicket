@@ -30,20 +30,21 @@ QtObject {
     readonly property color paid: darkMode ? "#83A99A" : "#86A99B"
     readonly property color success: darkMode ? "#83A99A" : "#4E7465"
 
-    // Schema locurilor: culorile date de Gheorghe (18.12.2026) pentru tema deschisă; cele
-    // întunecate sunt făcute după ele. Fiecare stare: fundal, chenar, text.
+    // Schema locurilor, pentru tema deschisă: liber și ocupat de la Gheorghe (18.12.2026), verdele
+    // și roșul (ales, rezervat) din tabelul Oxanei (22.12.2026); cele întunecate sunt făcute
+    // după ele. Fiecare stare: fundal, chenar, text.
     readonly property color seatFree: darkMode ? "#1E2128" : "#FFFFFF"
     readonly property color seatFreeLine: darkMode ? "#4A5568" : "#C9D3E3"
     readonly property color seatFreeText: darkMode ? "#F0F1F3" : "#1F2A44"
-    readonly property color seatChosen: darkMode ? "#3FB06C" : "#2E9E5B"
-    readonly property color seatChosenLine: darkMode ? "#3FB06C" : "#2E9E5B"
+    readonly property color seatChosen: darkMode ? "#5CA572" : "#76B88A"
+    readonly property color seatChosenLine: darkMode ? "#76B88A" : "#5CA572"
     readonly property color seatChosenText: "#FFFFFF"
     readonly property color seatTaken: darkMode ? "#343B48" : "#C5CEDD"
     readonly property color seatTakenLine: darkMode ? "#414A5A" : "#B4BFD2"
     readonly property color seatTakenText: darkMode ? "#8C99B0" : "#5B6B86"
-    readonly property color seatReserved: darkMode ? "#4A2422" : "#F8D3CF"
-    readonly property color seatReservedLine: darkMode ? "#7A3A35" : "#EFB3AC"
-    readonly property color seatReservedText: darkMode ? "#F2A39B" : "#B3261E"
+    readonly property color seatReserved: darkMode ? "#4A2A2A" : "#F5D5D5"
+    readonly property color seatReservedLine: darkMode ? "#7A4545" : "#DDAAAA"
+    readonly property color seatReservedText: darkMode ? "#EBB0B0" : "#A34B4B"
     // Același albastru ca splash-ul Android (android/res/values/colors.xml)
     readonly property color splashBackground: "#516894"
 
