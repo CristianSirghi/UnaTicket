@@ -28,6 +28,8 @@ Item {
     function say(text, danger) {
         note.text = text
         note.danger = !!danger
+        // un mesaj lung stă cât să poată fi citit
+        noteTimer.interval = Math.max(3500, text.length * 90)
         noteTimer.restart()
     }
 

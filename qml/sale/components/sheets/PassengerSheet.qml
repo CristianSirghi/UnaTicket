@@ -12,12 +12,15 @@ Popup {
 
     property int seat: 0
     property var discounts: []
+    // reducerile n-au venit de la server: se spune și se pot cere din nou
+    property string discountsError: ""
     property bool tripPassport: false
 
     property string code: ""
     property string error: ""
 
     signal applied(int seat, var passenger)
+    signal discountsRetry()
 
     readonly property var discount: Passengers.discountFor(root.discounts, root.code)
     readonly property bool needsDoc: root.discount !== null && root.discount.cere_legitimatie
@@ -186,6 +189,31 @@ Popup {
                         }
                     }
                 }
+            }
+        }
+
+        RowLayout {
+            visible: root.discountsError !== ""
+            spacing: 10
+            Layout.fillWidth: true
+            Layout.leftMargin: 20
+            Layout.rightMargin: 20
+            Layout.topMargin: 10
+
+            Label {
+                text: qsTr("The discounts did not load: %1").arg(root.discountsError)
+                color: Theme.danger
+                font.pixelSize: 14 * Theme.fontScale
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+
+            Components.PrimaryButton {
+                text: qsTr("Reload")
+                secondary: true
+                implicitHeight: 42
+                Layout.preferredWidth: 110 * Theme.fontScale
+                onClicked: root.discountsRetry()
             }
         }
 

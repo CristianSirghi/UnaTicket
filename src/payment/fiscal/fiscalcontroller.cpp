@@ -20,10 +20,11 @@ FiscalController::FiscalController(SmartOneFiscal *client, SmartOnePrinter *prin
     , m_printer(printer)
 {
     connect(m_client, &SmartOneFiscal::fiscalDocumentCommitted, this, &FiscalController::onDocumentCommitted);
-    connect(m_client, &SmartOneFiscal::fiscalDocumentAlreadyExists, this, &FiscalController::onDocumentAlreadyExists);
+    connect(m_client, &SmartOneFiscal::fiscalDocumentUnknown, this, &FiscalController::onDocumentUnknown);
     connect(m_client, &SmartOneFiscal::fiscalPrintSuccessful, this, &FiscalController::onPrintSuccessful);
     connect(m_client, &SmartOneFiscal::fiscalPrintFailed, this, &FiscalController::onPrintFailed);
     connect(m_client, &SmartOneFiscal::fiscalSaleNotSent, this, &FiscalController::onSaleNotSent);
+    connect(m_client, &SmartOneFiscal::fiscalSaleRejected, this, &FiscalController::onSaleRejected);
     connect(m_client, &SmartOneFiscal::fiscalServiceProbed, this, &FiscalController::onServiceProbed);
     connect(m_printer, &SmartOnePrinter::availableChanged, this, &FiscalController::availabilityChanged);
 
@@ -113,8 +114,6 @@ void FiscalController::issue(const QVariantMap &sale, const QString &destName, c
         QTimer::singleShot(0, this, [this, saleId]() { emit finished(saleId, true, QString()); });
         return;
     }
-    if (busy())
-        return;
 
     if (m_pending.isValid()) {
         if (m_pending.saleId == saleId) {
@@ -154,15 +153,17 @@ void FiscalController::issue(const QVariantMap &sale, const QString &destName, c
     m_pending = p;
     m_lastDocument.clear();
     m_reportResult = true;
-    begin(true);
+    begin();
 }
 
 void FiscalController::retry()
 {
-    if (busy() || !m_pending.isValid())
+    if (!m_pending.isValid())
         return;
+    // Bonul e deja în lucru (reluat singur la pornire): pagina îi așteaptă doar rezultatul.
     m_reportResult = true;
-    begin(true);
+    if (!busy())
+        begin();
 }
 
 void FiscalController::probe()
@@ -171,7 +172,7 @@ void FiscalController::probe()
         m_client->probeFiscalService();
 }
 
-void FiscalController::begin(bool printOnConflict)
+void FiscalController::begin()
 {
     // Bonul salvat fără cotă (setarea lipsea): o completăm din setarea de acum.
     QVariantList lines;
@@ -187,6 +188,10 @@ void FiscalController::begin(bool printOnConflict)
         lines.append(line);
     }
     m_pending.lines = lines;
+
+    // Numărul se poate schimba (Setări) doar cât sigur nu există un bon cu cel vechi.
+    if (!m_pending.isCommitted() && (m_pending.sentNumber < 0 || m_pending.rejected))
+        m_pending.docNumber = nextDocNumber();
 
     // Punctul de recuperare: scris înainte ca serviciul fiscal să afle de bon.
     PendingFiscalStore::save(m_pending);
@@ -212,8 +217,12 @@ void FiscalController::begin(bool printOnConflict)
     r.department = m_pending.department;
     r.footer = QString::fromUtf8(kFooter);
 
-    m_client->ensureShiftOpen(r.employeeName, [this, r, printOnConflict]() {
-        m_client->fiscalSaleAndPrint(r, printOnConflict);
+    m_client->ensureShiftOpen(r.employeeName, [this, r]() {
+        const bool resend = m_pending.sentNumber == r.docNumber;
+        m_pending.sentNumber = r.docNumber;
+        m_pending.rejected = false;
+        PendingFiscalStore::save(m_pending);
+        m_client->fiscalSaleAndPrint(r, resend);
     });
 }
 
@@ -224,8 +233,7 @@ void FiscalController::recoverIfPending()
         return;
     qWarning("[Fiscal] reluam bonul vanzarii %d", m_pending.saleId);
     m_reportResult = false;
-    // 409 aici = bonul fusese emis și tipărit înainte de cădere: se curăță fără a-l retipări.
-    begin(false);
+    begin();
 }
 
 void FiscalController::advanceDocNumber(int used)
@@ -233,13 +241,19 @@ void FiscalController::advanceDocNumber(int used)
     setNextDocNumber(qMax(nextDocNumber(), used + 1));
 }
 
-// Doar după un bon dus la capăt (tipărit sau găsit deja emis).
-void FiscalController::clearPending()
+// Singurul loc unde un bon emis e considerat încheiat (contractul SmartOne, invarianta 1).
+void FiscalController::settle(bool printed, const QString &message)
 {
-    emit settled(m_pending.saleId, m_lastDocument, true, QString());
+    const int saleId = m_pending.saleId;
+    emit settled(saleId, m_lastDocument, printed, message);
     PendingFiscalStore::remove();
     m_pending = PendingFiscal();
     emit availabilityChanged();
+    setState(QStringLiteral("done"));
+    if (m_reportResult) {
+        m_reportResult = false;
+        emit finished(saleId, printed, message);
+    }
 }
 
 void FiscalController::setState(const QString &state, const QString &error)
@@ -276,33 +290,22 @@ void FiscalController::onDocumentCommitted(const QString &documentNumber)
     setState(QStringLiteral("printing"));
 }
 
-void FiscalController::onDocumentAlreadyExists(const QString &documentNumber)
+// Bonul există, dar nu se poate tipări de aici și nici emite din nou: vânzările merg mai departe,
+// iar istoricul arată bonul ca netipărit.
+void FiscalController::onDocumentUnknown()
 {
     if (!m_pending.isValid())
         return;
-    const int saleId = m_pending.saleId;
-    m_lastDocument = documentNumber;
+    m_lastDocument.clear();
     advanceDocNumber(m_pending.docNumber);
-    clearPending();
-    setState(QStringLiteral("done"));
-    if (m_reportResult) {
-        m_reportResult = false;
-        emit finished(saleId, true, QString());
-    }
+    settle(false, tr("The receipt was issued, but it did not print and the terminal did not give its "
+                     "number. Print it from the SmartOne app."));
 }
 
 void FiscalController::onPrintSuccessful()
 {
-    if (!m_pending.isValid())
-        return;
-    // Singurul loc unde un bon emis e considerat terminat (contractul SmartOne, invarianta 1).
-    const int saleId = m_pending.saleId;
-    clearPending();
-    setState(QStringLiteral("done"));
-    if (m_reportResult) {
-        m_reportResult = false;
-        emit finished(saleId, true, QString());
-    }
+    if (m_pending.isValid())
+        settle(true, QString());
 }
 
 void FiscalController::onPrintFailed(const QString &reason)
@@ -316,6 +319,16 @@ void FiscalController::onSaleNotSent(const QString &reason)
 {
     if (!m_pending.isValid())
         return;
+    fail(reason);
+}
+
+void FiscalController::onSaleRejected(const QString &reason)
+{
+    if (!m_pending.isValid())
+        return;
+    m_pending.sentNumber = -1;
+    m_pending.rejected = true;
+    PendingFiscalStore::save(m_pending);
     fail(reason);
 }
 

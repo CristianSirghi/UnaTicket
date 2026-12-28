@@ -55,13 +55,9 @@ int main(int argc, char *argv[])
     NetworkWatch networkWatch;
     SaleHistory saleHistory;
 
-    // Bonul fiscal al fiecărei vânzări: numărul lui îl știe doar acest aparat (istoricul îl arată).
-    QObject::connect(&fiscalController, &FiscalController::finished, &saleHistory,
-                     [&saleHistory, &fiscalController](int saleId, bool ok, const QString &message) {
-                         if (fiscalController.required())
-                             saleHistory.noteFiscal(saleId, fiscalController.documentNumber(), ok, message);
-                     });
-    // Și bonurile reluate singure la pornire (fără `finished`): altfel istoricul nu află de ele.
+    // Bonul fiscal al fiecărei vânzări, cerut de pagină sau reluat singur la pornire: numărul lui îl
+    // știe doar acest aparat (istoricul îl arată). O vânzare refuzată înainte de a începe bonul nu se
+    // notează: rămâne „fără bon” și i se poate emite din istoric.
     QObject::connect(&fiscalController, &FiscalController::settled, &saleHistory,
                      [&saleHistory, &fiscalController](int saleId, const QString &document,
                                                        bool printed, const QString &message) {
@@ -74,6 +70,8 @@ int main(int argc, char *argv[])
                          if (!ok)
                              appLog.report(QStringLiteral("APP_PRINT_SMARTONE"), tag, 0, reason);
                      });
+
+    QObject::connect(&cardPayment, &CardPayment::noted, &saleHistory, &SaleHistory::note);
 
     int exitCode = 0;
     {

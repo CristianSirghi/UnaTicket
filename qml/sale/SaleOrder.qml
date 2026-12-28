@@ -11,6 +11,9 @@ QtObject {
     readonly property var payTypes: ({ cash: 1, card: 2 })
 
     property var discounts: []
+    // de ce n-au venit reducerile; fără el lista goală ar părea „cursa n-are reduceri”
+    property string discountsError: ""
+    property string discountsTrip: ""
 
     property real total: 0
     property var details: ({})
@@ -34,6 +37,7 @@ QtObject {
     property int saleReq: 0
     property int opReq: 0
     property int unprintedReq: 0
+    property int unprintedCheckReq: 0
     property int pingReq: 0
 
     // Înainte de plata cu cardul: serverul răspunde? (reach)
@@ -44,18 +48,22 @@ QtObject {
     // închide pagina în mijlocul anulării. O dă mai departe la ieșire (releaseReload).
     property bool holdReload: false
     property string heldReload: ""
+    property string heldMessage: ""
 
     signal saleDone(var result)
     // Serverul a spus sigur că vânzarea nu s-a înregistrat (refuz, sau „nu există” la verificare).
-    // La card banii sunt deja luați: pagina de card anulează plata pe terminal.
-    signal saleRefused(string message)
+    // checked: răspunsul e de la verificare („operatie”), nu de la cererea de vânzare.
+    // La card banii sunt deja luați: pagina de card retrimite vânzarea sau anulează plata.
+    signal saleRefused(string message, bool checked)
     signal reprintRequested(var ticket)
-    // Locul sau cursa nu mai sunt valabile: pagina de dinainte se reîncarcă.
-    signal reloadRequested(string what)
+    // Locul sau cursa nu mai sunt valabile: pagina de dinainte se reîncarcă și spune de ce.
+    signal reloadRequested(string what, string message)
     // Serverul a schimbat suma: pagina recalculează.
     signal recalcNeeded()
 
     function loadDiscounts(codu) {
+        root.discountsTrip = codu
+        root.discountsError = ""
         root.discountsReq = gara.get("inlesniri", { codu: codu })
     }
 
@@ -133,11 +141,13 @@ QtObject {
         root.saleReq = gara.post("vanzare", body)
     }
 
-    function requestReload(what) {
-        if (root.holdReload)
+    function requestReload(what, message) {
+        if (root.holdReload) {
             root.heldReload = what
-        else
-            root.reloadRequested(what)
+            root.heldMessage = message
+        } else {
+            root.reloadRequested(what, message)
+        }
     }
 
     // false dacă nu era nimic de reîncărcat (pagina de card se închide singură).
@@ -147,7 +157,7 @@ QtObject {
         root.heldReload = ""
         if (what === "")
             return false
-        root.reloadRequested(what)
+        root.reloadRequested(what, root.heldMessage)
         return true
     }
 
@@ -191,6 +201,12 @@ QtObject {
         root.unprintedReq = gara.get("netiparit")
     }
 
+    // La întoarcerea pe pagină: biletul rămas poate a ieșit între timp.
+    function checkUnprinted() {
+        if (root.unprintedCode !== "")
+            root.unprintedCheckReq = gara.get("netiparit")
+    }
+
     function handleCalc(ok, data, message) {
         root.calcBusy = false
         if (ok) {
@@ -209,12 +225,15 @@ QtObject {
         if (data && data.netiparit)
             root.unprintedCode = data.netiparit
         if (data && data.reincarca)
-            root.requestReload(data.reincarca)
+            root.requestReload(data.reincarca, message)
     }
 
     function handleSale(ok, data, message) {
-        if (ok) {
+        if (ok && Number(data.id) > 0) {
             root.done(data)
+        } else if (ok) {
+            // aceeași vânzare trimisă a doua oară: serverul spune doar în ce stare e
+            root.handleOperation(ok, data, message)
         } else if (data && (data.fara_raspuns || data.stare === "inceput")) {
             // fără răspuns, sau aceeași vânzare e încă în lucru pe server: nu e un refuz
             root.phase = "unknown"
@@ -224,11 +243,11 @@ QtObject {
             saleLog.note(root.opId, { stare: "esuat", mesaj: message })
             root.phase = "edit"
             root.saleError = message
-            root.saleRefused(message)
+            root.saleRefused(message, false)
             if (data && data.netiparit)
                 root.unprintedCode = data.netiparit
             if (data && data.reincarca)
-                root.requestReload(data.reincarca)
+                root.requestReload(data.reincarca, message)
             else if (data && data.suma_noua !== undefined)
                 root.recalcNeeded()
         }
@@ -244,12 +263,12 @@ QtObject {
             root.phase = "unknown"
             root.saleError = qsTr("The server is still processing the sale. Check again in a few seconds.")
         } else {
-            // nu a ajuns în bază: se poate încerca din nou, cu alt id
+            // nu a ajuns în bază: se poate încerca din nou. Id-ul rămâne: dacă prima cerere ajunge
+            // totuși mai târziu, serverul nu vinde de două ori
             saleLog.note(root.opId, { stare: "esuat", mesaj: data.mesaj || "" })
-            root.opId = ""
             root.phase = "edit"
             root.saleError = data.mesaj ? data.mesaj : qsTr("The sale was not recorded. You can try again.")
-            root.saleRefused(root.saleError)
+            root.saleRefused(root.saleError, true)
         }
     }
 
@@ -260,6 +279,8 @@ QtObject {
             if (requestId === root.discountsReq) {
                 if (ok)
                     root.discounts = data.inlesniri
+                else
+                    root.discountsError = message
             } else if (requestId === root.calcReq) {
                 root.handleCalc(ok, data, message)
             } else if (requestId === root.saleReq) {
@@ -275,6 +296,12 @@ QtObject {
                     root.unprintedCode = ""
                 else
                     root.saleError = message
+            } else if (requestId === root.unprintedCheckReq) {
+                if (ok && !data.bilet) {
+                    root.unprintedCode = ""
+                    // suma nu s-a putut calcula cât biletul era netipărit
+                    root.recalcNeeded()
+                }
             }
         }
     }

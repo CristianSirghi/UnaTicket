@@ -82,7 +82,7 @@ Page {
                 text: qsTr("Today")
                 checked: root.dayOffset === 0
                 Layout.fillWidth: true
-                Layout.preferredWidth: 1
+                Layout.preferredWidth: Theme.fontScale > 1 ? implicitWidth : 1
                 onClicked: history.setDay(Gara.today())
             }
 
@@ -90,7 +90,7 @@ Page {
                 text: qsTr("Yesterday")
                 checked: root.dayOffset === -1
                 Layout.fillWidth: true
-                Layout.preferredWidth: 1
+                Layout.preferredWidth: Theme.fontScale > 1 ? implicitWidth : 1
                 onClicked: history.setDay(Gara.addDays(Gara.today(), -1))
             }
 
@@ -99,7 +99,7 @@ Page {
                 checked: root.dayOffset < -1
                 iconSource: "qrc:/icons/calendar.png"
                 Layout.fillWidth: true
-                Layout.preferredWidth: 1
+                Layout.preferredWidth: Theme.fontScale > 1 ? implicitWidth : 1
                 onClicked: daySheet.open()
             }
         }

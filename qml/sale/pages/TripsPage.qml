@@ -28,6 +28,8 @@ Page {
     // cererea pornită singură (AutoRefresh): fără cerc, iar o nereușită nu se anunță
     property bool silent: false
     property string errorText: ""
+    // de ce s-a întors vânzarea aici (cursa nu se mai vinde); se spune după reîncărcare
+    property string notice: ""
     property bool showDeparted: false
     // cât se mai vinde după ora din orar: regula bazei (T1RUTA_M.DATIVINZSTOP = ora + 1 h).
     // Serverul n-o mai trimite după aceea; aici contează pentru lista rămasă deschisă
@@ -75,6 +77,11 @@ Page {
         root.request()
     }
 
+    function reloadFor(message) {
+        root.notice = message
+        root.refresh()
+    }
+
     function request() {
         root.silent = false
         fresh.mark()
@@ -118,6 +125,9 @@ Page {
             root.refreshing = false
             root.silent = false
             root.now = new Date()
+            if (root.notice !== "")
+                pull.say(root.notice, true)
+            root.notice = ""
             if (ok) {
                 root.show(data.curse, silent)
                 root.errorText = ""

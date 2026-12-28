@@ -79,6 +79,7 @@ bool CardPayment::start(const QString &payId, double amount, const QString &labe
     p.sale = sale;
     // Fără fișierul salvat nu se ia niciun ban: după o repornire plata s-ar pierde.
     if (!PendingCardStore::save(p)) {
+        note(payId, QStringLiteral("refuzat"), QString());
         setState(QStringLiteral("failed"), tr("The card payment could not be saved on the terminal. Try again."));
         return false;
     }
@@ -156,6 +157,16 @@ void CardPayment::savePhase(const QString &phase)
         qWarning("[Card] plata %s: faza %s nu s-a salvat", qPrintable(m_pending.payId), qPrintable(phase));
 }
 
+void CardPayment::note(const QString &payId, const QString &card, const QString &message)
+{
+    QVariantMap fields { { QStringLiteral("card"), card }, { QStringLiteral("mesaj"), message } };
+    if (card == QLatin1String("refuzat"))
+        fields.insert(QStringLiteral("stare"), QStringLiteral("esuat"));
+    if (card == QLatin1String("aprobat"))
+        fields.insert(QStringLiteral("rrn"), m_pending.rrn);
+    emit noted(payId, fields);
+}
+
 void CardPayment::clearPending()
 {
     m_pollTimer.stop();
@@ -187,9 +198,11 @@ void CardPayment::onDispatched(const QString &id, bool reached, const QString &m
     if (!reached) {
         // Payment Core n-a primit cererea: nu s-a luat (sau anulat) nimic.
         if (m_state == QLatin1String(kCharging)) {
+            note(m_pending.payId, QStringLiteral("refuzat"), message);
             clearPending();
             setState(QStringLiteral("failed"), message);
         } else if (m_state == QLatin1String(kCancelling)) {
+            note(m_pending.payId, QStringLiteral("neanulat"), message);
             savePhase(QString::fromLatin1(kCancelFailed));
             setState(QString::fromLatin1(kCancelFailed), message);
         }
@@ -210,11 +223,13 @@ void CardPayment::onApproved(const QString &id, const QJsonObject &data)
         m_pending.authCode = data.value(QStringLiteral("auth")).toString();
         m_pending.cardNumber = data.value(QStringLiteral("card_num")).toString();
         savePhase(QString::fromLatin1(kApproved));
+        note(m_pending.payId, QStringLiteral("aprobat"), QString());
         qInfo("[Card] plata %s aprobata, RRN %s", qPrintable(id), qPrintable(m_pending.rrn));
         setState(QString::fromLatin1(kApproved));
     } else if (m_state == QLatin1String(kCancelling)) {
         qInfo("[Card] plata %s anulata", qPrintable(m_pending.payId));
         const QString reason = m_pending.reason;
+        note(m_pending.payId, QStringLiteral("anulat"), reason);
         clearPending();
         setState(QStringLiteral("cancelled"), reason);
     }
@@ -227,9 +242,11 @@ void CardPayment::onFailed(const QString &id, const QString &message)
         return;
     qWarning("[Card] %s esuata: %s", qPrintable(id), qPrintable(message));
     if (m_state == QLatin1String(kCharging)) {
+        note(m_pending.payId, QStringLiteral("refuzat"), message);
         clearPending();
         setState(QStringLiteral("failed"), message);
     } else if (m_state == QLatin1String(kCancelling)) {
+        note(m_pending.payId, QStringLiteral("neanulat"), message);
         savePhase(QString::fromLatin1(kCancelFailed));
         setState(QString::fromLatin1(kCancelFailed), message);
     }

@@ -16,8 +16,9 @@ class SmartOnePrinter;
 // poate fi luat între timp, iar un bon fără vânzare ar cere un bon de retur), abia apoi bonul.
 // Deci din clipa în care începe bonul, vânzarea există: bonul trebuie dus la capăt oricând,
 // chiar și după ce aplicația a fost omorâtă. De aceea pending_fiscal.json se scrie înainte de
-// serviciul fiscal și se șterge într-un singur loc, după confirmarea tipăririi (sau la 409 în
-// recuperare, când bonul era deja emis).
+// serviciul fiscal și se șterge într-un singur loc (settle), după confirmarea tipăririi. Un bon
+// găsit deja emis la reluare (409) se tipărește: tipărirea se cere abia după ce numărul lui e pe
+// disc, deci fără număr pe disc nu a fost cerută niciodată.
 //
 // O vânzare nouă e oprită cât timp există un bon neterminat (ready = false), ca la biletul
 // netipărit.
@@ -95,17 +96,18 @@ private:
     enum Service { Unknown, Available, Unavailable };
 
     void setState(const QString &state, const QString &error = QString());
-    void begin(bool printOnConflict);
+    void begin();
     void recoverIfPending();
     void advanceDocNumber(int used);
-    void clearPending();
+    void settle(bool printed, const QString &message);
     void fail(const QString &reason);
 
     void onDocumentCommitted(const QString &documentNumber);
-    void onDocumentAlreadyExists(const QString &documentNumber);
+    void onDocumentUnknown();
     void onPrintSuccessful();
     void onPrintFailed(const QString &reason);
     void onSaleNotSent(const QString &reason);
+    void onSaleRejected(const QString &reason);
     void onServiceProbed(bool available);
 
     SmartOneFiscal *m_client = nullptr;

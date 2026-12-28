@@ -34,9 +34,10 @@ Page {
 
     readonly property bool tripPassport: root.trip.pasaport === true
     readonly property string missing: Passengers.missing(root.passengers, order.discounts, root.tripPassport)
-    readonly property bool editable: order.phase === "edit"
-    // cât se așteaptă răspunsul la „Verifică vânzarea”, nici butonul „Înapoi” al terminalului nu iese
-    readonly property bool locked: order.phase === "selling"
+    readonly property bool editable: order.phase === "edit" && !order.reaching
+    // cât se vinde, nu se știe dacă s-a vândut sau pornește plata cu cardul, nici butonul „Înapoi” al
+    // terminalului nu iese
+    readonly property bool locked: !root.editable
 
     signal backRequested()
     signal saleDone(var result)
@@ -48,7 +49,7 @@ Page {
     // Cardul bonului fiscal: casierul alege cota TVA sau verifică serviciul.
     signal fiscalSettingsRequested()
     // Locul sau cursa nu mai sunt valabile: pagina de dinainte se reîncarcă.
-    signal reloadRequested(string what)
+    signal reloadRequested(string what, string message)
 
     function saleParams() {
         var list = root.passengers.filter(Passengers.hasData)
@@ -101,6 +102,9 @@ Page {
         root.calculate()
     }
 
+    // înapoi de la retipărire: cardul „bilet netipărit” dispare singur dacă biletul a ieșit
+    StackView.onActivated: order.checkUnprinted()
+
     background: Rectangle { color: Theme.background }
 
     // fără hârtie nu se încasează: bonul și biletele n-ar ieși
@@ -114,7 +118,7 @@ Page {
 
         onSaleDone: root.saleDone(result)
         onReprintRequested: root.reprintRequested(ticket)
-        onReloadRequested: root.reloadRequested(what)
+        onReloadRequested: root.reloadRequested(what, message)
         onRecalcNeeded: root.calculate()
     }
 
@@ -122,7 +126,9 @@ Page {
         id: sheet
 
         discounts: order.discounts
+        discountsError: order.discountsError
         tripPassport: root.tripPassport
+        onDiscountsRetry: order.loadDiscounts(order.discountsTrip)
         onApplied: function (seat, passenger) { root.setPassenger(seat, passenger) }
     }
 
@@ -136,7 +142,7 @@ Page {
             trip: root.trip
             destName: root.destName
             day: root.day
-            backEnabled: order.phase !== "selling"
+            backEnabled: !root.locked
             Layout.fillWidth: true
             Layout.leftMargin: 16
             Layout.rightMargin: 16
@@ -162,7 +168,6 @@ Page {
             contentWidth: width
             contentHeight: content.height + 12
             clip: true
-            interactive: root.editable
 
             ColumnLayout {
                 id: content
@@ -179,6 +184,8 @@ Page {
 
                 SaleUi.CardPendingCard {
                     visible: card.hasPending
+                    // vânzarea reluată are nevoie de bon: cât altul e neterminat, așteaptă
+                    enabled: fiscal.ready && root.editable
                     Layout.fillWidth: true
                     onResolveRequested: root.cardRequested(order, root.saleParams(), true)
                 }
@@ -213,25 +220,32 @@ Page {
                     Layout.topMargin: 4
                     onRetryRequested: root.calculate()
                 }
-
-                Label {
-                    visible: order.saleError !== ""
-                    text: order.saleError
-                    color: order.phase === "unknown" ? Theme.warning : Theme.danger
-                    wrapMode: Text.WordWrap
-                    Layout.fillWidth: true
-                }
-
-                // Vânzarea trimisă fără răspuns: NU se vinde din nou, se întreabă serverul.
-                Label {
-                    visible: order.phase === "unknown"
-                    text: qsTr("It is not known whether the sale was recorded. Do not sell again: check it first.")
-                    color: Theme.warning
-                    font.bold: true
-                    wrapMode: Text.WordWrap
-                    Layout.fillWidth: true
-                }
             }
+        }
+
+        // lângă butoane, nu în lista de deasupra: la multe bilete eroarea ar rămâne sub marginea ei
+        Label {
+            visible: order.saleError !== ""
+            text: order.saleError
+            color: order.phase === "unknown" ? Theme.warning : Theme.danger
+            wrapMode: Text.WordWrap
+            Layout.fillWidth: true
+            Layout.leftMargin: 16
+            Layout.rightMargin: 16
+            Layout.topMargin: 6
+        }
+
+        // Vânzarea trimisă fără răspuns: NU se vinde din nou, se întreabă serverul.
+        Label {
+            visible: order.phase === "unknown"
+            text: qsTr("It is not known whether the sale was recorded. Do not sell again: check it first.")
+            color: Theme.warning
+            font.bold: true
+            wrapMode: Text.WordWrap
+            Layout.fillWidth: true
+            Layout.leftMargin: 16
+            Layout.rightMargin: 16
+            Layout.topMargin: 6
         }
 
         // plata: Card și Numerar, egale; după o vânzare fără răspuns, doar verificarea

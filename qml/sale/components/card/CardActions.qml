@@ -30,8 +30,9 @@ ColumnLayout {
         onClicked: root.page.order.checkSale()
     }
 
+    // plata reluată după repornire nu e a biletelor de pe pagina de vânzare: nu se încearcă din nou
     Components.PrimaryButton {
-        visible: root.cs === "failed"
+        visible: root.cs === "failed" && !root.page.recover
         text: qsTr("Try again")
         busy: root.page.order.reaching
         Layout.fillWidth: true
@@ -60,7 +61,8 @@ ColumnLayout {
     Components.PrimaryButton {
         visible: root.cs === "failed" || root.cs === "cancelled"
         text: qsTr("Back to sale")
-        secondary: root.cs === "failed"
+        secondary: root.cs === "failed" && !root.page.recover
+        enabled: !root.page.locked
         Layout.fillWidth: true
         onClicked: root.page.leave()
     }

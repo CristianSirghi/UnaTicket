@@ -8,6 +8,8 @@ Item {
 
     property string title: ""
 
+    property bool backEnabled: true
+
     property Component trailing: null
 
     signal backRequested()
@@ -25,6 +27,7 @@ Item {
 
         BackButton {
             color: Theme.textPrimary
+            enabled: root.backEnabled
             onClicked: root.backRequested()
         }
 

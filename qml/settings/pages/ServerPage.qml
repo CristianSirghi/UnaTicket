@@ -17,8 +17,17 @@ Page {
     signal backRequested()
 
     function save() {
-        gara.serverUrl = urlField.text
-        gara.deviceName = deviceField.text
+        // întâi citite amândouă, apoi scrise: prima scriere închide sesiunea
+        var url = urlField.text
+        var device = deviceField.text
+        gara.serverUrl = url
+        gara.deviceName = device
+    }
+
+    // săgeata din pagină și butonul „Înapoi” al terminalului (main.qml) salvează la fel
+    function goBack() {
+        root.save()
+        root.backRequested()
     }
 
     function check() {
@@ -32,10 +41,7 @@ Page {
 
     header: Components.PageHeader {
         title: qsTr("Server settings")
-        onBackRequested: {
-            root.save()
-            root.backRequested()
-        }
+        onBackRequested: root.goBack()
     }
 
     Connections {

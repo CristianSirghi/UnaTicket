@@ -10,24 +10,40 @@ import "../components" as SettingsUi
 Page {
     id: root
 
+    // numărul afișat; se salvează doar dacă a fost schimbat, altfel contorul (care crește la
+    // fiecare bon) s-ar putea da înapoi
+    property string shownNumber: ""
+
     signal backRequested()
+
+    // Câmpurile nu sunt legate de `fiscal`: orice setare schimbată ar șterge ce se scrie în ele.
+    function show() {
+        root.shownNumber = String(fiscal.nextDocNumber)
+        departmentField.text = fiscal.department
+        docField.text = root.shownNumber
+    }
 
     function save() {
         fiscal.department = departmentField.text
         var n = parseInt(docField.text, 10)
-        if (n > 0)
+        if (n > 0 && docField.text !== root.shownNumber)
             fiscal.nextDocNumber = n
-        docField.text = String(fiscal.nextDocNumber)
+        root.show()
     }
+
+    // săgeata din pagină și butonul „Înapoi” al terminalului (main.qml) salvează la fel
+    function goBack() {
+        root.save()
+        root.backRequested()
+    }
+
+    Component.onCompleted: root.show()
 
     background: Rectangle { color: Theme.background }
 
     header: Components.PageHeader {
         title: qsTr("Fiscal terminal")
-        onBackRequested: {
-            root.save()
-            root.backRequested()
-        }
+        onBackRequested: root.goBack()
     }
 
     Flickable {
@@ -74,7 +90,6 @@ Page {
             Components.FormField {
                 id: departmentField
 
-                text: fiscal.department
                 inputMethodHints: Qt.ImhNoPredictiveText
                 Layout.fillWidth: true
             }
@@ -88,7 +103,6 @@ Page {
             Components.FormField {
                 id: docField
 
-                text: String(fiscal.nextDocNumber)
                 inputMethodHints: Qt.ImhDigitsOnly
                 validator: IntValidator { bottom: 1 }
                 Layout.fillWidth: true

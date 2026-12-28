@@ -13,7 +13,7 @@ Rectangle {
 
     signal clicked()
 
-    implicitWidth: row.implicitWidth + 24
+    implicitWidth: label.implicitWidth + (row.hasIcon ? 22 : 0) + 24
     implicitHeight: 34
     radius: 17
     color: root.checked ? Theme.primary : Theme.surface
@@ -22,11 +22,14 @@ Rectangle {
     Row {
         id: row
 
+        readonly property bool hasIcon: root.iconSource !== "" && !root.checked
+
         anchors.centerIn: parent
         spacing: 6
 
         Image {
-            visible: root.iconSource !== "" && !root.checked
+            // la text mare iconul face loc numelui
+            visible: row.hasIcon && label.implicitWidth + 22 + 16 <= root.width
             source: root.iconSource
             width: 16
             height: 16
@@ -36,6 +39,10 @@ Rectangle {
         }
 
         Label {
+            id: label
+
+            width: Math.min(implicitWidth, root.width - 16)
+            elide: Text.ElideRight
             text: root.text
             font.pixelSize: 13 * Theme.fontScale
             font.bold: root.checked

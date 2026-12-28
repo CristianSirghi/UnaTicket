@@ -5,6 +5,7 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSaveFile>
 #include <QStandardPaths>
 
 namespace {
@@ -37,22 +38,12 @@ bool PendingCardStore::save(const PendingCard &data)
 
     const QByteArray json = QJsonDocument(obj).toJson(QJsonDocument::Compact);
 
-    // Temp + rename: fișierul final e ori complet vechi, ori complet nou.
-    const QString target = filePath();
-    const QString tmp = target + QStringLiteral(".tmp");
-    QFile f(tmp);
-    if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate))
+    // QSaveFile: fișierul e mereu ori complet vechi, ori complet nou, nicio clipă lipsă.
+    QSaveFile f(filePath());
+    if (!f.open(QIODevice::WriteOnly))
         return false;
-    if (f.write(json) != json.size()) {
-        f.close();
-        f.remove();
-        return false;
-    }
-    f.flush();
-    f.close();
-    if (QFile::exists(target))
-        QFile::remove(target);
-    return QFile::rename(tmp, target);
+    f.write(json);
+    return f.commit();
 }
 
 bool PendingCardStore::load(PendingCard &out)

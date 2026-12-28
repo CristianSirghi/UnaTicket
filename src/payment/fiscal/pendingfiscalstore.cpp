@@ -6,6 +6,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSaveFile>
 #include <QStandardPaths>
 
 QString PendingFiscalStore::filePath()
@@ -20,6 +21,8 @@ bool PendingFiscalStore::save(const PendingFiscal &data)
     QJsonObject obj;
     obj[QStringLiteral("saleId")] = data.saleId;
     obj[QStringLiteral("docNumber")] = data.docNumber;
+    obj[QStringLiteral("sentNumber")] = data.sentNumber;
+    obj[QStringLiteral("rejected")] = data.rejected;
     obj[QStringLiteral("payType")] = data.payType;
     obj[QStringLiteral("total")] = data.total;
     obj[QStringLiteral("received")] = data.received;
@@ -34,26 +37,12 @@ bool PendingFiscalStore::save(const PendingFiscal &data)
 
     const QByteArray json = QJsonDocument(obj).toJson(QJsonDocument::Compact);
 
-    // Temp + rename atomic: fișierul final e ori complet vechi, ori complet nou.
-    const QString target = filePath();
-    const QString tmp = target + QStringLiteral(".tmp");
-
-    QFile f(tmp);
-    if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate))
+    // QSaveFile: fișierul e mereu ori complet vechi, ori complet nou, nicio clipă lipsă.
+    QSaveFile f(filePath());
+    if (!f.open(QIODevice::WriteOnly))
         return false;
-    if (f.write(json) != json.size()) {
-        f.close();
-        f.remove();
-        return false;
-    }
-    f.flush();
-    f.close();
-
-    // QFile::rename nu suprascrie pe Windows, deci ștergem ținta întâi.
-    if (QFile::exists(target))
-        QFile::remove(target);
-
-    return QFile::rename(tmp, target);
+    f.write(json);
+    return f.commit();
 }
 
 bool PendingFiscalStore::load(PendingFiscal &out)
@@ -73,6 +62,9 @@ bool PendingFiscalStore::load(PendingFiscal &out)
     const QJsonObject obj = doc.object();
     out.saleId = obj.value(QStringLiteral("saleId")).toInt(-1);
     out.docNumber = obj.value(QStringLiteral("docNumber")).toInt(-1);
+    // Fișier din versiunea veche: nu se știe dacă a plecat, deci se consideră trimis.
+    out.sentNumber = obj.value(QStringLiteral("sentNumber")).toInt(out.docNumber);
+    out.rejected = obj.value(QStringLiteral("rejected")).toBool();
     out.payType = obj.value(QStringLiteral("payType")).toString();
     out.total = obj.value(QStringLiteral("total")).toDouble();
     out.received = obj.value(QStringLiteral("received")).toDouble();

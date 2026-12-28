@@ -1,11 +1,14 @@
 #include "smartonefiscal.h"
 
+#include <QIODevice>
 #include <QJsonDocument>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QTimer>
 #include <QUrl>
+
+#include <cstring>
 
 #include "fiscaltext.h"
 #include "smartoneresponse.h"
@@ -25,6 +28,41 @@ const int kPrintCheckTimeoutMs = 20000;
 // din nou: serviciul nu a primit încă nimic, deci nu poate ieși un bon dublu.
 const int kServiceRetryMs = 2000;
 const int kServiceRetryAttempts = 60; // ~2 minute
+
+// Corpul cererii /sale, care nu se poate citi a doua oară. Când legătura se rupe înainte de răspuns,
+// Qt retrimite singur cererea, chiar și POST: bonul abia emis ar răspunde 409 și ar părea al altcuiva.
+// Așa Qt dă eroare, iar reluarea o facem noi, știind că numărul a mai fost trimis. Nu QBuffer: pe el
+// Qt îl recunoaște și îi copiază datele, deci tot l-ar retrimite.
+class OneShotBody : public QIODevice
+{
+public:
+    OneShotBody(const QByteArray &data, QObject *parent)
+        : QIODevice(parent)
+        , m_data(data)
+    {
+        open(QIODevice::ReadOnly | QIODevice::Unbuffered);
+    }
+
+    qint64 size() const override { return m_data.size(); }
+    bool seek(qint64 position) override { return position == pos() && QIODevice::seek(position); }
+
+protected:
+    qint64 readData(char *out, qint64 maxSize) override
+    {
+        const qint64 n = qMin(maxSize, m_data.size() - m_read);
+        if (n <= 0)
+            return -1;
+        memcpy(out, m_data.constData() + m_read, size_t(n));
+        m_read += n;
+        return n;
+    }
+
+    qint64 writeData(const char *, qint64) override { return -1; }
+
+private:
+    const QByteArray m_data;
+    qint64 m_read = 0;
+};
 
 } // namespace
 
@@ -145,15 +183,17 @@ void SmartOneFiscal::openShift(const QString &employeeName, const std::function<
     });
 }
 
-void SmartOneFiscal::fiscalSaleAndPrint(const FiscalReceipt &receipt, bool printOnConflict)
+void SmartOneFiscal::fiscalSaleAndPrint(const FiscalReceipt &receipt, bool resend)
 {
     const QJsonObject root = FiscalPayload::sale(receipt);
-    const int payId = receipt.docNumber;
+    const int docNumber = receipt.docNumber;
 
     QNetworkRequest req { QUrl(QString(kFiscalBase) + "/sale") };
     req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
 
-    QNetworkReply *reply = m_network->post(req, QJsonDocument(root).toJson(QJsonDocument::Compact));
+    auto *body = new OneShotBody(QJsonDocument(root).toJson(QJsonDocument::Compact), this);
+    QNetworkReply *reply = m_network->post(req, body);
+    body->setParent(reply);
 
     QTimer::singleShot(kFiscalSaleTimeoutMs, reply, [reply]() {
         if (reply && reply->isRunning()) {
@@ -162,7 +202,7 @@ void SmartOneFiscal::fiscalSaleAndPrint(const FiscalReceipt &receipt, bool print
         }
     });
 
-    connect(reply, &QNetworkReply::finished, this, [this, reply, payId, printOnConflict]() {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, receipt, docNumber, resend]() {
         const bool timedOut = reply->property("fiscalSaleTimedOut").toBool();
         const QString netError = (reply->error() != QNetworkReply::NoError)
             ? reply->errorString() : QString();
@@ -170,28 +210,25 @@ void SmartOneFiscal::fiscalSaleAndPrint(const FiscalReceipt &receipt, bool print
         const int httpStatus = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
         reply->deleteLater();
 
-        // 409 = documentul există deja (reluare): trecem la tipărire, fără re-emitere.
+        // 409 = există deja un document cu acest docNumber.
         if (httpStatus == 409) {
-            QString doc = QJsonDocument::fromJson(response)
+            if (!resend) {
+                qWarning("[SmartOne] 409 la primul bon cu docNumber %d: numarul e al altui bon", docNumber);
+                emit fiscalSaleRejected(tr("Document number %1 is already used by another receipt. Set a "
+                                           "larger number in Settings > Fiscal terminal, then issue the "
+                                           "receipt again.").arg(docNumber));
+                return;
+            }
+
+            const QString doc = QJsonDocument::fromJson(response)
                 .object().value(QStringLiteral("data")).toObject()
                 .value(QStringLiteral("document_number")).toString().trimmed();
 
-            if (doc.isEmpty())
-                doc = m_lastDocumentNumber.trimmed();
-
             if (doc.isEmpty()) {
-                // isCommitted() cere un număr nevid, altfel recuperarea ar retrimite /sale la
-                // nesfârșit. De verificat pe terminal dacă SmartOne trimite numărul în corpul lui
-                // 409.
-                doc = QString::number(payId);
-                qWarning("[SmartOne] 409 fara document_number: folosim payId %d "
-                         "ca marcaj - numarul fiscal real ramane necunoscut", payId);
-            }
-
-            m_lastDocumentNumber = doc;
-
-            if (!printOnConflict) {
-                emit fiscalDocumentAlreadyExists(doc);
+                // docNumber nu e numărul documentului (contorul nostru e la 20, bonurile la 2637):
+                // tipărit în locul lui, ar ieși bonul altei vânzări.
+                qWarning("[SmartOne] 409 fara document_number pentru docNumber %d", docNumber);
+                emit fiscalDocumentUnknown();
                 return;
             }
 
@@ -207,6 +244,15 @@ void SmartOneFiscal::fiscalSaleAndPrint(const FiscalReceipt &receipt, bool print
         QJsonParseError perr {};
         const QJsonDocument respDoc = QJsonDocument::fromJson(response, &perr);
         if (perr.error != QJsonParseError::NoError || respDoc.isNull()) {
+            // Legătura s-a rupt: bonul poate e emis. Același număr, încă o dată, îl găsește (409).
+            if (!timedOut && !netError.isEmpty() && !resend) {
+                qWarning("[SmartOne] /sale fara raspuns (%s), reiau", qPrintable(netError));
+                QTimer::singleShot(kServiceRetryMs, this, [this, receipt]() {
+                    fiscalSaleAndPrint(receipt, true);
+                });
+                return;
+            }
+
             QString reason;
             if (timedOut) {
                 reason = tr("The fiscal service did not respond while issuing the receipt. "
@@ -228,11 +274,10 @@ void SmartOneFiscal::fiscalSaleAndPrint(const FiscalReceipt &receipt, bool print
                 dataObj.value(QStringLiteral("message")).toString());
             if (msg.trimmed().isEmpty())
                 msg = tr("The fiscal service did not return a document number.");
-            emit fiscalPrintFailed(msg);
+            emit fiscalSaleRejected(msg);
             return;
         }
 
-        m_lastDocumentNumber = docNum;
         emit fiscalDocumentCommitted(docNum);
 
         QJsonObject printBody;
@@ -248,8 +293,7 @@ void SmartOneFiscal::fiscalSaleAndPrint(const FiscalReceipt &receipt, bool print
 
 void SmartOneFiscal::reprintDocument(const QString &documentNumber)
 {
-    const QString doc = documentNumber.trimmed().isEmpty()
-        ? m_lastDocumentNumber.trimmed() : documentNumber.trimmed();
+    const QString doc = documentNumber.trimmed();
 
     if (doc.isEmpty()) {
         emit fiscalPrintFailed(tr("There is no document to reprint."));

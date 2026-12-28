@@ -19,6 +19,9 @@ Page {
 
     readonly property var item: root.history ? root.history.find(root.opId) : null
 
+    // cât se tipărește un bilet pagina nu se închide: serverul n-ar mai afla că a ieșit
+    readonly property bool locked: reprint.busy
+
     signal backRequested()
 
     function infoRows() {
@@ -61,6 +64,7 @@ Page {
 
         Components.PageHeader {
             title: root.item ? qsTr("Sale at %1").arg(root.item.ora) : qsTr("Sale")
+            backEnabled: !root.locked
             Layout.fillWidth: true
             onBackRequested: root.backRequested()
         }

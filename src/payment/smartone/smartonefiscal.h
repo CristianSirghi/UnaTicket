@@ -27,21 +27,22 @@ public:
     // Dacă serviciul fiscal tocmai repornește, îl așteaptă până la ~2 minute.
     void ensureShiftOpen(const QString &employeeName, const std::function<void()> &onReady);
 
-    // printOnConflict la 409: true = vânzare în curs, mergem la tipărire; false = recuperare,
-    // se emite fiscalDocumentAlreadyExists.
-    void fiscalSaleAndPrint(const FiscalReceipt &receipt, bool printOnConflict = true);
+    // resend: același docNumber a mai fost trimis pentru aceeași vânzare. Atunci 409 = bonul
+    // nostru există deja și se tipărește; altfel numărul e al altui bon și cererea e refuzată.
+    void fiscalSaleAndPrint(const FiscalReceipt &receipt, bool resend);
 
     void reprintDocument(const QString &documentNumber);
 
-    QString lastDocumentNumber() const { return m_lastDocumentNumber; }
-
 signals:
     void fiscalDocumentCommitted(const QString &documentNumber);
-    void fiscalDocumentAlreadyExists(const QString &documentNumber);
+    // Bonul nostru există, dar aparatul nu i-a spus numărul: nu se poate tipări de aici.
+    void fiscalDocumentUnknown();
     void fiscalPrintSuccessful();
     void fiscalPrintFailed(const QString &reason);
 
     void fiscalSaleNotSent(const QString &reason);
+    // Aparatul a răspuns că nu emite bonul (de ex. „Invalid docNumber”).
+    void fiscalSaleRejected(const QString &reason);
 
     void fiscalServiceProbed(bool available);
 
@@ -51,7 +52,6 @@ private:
     void sendPrintCheck(const QJsonObject &body, bool allowRetry);
 
     QNetworkAccessManager *m_network = nullptr;
-    QString m_lastDocumentNumber;
     bool m_fiscalProbeInFlight = false;
 };
 

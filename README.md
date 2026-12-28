@@ -58,12 +58,21 @@ Ordinea din ghidul Gara (6.1): `COMMIT` în bază, apoi bonul fiscal (8080 `/sal
 `/print_check`), apoi biletele. Invers față de UnaWaiter, pentru că locul poate fi luat între
 timp, iar un bon fără vânzare ar cere un bon de retur. De aceea, din clipa bonului, vânzarea
 există: `FiscalController` scrie `pending_fiscal.json` înainte de serviciul fiscal, îl reia la
-pornire și îl șterge doar după tipărirea confirmată (sau la 409 în recuperare). Cât există un
-bon neterminat, pagina de vânzare nu lasă o vânzare nouă.
+pornire și îl șterge doar după tipărirea confirmată. Cât există un bon neterminat, pagina de
+vânzare nu lasă o vânzare nouă.
+
+409 la `/sale` = există deja un document cu acest `docNumber`. Dacă numărul a mai fost trimis
+pentru aceeași vânzare (`sentNumber`), bonul e al ei și se tipărește, și după o repornire. Dacă nu,
+numărul e al altui bon (contorul a luat-o de la capăt după o reinstalare): cererea se oprește, iar
+casierul pune un număr mai mare în Setări și reia bonul. De încercat pe terminal: dacă 409 aduce
+`document_number`; fără el bonul nu se poate tipări de aici și rămâne „netipărit” în istoric.
 
 - `docNumber` e contorul aplicației (`fiscal/nextDocNumber`), nu id-ul vânzării: aparatul
   refuză numerele din afara seriei lui (vezi `D:\UnaWaiter\docs\smartone-fiscal`). Se reglează
-  din Setări → Terminal fiscal.
+  din Setări → Terminal fiscal; un bon refuzat de aparat ia numărul nou la reluare. Nu e numărul
+  documentului fiscal (`document_number`), pe care îl dă aparatul.
+- **Înainte de dezinstalarea aplicației** se notează „Următorul număr de document”: reinstalată,
+  pornește de la 1.
 - Un rând pe bilet („Bilet <cod> <destinație>, loc N”), cu litera TVA din setări. Aparatul
   tipărește cota programată în el pentru literă.
 - Pe alt aparat decât terminalul SmartOne (PC, telefon) se vinde fără bon, doar pentru teste.
@@ -139,7 +148,8 @@ readuce după `package_name`; rezultatul îl spune doar `/check` după `pay_id`.
 
 Dacă serverul refuză vânzarea, refuzul se verifică o dată cu `operatie` (poate a ajuns totuși în
 bază), apoi plata se anulează pe terminal (`/cancel` cu RRN-ul, `pay_id` `<op_id>-A<n>`). Fără
-răspuns de la server cardul nu se anulează: se întreabă serverul. O plată rămasă nelămurită
+răspuns de la server cardul nu se anulează: se întreabă serverul, iar dacă el n-are vânzarea și
+nici n-a refuzat-o (cererea s-a pierdut pe drum), se retrimite, cu același `op_id`. O plată rămasă nelămurită
 după repornire apare pe pagina de vânzare și oprește următoarea plată cu cardul până se
 lămurește: aprobată, vânzarea se termină cu cererea salvată și același `op_id` (dacă serverul o
 făcuse deja, răspunde cu ea), apoi bon și bilete; anularea doar dacă serverul o refuză.

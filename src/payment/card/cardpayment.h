@@ -76,11 +76,15 @@ public:
 signals:
     void availableChanged();
     void stateChanged();
+    // Pentru jurnalul local (istoricul): plata cu cardul nu ajunge la server dacă nu trece. Se
+    // anunță de aici, nu din pagină: după o repornire plata se poate încheia fără nicio pagină.
+    void noted(const QString &payId, const QVariantMap &fields);
 
 private:
     QString currentOperation() const;
     void setState(const QString &state, const QString &message = QString());
     void savePhase(const QString &phase);
+    void note(const QString &payId, const QString &card, const QString &message);
     void clearPending();
     void schedulePoll();
     void poll();

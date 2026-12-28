@@ -60,7 +60,13 @@ ApplicationWindow {
 
         AppSettings.MainSetting {
             language: appWindow.language
-            onBackRequested: stack.pop()
+            onBackRequested: {
+                // serverul sau aparatul schimbat închide sesiunea: paginile de vânzare n-ar mai merge
+                if (!gara.loggedIn && appWindow.pageNamed("destinations"))
+                    appWindow.toLogin("")
+                else
+                    stack.pop()
+            }
             onServerRequested: stack.push(serverPage)
             onFiscalRequested: stack.push(fiscalPage)
             onLanguageRequested: {
@@ -134,6 +140,12 @@ ApplicationWindow {
         }
     }
 
+    // În fereastră, nu în pagina care o cere: pagina se închide aici.
+    function toLogin(notice) {
+        stack.pop(null)
+        stack.push(loginPage, { notice: notice })
+    }
+
     // Pagina din stivă cu acest objectName (null dacă nu e).
     function pageNamed(name) {
         return stack.find(function (item) { return item.objectName === name })
@@ -164,7 +176,7 @@ ApplicationWindow {
                 var page = appWindow.pageNamed(what === "curse" ? "trips" : "seats")
                 if (page) {
                     stack.pop(page)
-                    page.load()
+                    page.reloadFor(message)
                 } else {
                     stack.pop()
                 }
@@ -224,8 +236,7 @@ ApplicationWindow {
         target: gara
 
         function onSessionExpired(message) {
-            stack.pop(null)
-            stack.push(loginPage, { notice: message })
+            appWindow.toLogin(message)
         }
     }
 

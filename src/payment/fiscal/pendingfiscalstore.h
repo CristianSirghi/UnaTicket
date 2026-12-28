@@ -12,6 +12,11 @@ struct PendingFiscal
 {
     int saleId = -1;          // T1CASALENTA.ID: vânzarea din bază căreia îi aparține bonul
     int docNumber = -1;       // contorul nostru, trimis ca docNumber la 8080/sale (idempotență)
+    // docNumber-ul deja trimis pentru această vânzare (-1 = niciunul). La reluare un 409 pe el
+    // înseamnă „bonul nostru există”; pe un număr netrimis, că numărul e al altui bon.
+    int sentNumber = -1;
+    // Aparatul a refuzat numărul trimis: bonul nu există, la reluare se ia numărul din Setări.
+    bool rejected = false;
     QString payType;          // "C" = numerar, "V" = card
     double total = 0.0;
     double received = 0.0;

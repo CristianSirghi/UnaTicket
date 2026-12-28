@@ -23,6 +23,11 @@ Page {
 
     background: Rectangle { color: Theme.background }
 
+    // butonul „Înapoi” al terminalului (main.qml): ca săgeata din pagină
+    function goBack() {
+        root.backRequested()
+    }
+
     Flickable {
         id: flick
 

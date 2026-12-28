@@ -29,6 +29,14 @@ Popup {
         color: Theme.surface
     }
 
+    TextMetrics {
+        id: acceptMetrics
+
+        font.pixelSize: 16 * Theme.fontScale
+        font.bold: true
+        text: root.acceptText
+    }
+
     contentItem: ColumnLayout {
         spacing: 0
 
@@ -52,8 +60,11 @@ Popup {
             Layout.topMargin: 8
         }
 
-        RowLayout {
-            spacing: 10
+        // unul lângă altul; dacă textul acțiunii nu încape pe jumătate, unul sub altul
+        GridLayout {
+            columns: acceptMetrics.advanceWidth + 24 <= (root.availableWidth - 10) / 2 ? 2 : 1
+            rowSpacing: 10
+            columnSpacing: 10
             Layout.fillWidth: true
             Layout.topMargin: 22
 

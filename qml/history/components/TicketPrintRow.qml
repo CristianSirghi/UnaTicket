@@ -41,6 +41,8 @@ Item {
                 font.pixelSize: 15 * Theme.fontScale
                 font.bold: true
                 color: root.ticket.activ ? Theme.textPrimary : Theme.textSecondary
+                elide: Text.ElideRight
+                Layout.fillWidth: true
             }
 
             Label {
@@ -50,6 +52,8 @@ Item {
                     : qsTr("printed %1 times").arg(root.ticket.tipariri)
                 font.pixelSize: 12 * Theme.fontScale
                 color: root.unprinted ? Theme.warning : Theme.textSecondary
+                elide: Text.ElideRight
+                Layout.fillWidth: true
             }
         }
 
@@ -58,8 +62,9 @@ Item {
 
             visible: root.ticket.activ === true
             enabled: !root.blocked
-            // aceeași lățime pe toate rândurile, ca butoanele să stea unul sub altul
-            Layout.preferredWidth: 128 * Theme.fontScale
+            // aceeași lățime pe toate rândurile, ca butoanele să stea unul sub altul; nu crește cu
+            // textul, că ar acoperi suma
+            Layout.preferredWidth: 128
             Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
             text: root.busy ? qsTr("Printing…") : root.unprinted ? qsTr("Print") : qsTr("Reprint")
             font.pixelSize: 13 * Theme.fontScale

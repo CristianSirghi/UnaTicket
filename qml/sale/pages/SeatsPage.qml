@@ -27,6 +27,8 @@ Page {
     // tras în jos: schema rămâne pe ecran până vine răspunsul
     property bool refreshing: false
     property string errorText: ""
+    // de ce s-a întors vânzarea aici (locul s-a vândut între timp); se spune după reîncărcare
+    property string notice: ""
 
     signal backRequested()
     signal continueRequested(var seats)
@@ -54,6 +56,12 @@ Page {
         root.requestId = gara.get("locuri", {
             zi: Gara.dayParam(root.day), codu: root.trip.codu, dest: root.destId
         })
+    }
+
+    // Serverul a refuzat vânzarea: schema se reîncarcă, iar locurile încă libere rămân alese.
+    function reloadFor(message) {
+        root.notice = message
+        root.refresh()
     }
 
     // după actualizare rămân alese doar locurile încă libere; cele vândute între timp se spun
@@ -109,6 +117,9 @@ Page {
             if (requestId !== root.requestId)
                 return
             var quiet = root.refreshing && root.seats.length > 0
+            if (root.notice !== "")
+                pull.say(root.notice, true)
+            root.notice = ""
             root.busy = false
             root.refreshing = false
             if (ok) {
@@ -157,8 +168,11 @@ Page {
             Layout.topMargin: 14
 
             Label {
-                text: qsTr("<b>%1</b> free of %2").arg(root.freeSeats.length).arg(root.sellableCount)
+                text: root.freeSeats.length === 0
+                      ? qsTr("No free seats on this part of the route.")
+                      : qsTr("<b>%1</b> free of %2").arg(root.freeSeats.length).arg(root.sellableCount)
                 textFormat: Text.StyledText
+                wrapMode: Text.WordWrap
                 font.pixelSize: 14 * Theme.fontScale
                 color: Theme.textSecondary
                 Layout.fillWidth: true
@@ -256,7 +270,7 @@ Page {
                 anchors.fill: parent
                 busy: root.busy
                 error: root.errorText
-                empty: root.freeSeats.length === 0
+                empty: root.seats.length === 0
                 emptyText: qsTr("No free seats on this part of the route.")
                 onRetry: root.load()
             }
@@ -273,7 +287,7 @@ Page {
 
         SaleUi.SeatLegend {
             visible: root.seats.length > 0
-            Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: true
             Layout.topMargin: 10
         }
 

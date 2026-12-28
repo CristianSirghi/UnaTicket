@@ -13,6 +13,7 @@ import "../Gara.js" as Gara
 // terminalul ia banii (`card`), apoi vânzarea se înregistrează prin SaleOrder-ul paginii de
 // vânzare. Dacă serverul refuză vânzarea după ce banii au fost luați, refuzul se verifică o
 // dată (poate vânzarea a ajuns totuși în bază) și abia apoi plata se anulează pe terminal.
+// Dacă cererea s-a pierdut pe drum (nimeni n-a refuzat-o), se retrimite, cu același op_id.
 // Cererea „vanzare” se salvează odată cu plata (card.sale), deci cu `recover` (o plată rămasă
 // de la o pornire anterioară) vânzarea se termină la fel: aceeași cerere, același op_id, iar
 // serverul răspunde cu vânzarea dacă o făcuse deja. Doar o plată din versiunile fără cererea
@@ -27,8 +28,7 @@ Page {
     property int ticketCount: 0
     property bool recover: false
 
-    // refuzul serverului se verifică o dată, cu „operatie”, înainte de anulare
-    property bool verifying: false
+    // de ce a refuzat serverul vânzarea; se verifică o dată, cu „operatie”, înainte de anulare
     property string refusal: ""
     property bool saleSent: false
 
@@ -37,12 +37,12 @@ Page {
     readonly property bool unknown: root.order !== null && root.order.phase === "unknown"
     // cât timp banii pot fi luați fără vânzare, pagina nu se închide (nici cu butonul terminalului)
     readonly property bool locked: ["charging", "approved", "cancelling", "cancelFailed"].indexOf(root.cs) >= 0
+                                   || (root.order !== null && root.order.reaching)
     readonly property real amount: card.hasPending ? card.amount : (root.order ? root.order.total : 0)
 
     signal backRequested()
 
     function begin() {
-        root.verifying = false
         root.refusal = ""
         root.saleSent = false
         root.order.saleError = ""
@@ -75,6 +75,8 @@ Page {
 
     function leave() {
         card.dismiss()
+        // id-ul plății încheiate nu trece la următoarea vânzare (poate în numerar)
+        root.order.forget()
         if (!root.order.releaseReload())
             root.backRequested()
     }
@@ -91,10 +93,8 @@ Page {
             return
         }
         // fără cererea salvată se poate doar căuta vânzarea: „negăsită” e deja refuzul verificat
-        if (!card.sale || !card.sale.op_id) {
-            root.verifying = true
+        if (!card.sale || !card.sale.op_id)
             root.refusal = qsTr("the sale was not confirmed before the app closed")
-        }
         if (root.cs === "approved")
             root.approved()
     }
@@ -103,15 +103,6 @@ Page {
         target: card
 
         function onStateChanged() {
-            // jurnalul local: plata cu cardul nu ajunge la server dacă nu trece
-            var notes = {
-                approved: { card: "aprobat", rrn: card.rrn || "" },
-                failed: { card: "refuzat", stare: "esuat", mesaj: card.message },
-                cancelled: { card: "anulat", mesaj: card.message },
-                cancelFailed: { card: "neanulat", mesaj: card.message }
-            }
-            if (notes[card.state] && card.payId !== "")
-                saleLog.note(card.payId, notes[card.state])
             if (card.state === "approved")
                 root.approved()
         }
@@ -120,16 +111,19 @@ Page {
     Connections {
         target: root.order
 
-        function onSaleRefused(message) {
+        function onSaleRefused(message, checked) {
             if (card.state !== "approved")
                 return
-            if (!root.verifying) {
-                root.verifying = true
+            if (!checked) {
                 root.refusal = message
                 root.order.checkSale()
-                return
+            } else if (root.refusal === "") {
+                // serverul n-are vânzarea, dar nici n-a refuzat-o: cererea s-a pierdut pe drum
+                root.saleSent = false
+                root.approved()
+            } else {
+                card.cancel(root.refusal)
             }
-            card.cancel(root.refusal !== "" ? root.refusal : message)
         }
     }
 

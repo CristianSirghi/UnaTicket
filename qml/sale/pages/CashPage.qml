@@ -32,9 +32,9 @@ Page {
     // „Verifică vânzarea” apăsat: cât așteaptă răspunsul, rămâne singurul buton
     property bool checking: false
     readonly property bool mustCheck: root.unknown || (root.selling && root.checking)
-    // cât serverul vinde, nici butonul „Înapoi” al terminalului nu închide pagina: răspunsul s-ar
-    // pierde, iar vânzarea ar rămâne în bază fără bon și bilete
-    readonly property bool locked: root.selling
+    // cât serverul vinde sau nu se știe dacă a vândut, nici butonul „Înapoi” al terminalului nu
+    // închide pagina: vânzarea ar rămâne în bază fără bon și bilete
+    readonly property bool locked: root.selling || root.unknown
 
     signal backRequested()
 
@@ -74,7 +74,7 @@ Page {
 
             Components.BackButton {
                 color: Theme.textPrimary
-                enabled: !root.selling
+                enabled: !root.locked
                 onClicked: root.backRequested()
             }
 

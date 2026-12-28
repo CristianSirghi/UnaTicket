@@ -132,6 +132,15 @@ Page {
                 Layout.fillWidth: true
             }
 
+            // bonul n-a ieșit și nu se poate relua din panoul de mai jos: se spune doar de ce
+            Label {
+                visible: job.fiscalResult === "failed" && !job.fiscalLeft && !job.busy
+                text: job.fiscalError
+                color: Theme.danger
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+
             SaleUi.PrintTroublePanel {
                 visible: job.stuck
                 printing: job
