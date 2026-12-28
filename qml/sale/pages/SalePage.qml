@@ -35,6 +35,8 @@ Page {
     readonly property bool tripPassport: root.trip.pasaport === true
     readonly property string missing: Passengers.missing(root.passengers, order.discounts, root.tripPassport)
     readonly property bool editable: order.phase === "edit"
+    // cât se așteaptă răspunsul la „Verifică vânzarea”, nici butonul „Înapoi” al terminalului nu iese
+    readonly property bool locked: order.phase === "selling"
 
     signal backRequested()
     signal saleDone(var result)

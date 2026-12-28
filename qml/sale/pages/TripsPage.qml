@@ -25,6 +25,8 @@ Page {
     property bool busy: false
     // tras în jos: cursele rămân pe ecran până vine răspunsul
     property bool refreshing: false
+    // cererea pornită singură (AutoRefresh): fără cerc, iar o nereușită nu se anunță
+    property bool silent: false
     property string errorText: ""
     property bool showDeparted: false
     // cât se mai vinde după ora din orar: regula bazei (T1RUTA_M.DATIVINZSTOP = ora + 1 h).
@@ -65,12 +67,41 @@ Page {
         root.errorText = ""
         root.trips = []
         root.showDeparted = false
-        root.requestId = gara.get("curse", { zi: Gara.dayParam(root.day), dest: root.destId })
+        root.request()
     }
 
     function refresh() {
         root.refreshing = true
+        root.request()
+    }
+
+    function request() {
+        root.silent = false
+        fresh.mark()
         root.requestId = gara.get("curse", { zi: Gara.dayParam(root.day), dest: root.destId })
+    }
+
+    // Pe tăcute: locurile rămase și cursele marcate între timp de dispecer.
+    function freshen() {
+        if (root.busy || root.refreshing)
+            return
+        // aceeași zi, obiect nou: după miezul nopții antetul nu mai scrie „Azi”
+        root.day = Gara.addDays(root.day, 0)
+        root.request()
+        root.silent = true
+    }
+
+    // Cursele noi; actualizate pe tăcute, orarul rămâne derulat unde era.
+    function show(trips, keepPosition) {
+        if (keepPosition && JSON.stringify(trips) === JSON.stringify(root.trips))
+            return
+        var y = grid.contentY
+        root.trips = trips
+        if (keepPosition) {
+            grid.forceLayout()
+            grid.contentY = y
+            grid.returnToBounds()
+        }
     }
 
     background: Rectangle { color: Theme.background }
@@ -82,12 +113,16 @@ Page {
             if (requestId !== root.requestId)
                 return
             var quiet = root.refreshing && root.trips.length > 0
+            var silent = root.silent
             root.busy = false
             root.refreshing = false
+            root.silent = false
             root.now = new Date()
             if (ok) {
-                root.trips = data.curse
+                root.show(data.curse, silent)
                 root.errorText = ""
+            } else if (silent) {
+                return
             } else if (quiet) {
                 pull.say(qsTr("Not updated: %1").arg(message), true)
             } else {
@@ -104,6 +139,13 @@ Page {
     }
 
     Component.onCompleted: load()
+
+    Components.AutoRefresh {
+        id: fresh
+
+        pageActive: root.StackView.status === StackView.Active
+        onDue: root.freshen()
+    }
 
     ColumnLayout {
         anchors.fill: parent

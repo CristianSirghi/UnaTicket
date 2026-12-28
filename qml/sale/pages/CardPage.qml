@@ -79,6 +79,11 @@ Page {
             root.backRequested()
     }
 
+    // butonul „Înapoi” al terminalului (main.qml): ca săgeata din pagină
+    function goBack() {
+        root.leave()
+    }
+
     Component.onCompleted: {
         root.order.holdReload = true
         if (!root.recover) {

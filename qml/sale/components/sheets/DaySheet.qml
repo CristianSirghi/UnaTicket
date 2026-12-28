@@ -22,6 +22,11 @@ Drawer {
     readonly property var weekDays: [qsTr("Mo"), qsTr("Tu"), qsTr("We"), qsTr("Th"),
                                      qsTr("Fr"), qsTr("Sa"), qsTr("Su")]
 
+    // zilele arătate; se refac la deschidere, că pagina poate sta deschisă de ieri
+    property var days: root.cells()
+
+    onAboutToShow: root.days = root.cells()
+
     // celule: întâi golurile până la ziua săptămânii de azi (luni = 0), apoi zilele
     function cells() {
         var first = Gara.addDays(Gara.today(), root.firstDay)
@@ -104,7 +109,7 @@ Drawer {
             }
 
             Repeater {
-                model: root.cells()
+                model: root.days
 
                 Item {
                     id: cell

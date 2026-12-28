@@ -32,6 +32,9 @@ Page {
     // „Verifică vânzarea” apăsat: cât așteaptă răspunsul, rămâne singurul buton
     property bool checking: false
     readonly property bool mustCheck: root.unknown || (root.selling && root.checking)
+    // cât serverul vinde, nici butonul „Înapoi” al terminalului nu închide pagina: răspunsul s-ar
+    // pierde, iar vânzarea ar rămâne în bază fără bon și bilete
+    readonly property bool locked: root.selling
 
     signal backRequested()
 

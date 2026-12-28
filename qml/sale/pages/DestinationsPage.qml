@@ -22,6 +22,8 @@ Page {
     property bool busy: false
     // tras în jos: lista rămâne pe ecran până vine răspunsul („următoarea” se învechește)
     property bool refreshing: false
+    // cererea pornită singură (AutoRefresh): fără cerc, iar o nereușită nu se anunță
+    property bool silent: false
     property string errorText: ""
 
     signal destinationChosen(var day, int destId, string destName)
@@ -55,12 +57,47 @@ Page {
         root.busy = true
         root.errorText = ""
         root.destinations = []
-        root.requestId = gara.get("destinatii", { zi: Gara.dayParam(root.day) })
+        root.request()
     }
 
     function refresh() {
         root.refreshing = true
+        root.request()
+    }
+
+    function request() {
+        root.silent = false
+        fresh.mark()
         root.requestId = gara.get("destinatii", { zi: Gara.dayParam(root.day) })
+    }
+
+    // Terminalul rămâne pornit de pe o zi pe alta: ziua trecută devine cea de azi. Altfel lista se
+    // actualizează pe tăcute (următoarea plecare, cursele marcate de dispecer).
+    function freshen() {
+        if (root.busy || root.refreshing)
+            return
+        if (Gara.daysFromToday(root.day) < 0) {
+            root.day = Gara.today()
+            root.load()
+            return
+        }
+        // aceeași zi, obiect nou: după miezul nopții „Mâine” devine „Azi” și pe ecran
+        root.day = Gara.addDays(root.day, 0)
+        root.request()
+        root.silent = true
+    }
+
+    // Lista nouă; actualizată pe tăcute, rămâne derulată unde era.
+    function show(destinations, keepPosition) {
+        if (keepPosition && JSON.stringify(destinations) === JSON.stringify(root.destinations))
+            return
+        var y = list.contentY
+        root.destinations = destinations
+        if (keepPosition) {
+            list.forceLayout()
+            list.contentY = y
+            list.returnToBounds()
+        }
     }
 
     function choose(d) {
@@ -77,11 +114,15 @@ Page {
             if (requestId !== root.requestId)
                 return
             var quiet = root.refreshing && root.destinations.length > 0
+            var silent = root.silent
             root.busy = false
             root.refreshing = false
+            root.silent = false
             if (ok) {
-                root.destinations = data.destinatii
+                root.show(data.destinatii, silent)
                 root.errorText = ""
+            } else if (silent) {
+                return
             } else if (quiet) {
                 pull.say(qsTr("Not updated: %1").arg(message), true)
             } else {
@@ -91,6 +132,13 @@ Page {
     }
 
     Component.onCompleted: load()
+
+    Components.AutoRefresh {
+        id: fresh
+
+        pageActive: root.StackView.status === StackView.Active
+        onDue: root.freshen()
+    }
 
     SaleData.FrequentDestinations {
         id: frequent

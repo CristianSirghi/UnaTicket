@@ -5,6 +5,7 @@
         <file alias="theme/Theme.qml">../qml/theme/Theme.qml</file>
         <file alias="components/controls/BackButton.qml">../qml/components/controls/BackButton.qml</file>
         <file alias="components/controls/PageHeader.qml">../qml/components/controls/PageHeader.qml</file>
+        <file alias="components/controls/AutoRefresh.qml">../qml/components/controls/AutoRefresh.qml</file>
         <file alias="components/controls/PullRefresh.qml">../qml/components/controls/PullRefresh.qml</file>
         <file alias="components/controls/FormField.qml">../qml/components/controls/FormField.qml</file>
         <file alias="components/controls/LoadState.qml">../qml/components/controls/LoadState.qml</file>

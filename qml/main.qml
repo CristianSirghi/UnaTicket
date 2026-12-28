@@ -231,14 +231,19 @@ ApplicationWindow {
 
     // Butonul „Înapoi” al terminalului: o pagină în urmă, nu ieșirea din aplicație.
     onClosing: {
-        // pagina de card nu se închide cât banii pot fi luați fără vânzare
-        if (stack.currentItem && stack.currentItem.locked === true) {
+        // locked: pagina nu se închide cât vânzarea e în lucru (cardul, răspunsul serverului, tipărirea)
+        var page = stack.currentItem
+        if (page && page.locked === true) {
             close.accepted = false
             return
         }
         if (stack.depth > 1) {
             close.accepted = false
-            stack.pop()
+            // goBack: pagina iese la fel ca din săgeata ei (rezultatul duce la destinații, nu la locuri)
+            if (page && typeof page.goBack === "function")
+                page.goBack()
+            else
+                stack.pop()
         }
     }
 }

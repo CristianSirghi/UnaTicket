@@ -20,6 +20,8 @@ Page {
     property string destName: ""
 
     readonly property bool byCard: Number(root.result.pay_type) === 2
+    // cât ies bonul și biletele pagina nu se închide, nici cu butonul „Înapoi” al terminalului
+    readonly property bool locked: job.busy
 
     signal newSaleRequested()
 
@@ -30,16 +32,19 @@ Page {
         destName: root.destName
     }
 
+    // Săgeata din pagină și butonul terminalului: la o vânzare nouă, nu la locurile tocmai vândute.
+    function goBack() {
+        if (!job.busy)
+            root.newSaleRequested()
+    }
+
     Component.onCompleted: job.start()
 
     background: Rectangle { color: Theme.background }
 
     header: Components.PageHeader {
         title: root.reprint ? qsTr("Reprint") : qsTr("Sale complete")
-        onBackRequested: {
-            if (!job.busy)
-                root.newSaleRequested()
-        }
+        onBackRequested: root.goBack()
     }
 
     Flickable {
