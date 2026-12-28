@@ -200,6 +200,15 @@ Page {
                     }
                 }
 
+                // după retipărire lista n-a venit: biletele de sus sunt cele de dinainte
+                Label {
+                    visible: root.history !== null && root.history.error !== ""
+                    text: root.history ? qsTr("The list was not refreshed: %1").arg(root.history.error) : ""
+                    color: Theme.warning
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                }
+
                 Label {
                     visible: reprint.error !== ""
                     text: reprint.error

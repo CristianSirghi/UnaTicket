@@ -22,6 +22,13 @@ function discountName(d) {
     return d.denumire.charAt(0).toUpperCase() + d.denumire.slice(1)
 }
 
+// Felul vagonului din câmpul de pașaport (reducerea M): baza primește doar „C” sau „N” latin,
+// mare; tastatura poate da „c” sau „С” rusesc, care arată la fel.
+function passportType(text) {
+    var t = text.trim().toUpperCase()
+    return t === "\u0421" ? "C" : t
+}
+
 // Ce lipsește pe un loc; "" = nimic. Aceleași reguli ca triggerul bazei. Lungimea legitimației
 // (8–13) n-o verificăm: pe producție regula e comentată în trigger și o treime din legitimațiile
 // reale ies din interval; pe test o refuză baza, la calcul.
@@ -31,7 +38,7 @@ function problem(p, discounts, tripPassport) {
         return qsTr("Enter the discount document number.")
     if ((d && d.cere_nume || tripPassport) && p.nume.trim() === "")
         return qsTr("Enter the passenger's name.")
-    if (d && d.pasaport_tip && ["C", "N"].indexOf(p.pasaport.trim().toUpperCase()) < 0)
+    if (d && d.pasaport_tip && ["C", "N"].indexOf(p.pasaport) < 0)
         return qsTr("Enter C (upholstered) or N (not upholstered) in the passport field.")
     if ((tripPassport || (d && d.cere_pasaport === true)) && p.pasaport.trim() === "")
         return qsTr("Enter the passport number.")

@@ -371,53 +371,53 @@
 <context>
     <name>FiscalActions</name>
     <message>
-        <location filename="../qml/history/components/FiscalActions.qml" line="45"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="49"/>
         <source>Fiscal receipt %1 printed again.</source>
         <translation>Bonul fiscal %1 a fost retipărit.</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/FiscalActions.qml" line="46"/>
-        <location filename="../qml/history/components/FiscalActions.qml" line="58"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="50"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="62"/>
         <source>The fiscal receipt did not print: %1</source>
         <translation>Bonul fiscal nu s-a tipărit: %1</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/FiscalActions.qml" line="57"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="61"/>
         <source>Fiscal receipt issued.</source>
         <translation>Bonul fiscal a fost emis.</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/FiscalActions.qml" line="64"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="68"/>
         <source>Print the fiscal receipt</source>
         <translation>Tipărește bonul fiscal</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/FiscalActions.qml" line="73"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="77"/>
         <source>Issue the fiscal receipt</source>
         <translation>Emite bonul fiscal</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/FiscalActions.qml" line="84"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="88"/>
         <source>Printing…</source>
         <translation>Se tipărește…</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/FiscalActions.qml" line="84"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="88"/>
         <source>Reprint the fiscal receipt</source>
         <translation>Retipărește bonul fiscal</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/FiscalActions.qml" line="121"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="125"/>
         <source>Issue the fiscal receipt?</source>
         <translation>Emiți bonul fiscal?</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/FiscalActions.qml" line="122"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="126"/>
         <source>Issue it only if the customer did not get a receipt for this sale. If unsure, check the document list in the SmartOne app first.</source>
         <translation>Emite-l doar dacă clientul n-a primit bon pentru această vânzare. Dacă nu ești sigur, verifică întâi lista documentelor în aplicația SmartOne.</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/FiscalActions.qml" line="124"/>
+        <location filename="../qml/history/components/FiscalActions.qml" line="128"/>
         <source>Issue</source>
         <translation>Emite</translation>
     </message>
@@ -552,27 +552,27 @@
 <context>
     <name>Gara</name>
     <message>
-        <location filename="../qml/sale/Gara.js" line="33"/>
+        <location filename="../qml/sale/Gara.js" line="43"/>
         <source>Today, %1</source>
         <translation>Azi, %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Gara.js" line="35"/>
+        <location filename="../qml/sale/Gara.js" line="45"/>
         <source>Tomorrow, %1</source>
         <translation>Mâine, %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Gara.js" line="43"/>
+        <location filename="../qml/sale/Gara.js" line="53"/>
         <source>Today</source>
         <translation>Azi</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Gara.js" line="45"/>
+        <location filename="../qml/sale/Gara.js" line="55"/>
         <source>Tomorrow</source>
         <translation>Mâine</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Gara.js" line="87"/>
+        <location filename="../qml/sale/Gara.js" line="97"/>
         <source>Boarding: %1</source>
         <translation>Urcare: %1</translation>
     </message>
@@ -658,27 +658,32 @@
         <translation>Se văd doar înregistrările de pe aparat: %1</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/HistoryPage.qml" line="163"/>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="127"/>
+        <source>The list was not refreshed: %1</source>
+        <translation>Lista nu s-a reîmprospătat: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="164"/>
         <source>No sales on this day.</source>
         <translation>Nicio vânzare în această zi.</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/HistoryPage.qml" line="164"/>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="165"/>
         <source>Nothing found.</source>
         <translation>Nu s-a găsit nimic.</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/HistoryPage.qml" line="165"/>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="166"/>
         <source>No sales with this status.</source>
         <translation>Nicio vânzare cu această stare.</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/HistoryPage.qml" line="185"/>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="186"/>
         <source>Collected</source>
         <translation>Încasat</translation>
     </message>
     <message>
-        <location filename="../qml/history/pages/HistoryPage.qml" line="203"/>
+        <location filename="../qml/history/pages/HistoryPage.qml" line="204"/>
         <source>Sales day</source>
         <translation>Ziua vânzărilor</translation>
     </message>
@@ -1026,52 +1031,52 @@
 <context>
     <name>PassengerSheet</name>
     <message>
-        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="135"/>
+        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="136"/>
         <source>Seat %1</source>
         <translation>Locul %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="144"/>
+        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="145"/>
         <source>Discount</source>
         <translation>Reducere</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="159"/>
+        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="160"/>
         <source>No discount</source>
         <translation>Fără reducere</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="204"/>
+        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="205"/>
         <source>The discounts did not load: %1</source>
         <translation>Reducerile nu s-au încărcat: %1</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="212"/>
+        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="213"/>
         <source>Reload</source>
         <translation>Reîncarcă</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="224"/>
+        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="225"/>
         <source>Discount document number</source>
         <translation>Numărul legitimației</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="238"/>
+        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="239"/>
         <source>Passenger name</source>
         <translation>Numele pasagerului</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="252"/>
+        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="253"/>
         <source>C (upholstered) or N (not upholstered)</source>
         <translation>C (capitonat) sau N (necapitonat)</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="253"/>
+        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="254"/>
         <source>Passport number</source>
         <translation>Numărul pașaportului</translation>
     </message>
     <message>
-        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="276"/>
+        <location filename="../qml/sale/components/sheets/PassengerSheet.qml" line="277"/>
         <source>Done</source>
         <translation>Gata</translation>
     </message>
@@ -1079,72 +1084,72 @@
 <context>
     <name>Passengers</name>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="31"/>
+        <location filename="../qml/sale/Passengers.js" line="38"/>
         <source>Enter the discount document number.</source>
         <translation>Introduceți numărul legitimației.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="33"/>
+        <location filename="../qml/sale/Passengers.js" line="40"/>
         <source>Enter the passenger&apos;s name.</source>
         <translation>Introduceți numele pasagerului.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="35"/>
+        <location filename="../qml/sale/Passengers.js" line="42"/>
         <source>Enter C (upholstered) or N (not upholstered) in the passport field.</source>
         <translation>Introduceți C (capitonat) sau N (necapitonat) în câmpul pașaport.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="37"/>
+        <location filename="../qml/sale/Passengers.js" line="44"/>
         <source>Enter the passport number.</source>
         <translation>Introduceți numărul pașaportului.</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="46"/>
+        <location filename="../qml/sale/Passengers.js" line="53"/>
         <source>Seat %1: %2</source>
         <translation>Locul %1: %2</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="79"/>
+        <location filename="../qml/sale/Passengers.js" line="86"/>
         <source>data missing</source>
         <translation>lipsesc datele</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="83"/>
+        <location filename="../qml/sale/Passengers.js" line="90"/>
         <source>Enter name and passport</source>
         <translation>Introduceți numele și pașaportul</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="86"/>
+        <location filename="../qml/sale/Passengers.js" line="93"/>
         <source>no discount</source>
         <translation>fără reducere</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="103"/>
+        <location filename="../qml/sale/Passengers.js" line="110"/>
         <source>fare</source>
         <translation>tarif</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="104"/>
+        <location filename="../qml/sale/Passengers.js" line="111"/>
         <source>advance sale fee</source>
         <translation>comision vânzare în avans</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="105"/>
+        <location filename="../qml/sale/Passengers.js" line="112"/>
         <source>luggage</source>
         <translation>bagaj</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="106"/>
+        <location filename="../qml/sale/Passengers.js" line="113"/>
         <source>discount</source>
         <translation>reducere</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="107"/>
+        <location filename="../qml/sale/Passengers.js" line="114"/>
         <source>seat reservation</source>
         <translation>rezervare loc</translation>
     </message>
     <message>
-        <location filename="../qml/sale/Passengers.js" line="108"/>
+        <location filename="../qml/sale/Passengers.js" line="115"/>
         <source>booking</source>
         <translation>bronare</translation>
     </message>
@@ -1354,6 +1359,11 @@
         <source>Tickets</source>
         <translation>Bilete</translation>
     </message>
+    <message>
+        <location filename="../qml/history/pages/SaleDetailPage.qml" line="206"/>
+        <source>The list was not refreshed: %1</source>
+        <translation>Lista nu s-a reîmprospătat: %1</translation>
+    </message>
 </context>
 <context>
     <name>SaleOrder</name>
@@ -1557,37 +1567,37 @@
 <context>
     <name>SmartOneFiscal</name>
     <message>
-        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="85"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="123"/>
         <source>The fiscal service is not responding. Wait a minute, then issue the receipt again.</source>
         <translation>Serviciul fiscal nu răspunde. Așteaptă un minut, apoi emite din nou bonul.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="177"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="217"/>
         <source>Document number %1 is already used by another receipt. Set a larger number in Settings &gt; Fiscal terminal, then issue the receipt again.</source>
         <translation>Numărul de document %1 e folosit deja de alt bon. Puneți un număr mai mare în Setări &gt; Terminal fiscal, apoi emiteți bonul din nou.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="209"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="258"/>
         <source>The fiscal service did not respond while issuing the receipt. Do NOT sell again - issue this receipt again.</source>
         <translation>Serviciul fiscal nu a răspuns la emiterea bonului. NU vindeți din nou: emiteți din nou acest bon.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="213"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="262"/>
         <source>Invalid response from the fiscal service.</source>
         <translation>Răspuns invalid de la serviciul fiscal.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="227"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="276"/>
         <source>The fiscal service did not return a document number.</source>
         <translation>Serviciul fiscal nu a întors numărul documentului.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="250"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="299"/>
         <source>There is no document to reprint.</source>
         <translation>Nu există document de retipărit.</translation>
     </message>
     <message>
-        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="286"/>
+        <location filename="../src/payment/smartone/smartonefiscal.cpp" line="335"/>
         <source>Network error while printing the receipt.</source>
         <translation>Eroare de rețea la tipărirea bonului.</translation>
     </message>
@@ -1796,17 +1806,17 @@
         <translation>tipărit de %1 ori</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/TicketPrintRow.qml" line="68"/>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="69"/>
         <source>Printing…</source>
         <translation>Se tipărește…</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/TicketPrintRow.qml" line="68"/>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="69"/>
         <source>Print</source>
         <translation>Tipărește</translation>
     </message>
     <message>
-        <location filename="../qml/history/components/TicketPrintRow.qml" line="68"/>
+        <location filename="../qml/history/components/TicketPrintRow.qml" line="69"/>
         <source>Reprint</source>
         <translation>Retipărește</translation>
     </message>

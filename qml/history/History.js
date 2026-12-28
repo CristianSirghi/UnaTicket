@@ -28,6 +28,16 @@ function unprintedTickets(item) {
     return activeTickets(item).filter(function (b) { return b.tipariri === 0 })
 }
 
+// Suma vânzării fără biletele returnate. Se scad din total, că totalul e rotunjit la 10 bani.
+function keptAmount(item) {
+    var kept = Number(item.suma) || 0
+    ;(item.bilete || []).forEach(function (b) {
+        if (!b.activ)
+            kept -= Number(b.suma) || 0
+    })
+    return Math.max(0, Math.round(kept * 100) / 100)
+}
+
 // cardul s-a debitat și banii n-au fost întorși
 function cardCharged(local) {
     return local && (local.card === "aprobat" || local.card === "neanulat")
@@ -65,7 +75,9 @@ function classifyServer(item, local, opts) {
 }
 
 // Doar pe aparat. serverKnown: lista serverului a venit, deci ce lipsește din ea n-a ajuns acolo.
-function classifyLocal(local, serverKnown) {
+// „gata” se scrie doar după confirmarea serverului: dacă lista lui n-o are, o ține în altă zi (ora
+// aparatului și a serverului diferă la miezul nopții) sau la alt casier, deci aici nu se arată.
+function classifyLocal(local, fiscal, serverKnown, opts) {
     if (local.card === "refuzat")
         return { kind: "failed", reason: "card_declined" }
     if (local.card === "anulat")
@@ -76,14 +88,19 @@ function classifyLocal(local, serverKnown) {
         return { kind: "failed", reason: "refused" }
     if (local.stare === "pregatit")
         return null     // pregătită, dar nici trimisă, nici plătită: nu s-a întâmplat nimic
-    if (!serverKnown)
-        return local.stare === "gata" ? { kind: "ok", reason: "" } : { kind: "problem", reason: "unknown" }
-    return local.stare === "gata" ? { kind: "problem", reason: "pending" } : { kind: "failed", reason: "not_reached" }
+    if (local.stare === "gata") {
+        if (serverKnown)
+            return null
+        var pending = opts && local.id > 0 && local.id === opts.pendingSaleId
+        return pending || fiscal.tiparit === false ? { kind: "problem", reason: "fiscal" }
+                                                   : { kind: "ok", reason: "" }
+    }
+    return serverKnown ? { kind: "failed", reason: "not_reached" } : { kind: "problem", reason: "unknown" }
 }
 
 // serverRows: [] sau null (fără legătură); attempts: saleLog.attempts(zi);
 // fiscalFor: function(saleId) → {document, tiparit, mesaj} sau {} (jurnalul aparatului);
-// opts: {fiscalRequired, since, pendingSaleId} pentru „no_receipt”
+// opts: {fiscalRequired, since, pendingSaleId} pentru „no_receipt” și „fiscal”
 function merge(serverRows, attempts, fiscalFor, opts) {
     var byOp = {}
     attempts.forEach(function (a) { byOp[a.op_id] = a })
@@ -112,10 +129,10 @@ function merge(serverRows, attempts, fiscalFor, opts) {
     attempts.forEach(function (a) {
         if (seen[a.op_id])
             return
-        var c = classifyLocal(a, serverRows !== null)
+        var fiscal = a.id > 0 ? fiscalFor(a.id) : {}
+        var c = classifyLocal(a, fiscal, serverRows !== null, opts)
         if (!c)
             return
-        var fiscal = a.id > 0 ? fiscalFor(a.id) : {}
         out.push({
             op_id: a.op_id, creatMs: a.creat, ora: timeOf(a.creat), stare: a.stare || "",
             mesaj: a.mesaj || "", id: a.id || 0, pay_type: a.pay_type || 0, suma: a.suma || 0,
@@ -139,7 +156,7 @@ function collected(items) {
     var sum = 0
     items.forEach(function (i) {
         if (i.stare === "gata" && i.reason !== "returned")
-            sum += Number(i.suma) || 0
+            sum += keptAmount(i)
     })
     return sum
 }

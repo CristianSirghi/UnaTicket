@@ -71,7 +71,8 @@ Popup {
             inlesnire: root.code,
             certificat: root.needsDoc ? docField.text.trim() : "",
             nume: root.needsName ? nameField.text.trim() : "",
-            pasaport: (root.needsPassport || root.passType) ? passField.text.trim() : ""
+            pasaport: root.passType ? Passengers.passportType(passField.text)
+                                    : root.needsPassport ? passField.text.trim() : ""
         }
         var problem = Passengers.problem(p, root.discounts, root.tripPassport)
         if (problem !== "") {

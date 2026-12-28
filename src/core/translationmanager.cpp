@@ -24,6 +24,9 @@ void TranslationManager::setLanguage(const QString &languageCode)
             qApp->installTranslator(&m_translator);
     }
 
-    if (m_engine)
+    if (m_engine) {
+        // de aici își ia Gara.js limba pentru numele zilelor și lunilor (Qt.uiLanguage)
+        m_engine->setUiLanguage(languageCode);
         m_engine->retranslate();
+    }
 }

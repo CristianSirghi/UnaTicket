@@ -104,7 +104,7 @@ Lista unește două surse, după `op_id`:
 - **Serverul** (`istoric?zi=`): jurnalul `op` al vânzărilor casierului pe **acest aparat** (și cele
   refuzate), cu biletele din `V0_BILETS` (de câte ori s-a tipărit fiecare, `PRINTS`, și dacă mai
   e valabil). Jurnalul de pe server nu se șterge, deci orice zi de când există aplicația.
-- **Aparatul** (`SaleHistory`, `sale_history.json`, 30 de zile): ce serverul n-are cum să știe —
+- **Aparatul** (`SaleHistory`, `sale_history.json`, 40 de zile): ce serverul n-are cum să știe —
   plata cu cardul refuzată, anulată sau debitată fără vânzare, vânzarea trimisă fără legătură și
   **numărul bonului fiscal** (memoria fiscală a acestui aparat; baza gării n-are coloană pentru el).
 

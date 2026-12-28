@@ -5,7 +5,7 @@
 // 0.30000000000000004.
 
 var MAX_DIGITS = 6      // lei; 999 999 e mult peste orice vânzare
-var MAX_DECIMALS = 2
+var MAX_DECIMALS = 1    // baza și bonul țin suma primită cu o zecimală; altfel restul ar diferi
 var BILLS = [5, 10, 20, 50, 100, 200, 500, 1000]
 
 function cents(v) {
@@ -13,7 +13,7 @@ function cents(v) {
 }
 
 // Textul de pe calculator după o tastă ("0"–"9" sau "."). Ce nu are sens nu schimbă nimic:
-// al doilea punct, a treia zecimală, a șaptea cifră de lei.
+// al doilea punct, a doua zecimală, a șaptea cifră de lei.
 function press(text, key) {
     var dot = text.indexOf(".")
     if (key === ".") {

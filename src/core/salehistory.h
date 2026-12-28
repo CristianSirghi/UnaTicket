@@ -11,7 +11,8 @@
 //   iar o vânzare trimisă fără legătură nu lasă urme acolo;
 // - bonul fiscal după id-ul vânzării: numărul lui e în memoria fiscală a acestui aparat, iar
 //   baza gării nu are coloană pentru el.
-// Istoricul (pagina „Vânzările mele”) îl pune lângă lista serverului. Se păstrează 30 de zile.
+// Istoricul (pagina „Vânzările mele”) îl pune lângă lista serverului. Se păstrează 40 de
+// zile, mai mult decât arată calendarul istoricului (30).
 class SaleHistory : public QObject
 {
     Q_OBJECT

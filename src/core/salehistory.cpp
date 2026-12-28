@@ -11,7 +11,9 @@
 
 namespace {
 
-const qint64 kKeepMs = 30LL * 24 * 60 * 60 * 1000;
+// Mai mult decât arată calendarul istoricului (30 de zile calendaristice): o vânzare care se mai
+// vede, dar cu bonul șters de aici, ar părea fără bon și i s-ar putea emite al doilea.
+const qint64 kKeepMs = 40LL * 24 * 60 * 60 * 1000;
 const QString kCreated = QStringLiteral("creat");
 
 QString filePath()

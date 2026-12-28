@@ -26,6 +26,16 @@ function dayParam(d) {
     return Qt.formatDate(d, "dd.MM.yyyy")
 }
 
+// Zilele și lunile în limba aleasă în aplicație (TranslationManager o pune în Qt.uiLanguage);
+// Qt.formatDate le-ar scrie în limba terminalului.
+function localDate(d, format) {
+    return d.toLocaleDateString(Qt.locale(Qt.uiLanguage), format)
+}
+
+function monthShort(d) {
+    return localDate(d, "MMM")
+}
+
 function dayLabel(d) {
     var n = daysFromToday(d)
     var s = Qt.formatDate(d, "dd.MM.yyyy")
@@ -33,7 +43,7 @@ function dayLabel(d) {
         return qsTr("Today, %1").arg(s)
     if (n === 1)
         return qsTr("Tomorrow, %1").arg(s)
-    return Qt.formatDate(d, "ddd") + ", " + s
+    return localDate(d, "ddd") + ", " + s
 }
 
 // Scurt, pentru capul paginii: "Azi", "Mâine", "Vi, 19.12".
@@ -43,7 +53,7 @@ function dayShort(d) {
         return qsTr("Today")
     if (n === 1)
         return qsTr("Tomorrow")
-    return Qt.formatDate(d, "ddd, dd.MM")
+    return localDate(d, "ddd, dd.MM")
 }
 
 // Pentru căutare: fără diacritice, fără majuscule.

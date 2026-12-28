@@ -4,11 +4,12 @@ import QtQuick.Layouts 1.15
 import "../../theme"
 import "../../components/controls" as Components
 import "../../sale/Gara.js" as Gara
+import "../History.js" as History
 
 // Butoanele bonului fiscal din detaliul unei vânzări, doar pe aparatul care a făcut vânzarea:
 // - bonul rămas neterminat (FiscalController îl mai ține): se tipărește;
 // - vânzarea fără niciun bon („no_receipt”: salvată pe server, dar aplicația n-a apucat să
-//   emită bonul): se emite acum, după o confirmare, cu biletele și suma vânzării;
+//   emită bonul): se emite acum, după o confirmare, cu biletele nereturnate și suma lor;
 // - bonul deja ieșit: se retipărește identic (/print_check, vezi FiscalReprint).
 ColumnLayout {
     id: root
@@ -28,10 +29,13 @@ ColumnLayout {
 
     function issue() {
         var i = root.item
+        var kept = History.keptAmount(i)
+        // o parte din bilete returnate: bonul e doar pentru cele rămase, fără rest
+        var received = kept === i.suma ? i.primit : kept
         root.message = ""
         fiscal.issue({
-            id: i.id, pay_type: i.pay_type, suma: i.suma, primit: i.primit,
-            rest: Math.max(0, i.primit - i.suma), bilete: i.bilete || []
+            id: i.id, pay_type: i.pay_type, suma: kept, primit: received,
+            rest: Math.max(0, received - kept), bilete: History.activeTickets(i)
         }, Gara.placeName(i.dest || ""), gara.cashierName)
     }
 

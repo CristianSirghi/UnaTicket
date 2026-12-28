@@ -11,6 +11,7 @@ QtObject {
     // lista serverului; null cât nu a venit (sau nu poate veni)
     property var serverRows: null
     property bool busy: false
+    // de ce n-a venit; serverRows rămâne cea de dinainte, dacă era pentru aceeași zi
     property string error: ""
     property int requestId: 0
 
@@ -53,7 +54,6 @@ QtObject {
             if (ok) {
                 root.serverRows = data.vanzari || []
             } else {
-                root.serverRows = null
                 root.error = message
             }
         }

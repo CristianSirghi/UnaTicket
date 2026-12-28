@@ -149,7 +149,7 @@ Drawer {
                             Label {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 visible: cell.showMonth
-                                text: cell.day !== null ? Qt.formatDate(cell.day, "MMM") : ""
+                                text: cell.day !== null ? Gara.monthShort(cell.day) : ""
                                 font.pixelSize: 9 * Theme.fontScale
                                 color: cell.isSelected ? "white" : Theme.textSecondary
                             }

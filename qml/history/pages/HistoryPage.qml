@@ -123,7 +123,8 @@ Page {
         // fără server se văd doar cele de pe aparat
         Label {
             visible: history.error !== "" && network.online
-            text: qsTr("Only this device's records are shown: %1").arg(history.error)
+            text: (history.serverRows === null ? qsTr("Only this device's records are shown: %1")
+                                               : qsTr("The list was not refreshed: %1")).arg(history.error)
             font.pixelSize: 12 * Theme.fontScale
             color: Theme.warning
             wrapMode: Text.WordWrap
