@@ -218,6 +218,13 @@ void GaraClient::handleReply(QNetworkReply *reply, const QString &command, int r
         emit sessionChanged();
     }
 
+    // Un server mai vechi nu trimite câmpul: rămâne ce se știa.
+    if (obj.contains(QStringLiteral("registru"))) {
+        const QJsonObject registru = obj.value(QStringLiteral("registru")).toObject();
+        emit registryReceived(registru.value(QStringLiteral("client")).toString(),
+                              registru.value(QStringLiteral("blocheaza")).toBool());
+    }
+
     emit replied(requestId, true, obj.toVariantMap(), QString());
 }
 

@@ -34,6 +34,7 @@ public:
     QString deviceName() const { return m_deviceName; }
     void setDeviceName(const QString &name);
     bool loggedIn() const { return !m_token.isEmpty(); }
+    int cashierId() const { return m_cashierId; }
     QString cashierName() const { return m_cashierName; }
     QString casa() const { return m_casa; }
 
@@ -60,6 +61,8 @@ signals:
     void replied(int requestId, bool ok, const QVariant &data, const QString &message);
     // Tokenul a expirat sau nu mai e valid: aplicația trebuie să ceară din nou logarea.
     void sessionExpired(const QString &message);
+    // Clientul din registrul de licențe, pus pe server (gol = aparatul nu se verifică).
+    void registryReceived(const QString &client, bool enforce);
 
 private:
     int send(const QString &command, const QVariantMap &params, bool post, int timeoutMs);

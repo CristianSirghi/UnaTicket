@@ -7,6 +7,7 @@ CONFIG += release
 INCLUDEPATH += \
     src \
     src/core \
+    src/licensing \
     src/network \
     src/payment/card \
     src/payment/fiscal \
@@ -19,6 +20,8 @@ HEADERS += \
     src/core/salehistory.h \
     src/core/appversion.h \
     src/core/translationmanager.h \
+    src/licensing/deviceid.h \
+    src/licensing/licenseguard.h \
     src/network/garaclient.h \
     src/payment/card/cardpayment.h \
     src/payment/card/pendingcardstore.h \
@@ -43,6 +46,8 @@ SOURCES += \
     src/core/applog.cpp \
     src/core/salehistory.cpp \
     src/core/translationmanager.cpp \
+    src/licensing/deviceid.cpp \
+    src/licensing/licenseguard.cpp \
     src/network/garaclient.cpp \
     src/payment/card/cardpayment.cpp \
     src/payment/card/pendingcardstore.cpp \

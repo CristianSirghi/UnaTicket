@@ -160,6 +160,22 @@ făcuse deja, răspunde cu ea), apoi bon și bilete; anularea doar dacă serveru
   și îl repornește după ~30 s. De aceea verificarea turei reîncearcă la 2 s, până la ~2 minute,
   cât portul refuză conexiunea (serviciul n-a primit nimic, deci nu poate ieși bon dublu).
 
+## Licența
+
+Aparatele se numără și se pot opri din registrul central Unisim, același ca la UnaWaiter
+(ghidul: `UnaWaiter/docs/licentiere/README.md`). Produsul este `UNATICKET`, codul în `src/licensing/`.
+
+- Clientul îl spune serverul PHP: `$gara_registry_client` din fișierul de configurare al mediului.
+  Gol = aplicația nu întreabă nimic. `$gara_registry_enforce = false` = aparatul doar se numără.
+- Întâi se fac produsul și licența în registru (`sql/licenta_unaticket.sql`), apoi se completează
+  clientul pe server. Invers, răspunsul e `NO_ACTIVE_LICENSE`.
+- Se verifică la pornire, la revenirea în aplicație, la începutul fiecărei vânzări (alegerea
+  destinației) și la 15 minute cât stă deschisă; un aparat oprit, la 5 minute.
+- Oprește doar un „nu” explicit, ținut minte și după repornire. Fără internet aplicația merge.
+- Oprirea nu acoperă o vânzare începută, un card sau un bon neîncheiat: apare după ele.
+- ID-ul dispozitivului se vede în Setări, jos. Depinde de cheia cu care e semnat APK-ul: același
+  terminal apare de două ori în registru dacă trece de la Debug la Release.
+
 ## Build
 
 - Kit-uri: Desktop Qt 5.15.2 MSVC2019 64bit și Qt 5.15.2 for Android (NDK 21.3).

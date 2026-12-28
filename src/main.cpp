@@ -12,6 +12,7 @@
 #include "garaclient.h"
 #include "haptics.h"
 #include "keyboarddismiss.h"
+#include "licenseguard.h"
 #include "networkwatch.h"
 #include "salehistory.h"
 #include "safearea.h"
@@ -54,6 +55,7 @@ int main(int argc, char *argv[])
     GaraClient garaClient(&appLog);
     NetworkWatch networkWatch;
     SaleHistory saleHistory;
+    LicenseGuard licenseGuard;
 
     // Bonul fiscal al fiecărei vânzări, cerut de pagină sau reluat singur la pornire: numărul lui îl
     // știe doar acest aparat (istoricul îl arată). O vânzare refuzată înainte de a începe bonul nu se
@@ -72,6 +74,21 @@ int main(int argc, char *argv[])
                      });
 
     QObject::connect(&cardPayment, &CardPayment::noted, &saleHistory, &SaleHistory::note);
+
+    // Serverul gării spune sub ce client se numără aparatul în registrul de licențe.
+    const auto describeDevice = [&licenseGuard, &garaClient]() {
+        licenseGuard.setUserId(garaClient.cashierId());
+        licenseGuard.setDeviceName(garaClient.deviceName());
+    };
+    describeDevice();
+    QObject::connect(&garaClient, &GaraClient::sessionChanged, &licenseGuard, describeDevice);
+    QObject::connect(&garaClient, &GaraClient::deviceNameChanged, &licenseGuard, describeDevice);
+    QObject::connect(&garaClient, &GaraClient::registryReceived, &licenseGuard, &LicenseGuard::configure);
+    QObject::connect(&app, &QGuiApplication::applicationStateChanged, &licenseGuard,
+                     [&licenseGuard](Qt::ApplicationState state) {
+                         if (state == Qt::ApplicationActive)
+                             licenseGuard.checkSoon();
+                     });
 
     int exitCode = 0;
     {
@@ -93,6 +110,7 @@ int main(int argc, char *argv[])
         ctx->setContextProperty(QStringLiteral("gara"), &garaClient);
         ctx->setContextProperty(QStringLiteral("network"), &networkWatch);
         ctx->setContextProperty(QStringLiteral("saleLog"), &saleHistory);
+        ctx->setContextProperty(QStringLiteral("licenseGuard"), &licenseGuard);
 
         const QUrl url(QStringLiteral("qrc:/main.qml"));
         QObject::connect(

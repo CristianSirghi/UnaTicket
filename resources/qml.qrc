@@ -14,6 +14,7 @@
         <file alias="components/controls/OptionSheet.qml">../qml/components/controls/OptionSheet.qml</file>
         <file alias="components/controls/SearchField.qml">../qml/components/controls/SearchField.qml</file>
         <file alias="components/controls/ConfirmDialog.qml">../qml/components/controls/ConfirmDialog.qml</file>
+        <file alias="components/controls/LicenseBlock.qml">../qml/components/controls/LicenseBlock.qml</file>
         <file alias="components/controls/Keypad.qml">../qml/components/controls/Keypad.qml</file>
         <file alias="components/icons/IconSettings.qml">../qml/components/icons/IconSettings.qml</file>
         <file alias="start/WelcomePage.qml">../qml/start/WelcomePage.qml</file>
@@ -87,6 +88,8 @@
         <file alias="icons/settings_white.png">icons/settings_white.png</file>
         <file alias="icons/bus.png">icons/bus.png</file>
         <file alias="icons/bus_dark.png">icons/bus_dark.png</file>
+        <file alias="icons/bus_broken.png">icons/bus_broken.png</file>
+        <file alias="icons/bus_broken_dark.png">icons/bus_broken_dark.png</file>
         <file alias="icons/user.png">icons/user.png</file>
         <file alias="icons/user_white.png">icons/user_white.png</file>
         <file alias="icons/lock.png">icons/lock.png</file>

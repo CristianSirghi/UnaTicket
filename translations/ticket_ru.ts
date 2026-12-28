@@ -871,6 +871,34 @@
     </message>
 </context>
 <context>
+    <name>LicenseBlock</name>
+    <message>
+        <location filename="../qml/components/controls/LicenseBlock.qml" line="68"/>
+        <source>App unavailable</source>
+        <translation>Приложение недоступно</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/controls/LicenseBlock.qml" line="79"/>
+        <source>This app is not active on this device. Contact the supplier.</source>
+        <translation>Приложение не активно на этом устройстве. Обратитесь к поставщику.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/controls/LicenseBlock.qml" line="108"/>
+        <source>Device ID</source>
+        <translation>ID устройства</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/controls/LicenseBlock.qml" line="139"/>
+        <source>Version %1</source>
+        <translation>Версия %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/controls/LicenseBlock.qml" line="131"/>
+        <source>Check again</source>
+        <translation>Проверить снова</translation>
+    </message>
+</context>
+<context>
     <name>LoadState</name>
     <message>
         <location filename="../qml/components/controls/LoadState.qml" line="43"/>
@@ -995,6 +1023,11 @@
         <location filename="../qml/settings/MainSetting.qml" line="139"/>
         <source>Version %1</source>
         <translation>Версия %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/settings/MainSetting.qml" line="148"/>
+        <source>Device ID: %1</source>
+        <translation>ID устройства: %1</translation>
     </message>
 </context>
 <context>

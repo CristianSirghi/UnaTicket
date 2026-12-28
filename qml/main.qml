@@ -3,6 +3,7 @@ import QtQuick.Window 2.15
 import QtQuick.Controls 2.15
 import Qt.labs.settings 1.0
 import "theme"
+import "components/controls"
 import "start" as Start
 import "settings" as AppSettings
 import "settings/pages" as SettingsPages
@@ -95,7 +96,10 @@ ApplicationWindow {
                 gara.logout()
                 stack.pop(null)
             }
-            onDestinationChosen: stack.push(tripsPage, { day: day, destId: destId, destName: destName })
+            onDestinationChosen: {
+                licenseGuard.checkSoon()
+                stack.push(tripsPage, { day: day, destId: destId, destName: destName })
+            }
             onHistoryRequested: stack.push(historyPage)
             onSettingsRequested: stack.push(settingsPage)
         }
@@ -204,6 +208,7 @@ ApplicationWindow {
         id: resultPage
 
         Sale.ResultPage {
+            objectName: "result"
             onNewSaleRequested: {
                 // retipărirea se întoarce la vânzare; după o vânzare, la alegerea destinației
                 var page = reprint ? null : appWindow.pageNamed("destinations")
@@ -240,6 +245,24 @@ ApplicationWindow {
         }
     }
 
+    // O vânzare începută se termină, cu tot cu bon: banii luați nu rămân fără bilet din cauza opririi.
+    readonly property bool saleInWork: {
+        var page = stack.currentItem
+        return (page !== null && (page.locked === true || page.objectName === "result"))
+               || (stack.depth > 0 && appWindow.pageNamed("sale") !== null)
+               || card.hasPending || fiscal.hasPending
+    }
+
+    LicenseBlock {
+        id: licenseBlock
+
+        blocked: licenseGuard.blocked && !appWindow.saleInWork
+        checking: licenseGuard.checking
+        deviceId: licenseGuard.deviceId
+        version: appVersion
+        onRecheckRequested: licenseGuard.checkNow()
+    }
+
     // Butonul „Înapoi” al terminalului: o pagină în urmă, nu ieșirea din aplicație.
     onClosing: {
         // locked: pagina nu se închide cât vânzarea e în lucru (cardul, răspunsul serverului, tipărirea)
@@ -248,6 +271,9 @@ ApplicationWindow {
             close.accepted = false
             return
         }
+        // aparat oprit: paginile de dedesubt nu se mai umblă, se iese din aplicație
+        if (licenseBlock.opened)
+            return
         if (stack.depth > 1) {
             close.accepted = false
             // goBack: pagina iese la fel ca din săgeata ei (rezultatul duce la destinații, nu la locuri)

@@ -142,6 +142,17 @@ Page {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 24
             }
+
+            // se dictează la telefon, când un aparat e oprit sau trebuie găsit în registru
+            Label {
+                text: qsTr("Device ID: %1").arg(licenseGuard.deviceId)
+                font.pixelSize: 12 * Theme.fontScale
+                color: Theme.textSecondary
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WrapAnywhere
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+            }
         }
     }
 
