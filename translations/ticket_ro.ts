@@ -873,27 +873,27 @@
 <context>
     <name>LicenseBlock</name>
     <message>
-        <location filename="../qml/components/controls/LicenseBlock.qml" line="68"/>
+        <location filename="../qml/components/controls/LicenseBlock.qml" line="88"/>
         <source>App unavailable</source>
         <translation>Aplicația nu este disponibilă</translation>
     </message>
     <message>
-        <location filename="../qml/components/controls/LicenseBlock.qml" line="79"/>
+        <location filename="../qml/components/controls/LicenseBlock.qml" line="99"/>
         <source>This app is not active on this device. Contact the supplier.</source>
         <translation>Aplicația nu este activă pe acest dispozitiv. Contactați furnizorul.</translation>
     </message>
     <message>
-        <location filename="../qml/components/controls/LicenseBlock.qml" line="108"/>
-        <source>Device ID</source>
-        <translation>ID dispozitiv</translation>
+        <location filename="../qml/components/controls/LicenseBlock.qml" line="110"/>
+        <source>Device ID: %1</source>
+        <translation>ID dispozitiv: %1</translation>
     </message>
     <message>
-        <location filename="../qml/components/controls/LicenseBlock.qml" line="139"/>
+        <location filename="../qml/components/controls/LicenseBlock.qml" line="120"/>
         <source>Version %1</source>
         <translation>Versiunea %1</translation>
     </message>
     <message>
-        <location filename="../qml/components/controls/LicenseBlock.qml" line="131"/>
+        <location filename="../qml/components/controls/LicenseBlock.qml" line="141"/>
         <source>Check again</source>
         <translation>Verifică din nou</translation>
     </message>

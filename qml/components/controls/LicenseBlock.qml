@@ -48,100 +48,115 @@ Popup {
         color: Theme.background
     }
 
-    contentItem: ColumnLayout {
-        spacing: 0
+    // același ecran ca în UnaWaiter
+    contentItem: Item {
+        ColumnLayout {
+            anchors.centerIn: parent
+            width: Math.min(parent.width - 16, 420)
+            spacing: 0
 
-        Item { Layout.fillHeight: true }
+            // semnul exclamării, desenat
+            Rectangle {
+                radius: 36
+                color: "transparent"
+                border.width: 4
+                border.color: Theme.danger
+                Layout.alignment: Qt.AlignHCenter
+                Layout.preferredWidth: 72
+                Layout.preferredHeight: 72
 
-        // autobuz în pană: același desen ca pe prima pagină
-        Image {
-            source: Theme.darkMode ? "qrc:/icons/bus_broken_dark.png" : "qrc:/icons/bus_broken.png"
-            fillMode: Image.PreserveAspectFit
-            smooth: true
-            mipmap: true
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: Math.min(root.availableWidth, 300)
-            Layout.preferredHeight: Layout.preferredWidth * 680 / 1130
-        }
-
-        Label {
-            text: qsTr("App unavailable")
-            font.pixelSize: 24 * Theme.fontScale
-            font.bold: true
-            color: Theme.textPrimary
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            Layout.fillWidth: true
-            Layout.topMargin: 28
-        }
-
-        Label {
-            text: qsTr("This app is not active on this device. Contact the supplier.")
-            font.pixelSize: 16 * Theme.fontScale
-            lineHeight: 1.2
-            color: Theme.textSecondary
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            Layout.fillWidth: true
-            Layout.topMargin: 10
-        }
-
-        // se dictează la telefon: după el se găsește aparatul în registru
-        Rectangle {
-            radius: 14
-            color: Theme.surface
-            border.color: Theme.border
-            implicitHeight: idColumn.implicitHeight + 28
-            Layout.fillWidth: true
-            Layout.topMargin: 28
-
-            ColumnLayout {
-                id: idColumn
-
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.margins: 14
-                spacing: 4
-
-                Label {
-                    text: qsTr("Device ID")
-                    font.pixelSize: 13 * Theme.fontScale
-                    color: Theme.textSecondary
-                    horizontalAlignment: Text.AlignHCenter
-                    Layout.fillWidth: true
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: 17
+                    width: 6
+                    height: 24
+                    radius: 3
+                    color: Theme.danger
                 }
 
-                Label {
-                    text: root.deviceId
-                    font.pixelSize: 18 * Theme.fontScale
-                    font.bold: true
-                    font.letterSpacing: 1
-                    color: Theme.textPrimary
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.WrapAnywhere
-                    Layout.fillWidth: true
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: 47
+                    width: 7
+                    height: 7
+                    radius: 3.5
+                    color: Theme.danger
                 }
             }
-        }
 
-        Item { Layout.fillHeight: true }
+            Label {
+                text: qsTr("App unavailable")
+                font.pixelSize: 22 * Theme.fontScale
+                font.bold: true
+                color: Theme.textPrimary
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+                Layout.topMargin: 24
+            }
 
-        PrimaryButton {
-            text: qsTr("Check again")
-            busy: root.checking
-            Layout.fillWidth: true
-            Layout.topMargin: 16
-            onClicked: root.recheckRequested()
-        }
+            Label {
+                text: qsTr("This app is not active on this device. Contact the supplier.")
+                font.pixelSize: 15 * Theme.fontScale
+                color: Theme.textPrimary
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+                Layout.topMargin: 10
+            }
 
-        Label {
-            text: qsTr("Version %1").arg(root.version)
-            font.pixelSize: 13 * Theme.fontScale
-            color: Theme.textSecondary
-            horizontalAlignment: Text.AlignHCenter
-            Layout.fillWidth: true
-            Layout.topMargin: 12
+            // se dictează la telefon: după el se găsește aparatul în registru
+            Label {
+                text: qsTr("Device ID: %1").arg(root.deviceId)
+                font.pixelSize: 12 * Theme.fontScale
+                color: Theme.textSecondary
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WrapAnywhere
+                Layout.fillWidth: true
+                Layout.topMargin: 26
+            }
+
+            Label {
+                text: qsTr("Version %1").arg(root.version)
+                font.pixelSize: 12 * Theme.fontScale
+                color: Theme.textSecondary
+                horizontalAlignment: Text.AlignHCenter
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+            }
+
+            Rectangle {
+                radius: 22
+                color: "transparent"
+                border.width: 1.5
+                border.color: Theme.border
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 24
+                Layout.preferredWidth: 200
+                Layout.preferredHeight: 44
+
+                Label {
+                    anchors.centerIn: parent
+                    visible: !root.checking
+                    text: qsTr("Check again")
+                    font.pixelSize: 14 * Theme.fontScale
+                    color: Theme.textPrimary
+                }
+
+                BusyIndicator {
+                    anchors.centerIn: parent
+                    visible: root.checking
+                    running: root.checking
+                    width: 28
+                    height: 28
+                }
+
+                TouchArea {
+                    anchors.fill: parent
+                    enabled: !root.checking
+                    onClicked: root.recheckRequested()
+                }
+            }
         }
     }
 }
