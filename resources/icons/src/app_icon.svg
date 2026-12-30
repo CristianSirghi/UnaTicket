@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <title>Iconița aplicației UnaTicket</title>
+  <!-- Randată în android/res/drawable-*dpi/icon.png. U-ul e măsurat după iconița UnaWaiter:
+       aceeași formă, grosime și poziție. Textul cere fontul Arial Black. -->
+  <rect width="192" height="192" fill="#516894"/>
+  <path d="M36 30.7 L59 20.8 V92 A37.5 37.5 0 0 0 134 92 V30.7 L157 20.8 V92 A60.5 60.5 0 0 1 36 92 Z"
+        fill="#FFFFFF"/>
+
+  <!-- Autobuzul din față: caroserie și roți, apoi afișaj, parbriz și faruri -->
+  <g transform="translate(0.5 3)">
+    <g fill="#E2A457">
+      <path d="M80 34 H112 A11 11 0 0 1 123 45 V94 A6 6 0 0 1 117 100 H75 A6 6 0 0 1 69 94 V45 A11 11 0 0 1 80 34 Z"/>
+      <rect x="75" y="96" width="11" height="11" rx="3"/>
+      <rect x="106" y="96" width="11" height="11" rx="3"/>
+    </g>
+    <g fill="#516894">
+      <rect x="83" y="40" width="26" height="4.5" rx="2.2"/>
+      <rect x="75" y="50" width="42" height="25" rx="4"/>
+      <circle cx="80.5" cy="87" r="4"/>
+      <circle cx="111.5" cy="87" r="4"/>
+    </g>
+  </g>
+
+  <text x="96.5" y="175.5" text-anchor="middle" font-family="Arial Black" font-weight="900"
+        font-size="17.5" letter-spacing="1.2" fill="#FFFFFF">TICKET</text>
+</svg>

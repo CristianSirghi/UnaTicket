@@ -7,7 +7,7 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <supports-screens android:anyDensity="true" android:largeScreens="true" android:normalScreens="true" android:smallScreens="true"/>
     <!--%%INSERT_FEATURES-->
-    <application android:allowBackup="false" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:label="UnaTicket" android:name="org.qtproject.qt5.android.bindings.QtApplication" android:usesCleartextTraffic="true">
+    <application android:allowBackup="false" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@drawable/icon" android:label="UnaTicket" android:name="org.qtproject.qt5.android.bindings.QtApplication" android:usesCleartextTraffic="true">
         <activity android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density" android:exported="true" android:label="UnaTicket" android:launchMode="singleTop" android:name="md.una.unaticket.UnaTicketActivity" android:screenOrientation="unspecified" android:theme="@style/AppTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
